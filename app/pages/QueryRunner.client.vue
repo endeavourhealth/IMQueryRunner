@@ -648,7 +648,10 @@ async function requeueJob(jobId: string) {
     method: "post",
     body: {
       jobName: found.jobName,
-      queryRequests: found.queryRequests
+      queryRequests: found.queryRequests,
+      // The job stores the daily cache flags as 0/1 in its start of day snapshot fields
+      saveAsDailyCache: !!found.startOfDaySnapshot,
+      useDailyCache: !!found.useStartOfDaySnapshot
     }
   });
 
