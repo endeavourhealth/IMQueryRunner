@@ -47,6 +47,22 @@
     <Dialog v-model:visible="showDialog" :closable="false" modal>
       Run <span class="font-bold">{{ jobName }}</span
       >?
+      <div class="mt-4 flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <Checkbox v-model="useDailyCache" inputId="use-daily-cache" binary data-testid="use-daily-cache" />
+            <label for="use-daily-cache">Use today's cache for sub queries</label>
+          </div>
+          <small class="text-color-secondary">The queries you added always run. Only the queries they depend on are reused.</small>
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <Checkbox v-model="saveAsDailyCache" inputId="save-as-daily-cache" binary data-testid="save-as-daily-cache" />
+            <label for="save-as-daily-cache">Save as today's cache</label>
+          </div>
+          <small class="text-color-secondary">Lets other jobs, from any user, reuse these results today.</small>
+        </div>
+      </div>
       <template #footer>
         <Button class="m-1" label="Cancel" variant="outlined" @click="showDialog = false" autofocus />
         <Button class="m-1" label="Run" @click="runQueries" :disabled="disableRunButton" autofocus />
@@ -123,6 +139,8 @@ const showAddDialog = ref(false);
 const showDiscardDialog = ref(false);
 const missingArgs = ref(true);
 const disableRunButton = ref(false);
+const useDailyCache = ref(true);
+const saveAsDailyCache = ref(true);
 
 watch(
   selected,
@@ -191,7 +209,9 @@ async function runQueries() {
         iri: queuedQuery.selected.iri
       },
       argument: queuedQuery.argument
-    }))
+    })),
+    saveAsDailyCache: saveAsDailyCache.value,
+    useDailyCache: useDailyCache.value
   } as JobRequest;
 
   await $fetch("/api/queue/job/add", {
