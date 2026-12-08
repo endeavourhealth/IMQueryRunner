@@ -67,7 +67,7 @@ instead of its name, for every IRI in the table below.
 | "http://endhealth.info/qof#2f4467fb-46ae-4866-9380-904ddf158fec" | 43    | LTC Patients without Invitation codes within last 6 weeks                                            |
 | "http://endhealth.info/qof#c8d3ca80-ba23-418b-8cef-e5afac42764e" |       | Stroke register                                                                                      |
 | "http://endhealth.info/qof#4ffbd9f1-ed87-46a6-a277-817a9a115ea1" | 10    | BP002 - Patients aged 45 or over and blood pressure recorded                                         |
-| "http://endhealth.info/qof#9de17b0d-16d6-4cc0-8e71-d99216c54de4" | 135   | CS005 - Aged 25-49 adequate smear last 3 years and 6 months                                          |
+| "http://endhealth.info/qof#9de17b0d-16d6-4cc0-8e71-d99216c54de4" | 3   | CS005 - Aged 25-49 adequate smear last 3 years and 6 months                                          |
 | "http://endhealth.info/qof#8007a4bf-9603-4214-a5aa-a0cee37e7854" |       | CS006 - Aged 50-64 adequate smear last 5 years and 6 months                                          |
 | "http://endhealth.info/qof#a4d2d322-041d-4484-9fc2-eddd55a6eaf8" |       | OBES_REG - Patients age >=18 on obesity register                                                     |
 | "http://endhealth.info/qof#5d7112d7-8203-4878-b7e5-2de8bd3a5e93" |       | OBES2_REG - Patients age >=18 on obesity register with 4+ diagnoses                                  |
@@ -259,7 +259,7 @@ instead of its name, for every IRI in the table below.
 | "http://endhealth.info/qof#73574556-1e01-4059-9bc8-c7bc8997b6e2" | 1767  | Female Patients in Smear Target Age Range                                                            |
 | "http://endhealth.info/qof#f5b52d59-9e36-42ea-b673-41e7b21b6e10" |       | [OB004] - Patients age >=18 with obesity referred to weight management                               |
 | "http://endhealth.info/qof#4f62b238-3298-48cd-bae7-ea69a33fcf29" |       | [OB005] - Patients NICE TA1026 cohort,shared decision,meds,behavioural referral                      |
-| "http://endhealth.info/qof#26dd6bb9-3681-44e8-8815-d2cf84889618" | 2     | Recorded ethnic minority groups                                                                      |
+| "http://endhealth.info/qof#26dd6bb9-3681-44e8-8815-d2cf84889618" | 1     | Recorded ethnic minority groups                                                                      |
 | "http://endhealth.info/qof#99480408-8c8f-4328-a57f-7f71234d1fe7" |       | ASCVD, dyslipidaemia, obstructive sleep apnoea, hypertension, type 2 diabetes                        |
 | "http://endhealth.info/qof#e77fc816-2f4a-48be-a8b4-6ca02ddecfcd" |       | Date of weight management referral recorded within 90 days on or after high BMI                      |
 | "http://endhealth.info/qof#c4d337c5-0946-43e0-b2fb-998117e9c2ae" |       | Patient selected in Rule 2 of OB004                                                                  |
@@ -282,7 +282,7 @@ instead of its name, for every IRI in the table below.
 | "http://endhealth.info/qof#1381c25b-a2a4-4bda-8619-03a1aa1a55a1" |       | No high BMI recorded within the previous reporting year                                              |
 | "http://endhealth.info/qof#a761817a-9a7d-4446-8610-452388319d9c" |       | Weight management referral within start to 90 days after prior-year high BMI                         |
 | "http://endhealth.info/qof#fedc55ef-ecff-474a-bb99-e19cc1da8628" |       | Prior-year earliest high BMI within last 6 months with achievement or PCA coded                      |
-| "http://endhealth.info/qof#8492a8ce-f015-4cf7-9c61-f084542d94e0" | 5732  | [SMOK004] - Current smokers eligible for an offer of support                                         |
+| "http://endhealth.info/qof#8492a8ce-f015-4cf7-9c61-f084542d94e0" | 5733  | [SMOK004] - Current smokers eligible for an offer of support                                         |
 | "http://endhealth.info/qof#1cb1523b-633c-4c2b-ba42-cef2b9b9d40a" | 42    | [SMOK002] - Chronic disease eligible for smoking status recorded                                     |
 | "http://endhealth.info/qof#1cdc9251-4337-45bc-9e2d-0e9f5fb562ad" |       | Patients with 'never smoked' status recorded on or after diagnosis date                              |
 | "http://endhealth.info/qof#016cafc7-40f9-4c32-9033-9045eca2b146" | 3     | Ex-smoker for 3 consecutive years with no later current smoking record                               |

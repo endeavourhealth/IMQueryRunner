@@ -148,7 +148,7 @@ async function login(page) {
   const password = process.env.TEST_PASSWORD || "testpass";
 
   await page.fill('input[placeholder="username, Email or phone"]', username);
-  await page.fill('input[placeholder="Password"]', password);
+  await page.fill('input[type="password"]', password);
   await page.click("button >> text=Sign In");
 
   //dev login loop
