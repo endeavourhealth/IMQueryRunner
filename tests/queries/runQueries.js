@@ -52,7 +52,7 @@ async function login(browser) {
   const page = await context.newPage();
   await page.goto(`${BASE_URL}/auth/login?redirect=/`);
   await page.fill('input[placeholder="username, Email or phone"]', process.env.TEST_USERNAME || "testuser");
-  await page.fill('input[placeholder="Password"]', process.env.TEST_PASSWORD || "testpass");
+  await page.fill('input[type="password"]', process.env.TEST_PASSWORD || "testpass");
   await page.click("button >> text=Sign In");
   await page.waitForURL(url => url.origin === new URL(BASE_URL).origin, { timeout: 60000 });
   await page.close();

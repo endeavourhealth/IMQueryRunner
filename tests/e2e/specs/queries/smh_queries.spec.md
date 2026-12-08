@@ -223,7 +223,7 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#3e67d344-fb8f-4551-b579-50fe8ce202a0" |       | CRM02c                                                                            | All CRM | LAST 15M | Lipids |
 | "http://smartlifehealth.info/smh#b2d6f989-29b6-41db-ac67-a00a82117dde" |       | CRM02d                                                                            | All CRM | LAST 15M | Urine ACR |
 | "http://smartlifehealth.info/smh#a2faea5e-17f3-40eb-af55-b7057a26a7c0" |       | CRM02e                                                                            | All CRM | LAST 15M | eGFR |
-| "http://smartlifehealth.info/smh#43895f79-580b-4848-8fc1-144d7a1f4765" | 63    | CRM02f                                                                            | All CRM | LAST 15M | BMI |
+| "http://smartlifehealth.info/smh#43895f79-580b-4848-8fc1-144d7a1f4765" | 2     | CRM02f                                                                            | All CRM | LAST 15M | BMI |
 | "http://smartlifehealth.info/smh#abbee954-9b9e-45c3-a757-cd331c1ac416" |       | CRM02g                                                                            | All CRM | LAST 15M | Waist circumference |
 | "http://smartlifehealth.info/smh#1be0f2bb-cba6-4ea3-8d39-0e806fd7dedf" |       | CRM02h                                                                            | All CRM | LAST 15M | Smoking Status |
 | "http://smartlifehealth.info/smh#6d88227b-9085-4216-af5a-bbedcf17484e" | 11    | Diabetic Patients                                                                 |
@@ -233,10 +233,10 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#49b07a95-e77a-4d9c-b2f0-3600bb9dc972" | 27    | CRM02k                                                                            | Diabetes and Retinal Screening in last 27m OR No Diabetes |
 | "http://smartlifehealth.info/smh#6c126411-9c3e-48a8-9186-fdeb62fc6eb4" | 27    | CRM02l                                                                            | Diabetes or MASLD & FIB-4 in last 39m OR NO Diabetes or MASLD |
 | "http://smartlifehealth.info/smh#83b3e5e8-41e3-48cf-b310-e3045564f9ab" | 27    | NO Diabetes or Metabolic dysfunction-associated steototic disease                 |
-| "http://smartlifehealth.info/smh#cb463941-7bbe-40fb-ac56-571b969e48d8" | 22    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes (more detailed) -report |
+| "http://smartlifehealth.info/smh#cb463941-7bbe-40fb-ac56-571b969e48d8" | 18    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes (more detailed) -report |
 | "http://smartlifehealth.info/smh#4cba279b-4ac2-41ce-b473-bab138b7305b" |       | NHS NUMBERS                                                                       | CRM02 | Key Care Processes (more detailed) -report |
 | "http://smartlifehealth.info/smh#87b5d79f-88d2-4876-8605-60f6dcad2a83" |       | CRM02                                                                             | ACHIEVEMENT | Care Process Completed |
-| "http://smartlifehealth.info/smh#9264437d-fedc-4518-a4fd-483ba367f1b0" | 35    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes (more detailed) -report |
+| "http://smartlifehealth.info/smh#9264437d-fedc-4518-a4fd-483ba367f1b0" | 32    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes (more detailed) -report |
 | "http://smartlifehealth.info/smh#43c6845b-0744-47fa-a330-9603f4cc9e48" | 11    | *CRM03D                                                                           | DENOMINATOR | CKD, Diabetes or Hypertension |
 | "http://smartlifehealth.info/smh#437e911c-9b00-4cb2-a2ee-f85176bcccd2" | 1     | Patients with Moderate or Severe Frailty or aged >= 80                            |
 | "http://smartlifehealth.info/smh#3be6546c-6c98-4203-b390-ab5ba35bdd07" | 10    | Patients with no Moderate or Severe Frailty or aged < 80                          |
@@ -248,8 +248,8 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#0c1f48fe-2aab-470f-9586-03203efeca50" | 37    | CRM04D                                                                            | DEN | Either CKD, CVD, DM, HF or AF, HYP, MASLD NDH & QRISK>10% |
 | "http://smartlifehealth.info/smh#3877b7d2-e65c-47be-bdc9-d161b952c383" | 37    | NHS NUMBERS                                                                       | CRM04 | Moderate or High Intensity statins -report |
 | "http://smartlifehealth.info/smh#f31b3f41-dd62-4205-ad06-95b97ba6d3e3" |       | CRM04                                                                             | ACHIEVEMENT | LAST 6M | Moderate or High Intensity Statin |
-| "http://smartlifehealth.info/smh#539364c8-1682-40bb-9f3e-46cc170f5ee4" | 1     | CRM05D                                                                            | CKD & uACR >= 30 OR Diabetes & uACR >= 3 or eGFR < 60 |
-| "http://smartlifehealth.info/smh#b0231981-bbaf-487c-b72d-8fc84916da38" | 1     | NHS NUMBERS                                                                       | CRM05 | ACE Inhibitor/Angiotensin Receptor Blocker -report |
+| "http://smartlifehealth.info/smh#539364c8-1682-40bb-9f3e-46cc170f5ee4" | 0     | CRM05D                                                                            | CKD & uACR >= 30 OR Diabetes & uACR >= 3 or eGFR < 60 |
+| "http://smartlifehealth.info/smh#b0231981-bbaf-487c-b72d-8fc84916da38" | 0     | NHS NUMBERS                                                                       | CRM05 | ACE Inhibitor/Angiotensin Receptor Blocker -report |
 | "http://smartlifehealth.info/smh#d10c64f8-4fa7-4501-88ff-d2dc7f3d80ff" |       | CRM05                                                                             | ACHIEVE | LAST 6M | ACE inhibitor/Angiotensin Receptor Blocker |
 | "http://smartlifehealth.info/smh#db1de4ea-08a1-40d4-bf9f-8fc9aade0da8" |       | CRM06N                                                                            | ACHIEVE | LAST 6M | SGLT-2 inhibitors |
 | "http://smartlifehealth.info/smh#719152d3-7e1e-4a37-9213-85250267572a" |       | CRM06D                                                                            | CKD & eGFR btwn 20&45 OR CKD & uACR>=22.6 & eGFR btn 45&90 OR T2D OR HF |
@@ -257,13 +257,13 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#eaca07b5-5972-4dfa-9a94-69b154518b6a" | 35    | CRM07D                                                                            | DEN | Groups 1 or 2 CRM |
 | "http://smartlifehealth.info/smh#a7823e4a-a61b-4cf5-bd57-5777ac3a36b5" |       | CRM07                                                                             | ACHIEVEMENT | LAST 15M | Holistic Care Plan completed |
 | "http://smartlifehealth.info/smh#614d961c-5c38-4c61-8b62-6ac9371617bb" |       | CRM07a                                                                            | LAST 15M | Care Plan |
-| "http://smartlifehealth.info/smh#9504019c-d00c-47ff-ad85-373af9c29677" | 2     | CRM07b                                                                            | LAST 15M | Eat |
+| "http://smartlifehealth.info/smh#9504019c-d00c-47ff-ad85-373af9c29677" | 0     | CRM07b                                                                            | LAST 15M | Eat |
 | "http://smartlifehealth.info/smh#6754d426-c1ca-442a-ad2a-267d5bbe0f34" |       | CRM07c                                                                            | LAST 15M | Physical Activity |
 | "http://smartlifehealth.info/smh#63914384-f053-4d26-986b-cb79342bb541" |       | CRM07d                                                                            | LAST 15M | Sleep Pattern |
 | "http://smartlifehealth.info/smh#bc1b2492-5af3-4475-9b07-bfb8f828bda2" |       | CRM07e                                                                            | LAST 15M | Relax |
 | "http://smartlifehealth.info/smh#6e1300ee-e649-4e8b-beea-24f83fd9890a" |       | CRM07f                                                                            | LAST 15M | Connect |
 | "http://smartlifehealth.info/smh#8b9e693f-cb97-4995-8bf0-92fb6ecb4418" |       | CRM07g                                                                            | LAST 15M | Avoid harmful substances |
-| "http://smartlifehealth.info/smh#553196e7-1d8b-47f9-80f1-3e75fd8e07a1" | 46    | NHS NUMBERS                                                                       | CRM07 | Holistic Care Plan -report |
+| "http://smartlifehealth.info/smh#553196e7-1d8b-47f9-80f1-3e75fd8e07a1" | 35    | NHS NUMBERS                                                                       | CRM07 | Holistic Care Plan -report |
 | "http://smartlifehealth.info/smh#f1aed0a3-a316-4dba-be09-3e24987e9da5" |       | CRM08                                                                             | ACHIEVEMENT | Improvement in Exercise status, BMI or Smoker |
 | "http://smartlifehealth.info/smh#f4b9df1b-534f-4b3d-8650-790acb4f36f8" |       | CRM08A                                                                            | ACHIEVEMENT | Latest Active codes recorded after inactive codes |
 | "http://smartlifehealth.info/smh#1f174683-13d4-4100-b638-7442195e9034" |       | CRM08B                                                                            | ACHIEVEMENT | Latest BMI recorded after earliest one |
@@ -356,7 +356,7 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#af09d744-4796-4aab-9e8b-7d6fc49104ae" |       | EMCRM08C -report                                                                  |
 | "http://smartlifehealth.info/smh#92c18a0d-c7fa-4add-95c9-ea0b63e1dcaf" |       | EMCRM08B -report                                                                  |
 | "http://smartlifehealth.info/smh#e39beaef-77ed-456c-b1e1-6b091c351b86" |       | EMCRM08A -report                                                                  |
-| "http://smartlifehealth.info/smh#95ed2088-cf7e-491f-93a3-60a38916a18a" | 46    | EMCRM07 -report                                                                   |
+| "http://smartlifehealth.info/smh#95ed2088-cf7e-491f-93a3-60a38916a18a" | 35    | EMCRM07 -report                                                                   |
 | "http://smartlifehealth.info/smh#ab99cdf7-30fc-4170-b616-6fcb65e1adc9" |       | EMCRM01DN -report                                                                 |
 | "http://smartlifehealth.info/smh#645d9e2a-9297-4389-8aea-140d773171fe" | 3     | EMCRM04bb -report                                                                 |
 | "http://smartlifehealth.info/smh#062642a7-d661-434d-ab69-9ec6ba0bbae1" | 3     | Age >= 70                                                                         |
@@ -381,8 +381,8 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#aea3d275-4894-4610-9231-6d0930176161" |       | NDH01aa -report                                                                   |
 | "http://smartlifehealth.info/smh#1fe7a2dd-88cd-4dc3-b725-3ddbc949ba6a" |       | EMCRM05b -report                                                                  |
 | "http://smartlifehealth.info/smh#f4d03758-1ec2-4ee9-b94a-da68b1af8779" |       | EMCRM05 - Male                                                                    |
-| "http://smartlifehealth.info/smh#be391f59-1bb1-4ad2-bc6e-4918571f1b37" | 1     | EMCRM05a -report                                                                  |
-| "http://smartlifehealth.info/smh#543e7caa-04ce-4f69-99ab-93149dbbfd65" | 1     | EMCRM05 - Female                                                                  |
+| "http://smartlifehealth.info/smh#be391f59-1bb1-4ad2-bc6e-4918571f1b37" | 0     | EMCRM05a -report                                                                  |
+| "http://smartlifehealth.info/smh#543e7caa-04ce-4f69-99ab-93149dbbfd65" | 0     | EMCRM05 - Female                                                                  |
 | "http://smartlifehealth.info/smh#5d40cbf8-ce6b-4222-b7c4-92b8e46d082e" |       | EMCRM01CD -report                                                                 |
 | "http://smartlifehealth.info/smh#e687308a-de57-4792-a9b1-18d5ecf01b11" |       | EMCRM01BD -report                                                                 |
 | "http://smartlifehealth.info/smh#02662ddd-9f29-45e5-884b-c7cab0e4f561" |       | HYP001bb -report                                                                  |
@@ -393,7 +393,7 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#60d747fe-3a2d-43e2-9eee-15535c20faff" |       | EMCRM12N -report                                                                  |
 | "http://smartlifehealth.info/smh#d2c32dca-b446-42b0-bde9-5bd6253bb873" |       | EMCRM06b -report                                                                  |
 | "http://smartlifehealth.info/smh#28bca437-8169-466a-a83d-39f1e64922c8" |       | EMCRM06a -report                                                                  |
-| "http://smartlifehealth.info/smh#22790022-dd6f-4681-bb77-254133e12ef1" | 1     | EMCRM05 -report                                                                   |
+| "http://smartlifehealth.info/smh#22790022-dd6f-4681-bb77-254133e12ef1" | 0     | EMCRM05 -report                                                                   |
 | "http://smartlifehealth.info/smh#ad5d767e-e287-4477-82bb-173374a326a6" |       | HYP001b -report                                                                   |
 | "http://smartlifehealth.info/smh#6eb99e71-cc81-4b21-89db-ce9808171a6d" |       | HF1 -report                                                                       |
 | "http://smartlifehealth.info/smh#06a4597f-4ebb-40b1-9af1-b2739b84421f" | 11    | DM017 -report                                                                     |
@@ -755,12 +755,12 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#ce3bbffd-094c-4393-9818-dd151e2fd7fe" |       | MH10-ES-Patients with Medication Review recorded (in FY)                          |
 | "http://smartlifehealth.info/smh#1120aa1e-4723-4da9-9928-53120bdfa196" |       | MH11a-ES-Patients with Serum Cholesterol AND on Anti Psychotics (in FY)           |
 | "http://smartlifehealth.info/smh#9d4dba41-6492-4736-99fd-ed8ae5a9d902" | 1409  | MH11c-ES-Patients aged under 35 yrs NOT on Anti Psychotics                        |
-| "http://smartlifehealth.info/smh#5e284a71-0371-499e-b19c-4ff5074ae062" | 1422  | MH11-ES-Patients with Serum Cholesterol recorded                                  |
+| "http://smartlifehealth.info/smh#5e284a71-0371-499e-b19c-4ff5074ae062" | 1409  | MH11-ES-Patients with Serum Cholesterol recorded                                  |
 | "http://smartlifehealth.info/smh#b1cc587e-1a28-403d-812f-86bbade71959" |       | MH12a-ES-Patients with HbA1c/Blood Glucose AND on Anti-Psychotics (in FY)         |
-| "http://smartlifehealth.info/smh#ecaea468-928c-4590-9d66-ad83dcb62178" | 33    | MH12b-ES-HbA1c/Blood Glucose NOT on Anti-Psychotics aged over 35 yrs(last 3yrs)   |
-| "http://smartlifehealth.info/smh#f5756947-48da-4e29-955d-c829eaf99e5d" | 1422  | MH12-ES-Patients with HbA1c/Blood Glucose recorded                                |
+| "http://smartlifehealth.info/smh#ecaea468-928c-4590-9d66-ad83dcb62178" | 0     | MH12b-ES-HbA1c/Blood Glucose NOT on Anti-Psychotics aged over 35 yrs(last 3yrs)   |
+| "http://smartlifehealth.info/smh#f5756947-48da-4e29-955d-c829eaf99e5d" | 1409  | MH12-ES-Patients with HbA1c/Blood Glucose recorded                                |
 | "http://smartlifehealth.info/smh#734ccc18-e9f8-4b7c-b369-e3e62701d425" |       | MH15-ES-Patients with Follow Up recorded (in FY)                                  |
-| "http://smartlifehealth.info/smh#8bc47b84-e4f6-4175-8d0d-b7f8c98c5024" | 31    | MH11b-ES-Serum Cholesterol NOT on Anti Psychotics aged over 35 yrs(in last 3yrs)  |
+| "http://smartlifehealth.info/smh#8bc47b84-e4f6-4175-8d0d-b7f8c98c5024" | 0     | MH11b-ES-Serum Cholesterol NOT on Anti Psychotics aged over 35 yrs(in last 3yrs)  |
 | "http://smartlifehealth.info/smh#f3a755b5-7e2e-4d5f-b837-75c69baac080" | 1409  | MH12c-ES-Patients aged under 3yrs NOT on Anti-Psychotics (last 3yrs)              |
 | "http://smartlifehealth.info/smh#87d5b56c-4856-491d-93fb-307e02f04448" |       | MH15a-ES-Patients with Annual Review and Follow Up recorded on the same day       |
 | "http://smartlifehealth.info/smh#ba94507d-ba09-4e28-b6cc-e42d79441605" |       | SMI Report                                                                        |
@@ -960,22 +960,22 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#ed3183e4-ea96-4ffe-9739-3e5ad01d87bb" |       | RESP01Nf-Physical Activity (in Financial Year)                                    |
 | "http://smartlifehealth.info/smh#220c45c0-5fa6-43d8-a8e9-9e700d607e87" |       | RESP01Ng-Support for Psychosocial wellbeing (in Financial Year)                   |
 | "http://smartlifehealth.info/smh#f0d562b7-c952-4676-8740-94a3c66b8bd0" |       | RESP01Nh-Education and self-management (in Financial Year)                        |
-| "http://smartlifehealth.info/smh#38db632c-ec09-4a58-8bcf-e9264df194ad" | 7     | RESP02D-ES-DEN-Patients in Asthma or COPD registers                               |
-| "http://smartlifehealth.info/smh#731b3654-8e8e-447d-8a91-d7b5a81ae255" | 7     | EMRESP02D -report                                                                 |
+| "http://smartlifehealth.info/smh#38db632c-ec09-4a58-8bcf-e9264df194ad" | 0     | RESP02D-ES-DEN-Patients in Asthma or COPD registers                               |
+| "http://smartlifehealth.info/smh#731b3654-8e8e-447d-8a91-d7b5a81ae255" | 0     | EMRESP02D -report                                                                 |
 | "http://smartlifehealth.info/smh#9e78ca11-55b0-4f32-a893-8d02496f61d8" |       | RESP02N-ES-NUM-Patients with Inhaler Technique recorded (in Financial Yr)         |
-| "http://smartlifehealth.info/smh#aed0bf72-d448-41f2-97a9-9b1c921b2893" | 7     | RESP02-NHS NUMBERS-Patient level report                                           |
+| "http://smartlifehealth.info/smh#aed0bf72-d448-41f2-97a9-9b1c921b2893" | 0     | RESP02-NHS NUMBERS-Patient level report                                           |
 | "http://smartlifehealth.info/smh#8fcb4c7d-5e5a-48ef-851e-3dafb5aebe0e" |       | RESP03D-ES-DEN-Asthma patients aged 12 and over diagnosed in last 12 months       |
 | "http://smartlifehealth.info/smh#a83e4666-a1d0-4c2a-a6eb-0635af0eb31b" |       | EMRESP03D -report                                                                 |
 | "http://smartlifehealth.info/smh#4f22ddcc-5427-4af3-97fb-e45f5b993d7e" |       | RESP03N-ES-NUM-Initiated on MART or AIR Inhaled Therapy                           |
 | "http://smartlifehealth.info/smh#5a3ef6af-19f6-44e5-a338-0719b83eff9a" |       | RESP03-NHS NUMBERS-Activity level report                                          |
 | "http://smartlifehealth.info/smh#a8b24472-361f-4523-9b14-f13cd17cc053" |       | RESP01D-Antibiotics and prednisolone 5mg tablets issued same day(after 01/04/24)  |
-| "http://smartlifehealth.info/smh#3e41aecc-0868-4a7f-8160-7ca92bfa04ad" | 7     | COPD015 - Patients on the COPD register                                           |
+| "http://smartlifehealth.info/smh#3e41aecc-0868-4a7f-8160-7ca92bfa04ad" | 0     | COPD015 - Patients on the COPD register                                           |
 | "http://smartlifehealth.info/smh#b9d3c519-922f-40ec-8c69-bc7621a12b04" |       | AST005 - Patients on the asthma register                                          |
 | "http://smartlifehealth.info/smh#61009bab-edcd-4891-b101-579c3c8161be" |       | AST005 - Diagnosed with asthma in financial year and aged 12 and over             |
 | "http://smartlifehealth.info/smh#5dacf49f-dc51-45e9-a260-8eca7a7e63bf" |       | RESP01D-Antibiotics and prednisolone 5mg tablets issued same day in last 12m      |
 | "http://smartlifehealth.info/smh#1385b140-81b3-49f3-9b87-a16bffdad423" |       | COPD015a-Earliest unresolved COPD diagnosis                                       |
 | "http://smartlifehealth.info/smh#8b5ead71-85c8-4461-b5c3-396d5b7c22b8" |       | COPD015b-Unresolved COPD Diagnosis, spirometry below 0.7 after registration       |
-| "http://smartlifehealth.info/smh#7cdd6228-4d21-4881-b1f7-0e40af35028f" | 462   | COPD01-Patients diagnosed with COPD                                               |
+| "http://smartlifehealth.info/smh#7cdd6228-4d21-4881-b1f7-0e40af35028f" | 7     | COPD01-Patients diagnosed with COPD                                               |
 | "http://smartlifehealth.info/smh#82e1da77-1ce0-41ee-9ddd-47b43da45921" |       | R01-ES-Ring Pessary Consultations MISSING Enhanced Services Admin Code            |
 | "http://smartlifehealth.info/smh#94662757-7d86-4182-8ba8-a04a1b341016" |       | Anonymised - DQ Report - POTENTIAL missing Enhanced Services Admin code           |
 | "http://smartlifehealth.info/smh#7d6f158f-a35f-4e8a-a27b-f23905daf746" |       | NHS Numbers - DQ Report - POTENTIAL missing Enhanced Services Admin code          |
@@ -1138,7 +1138,7 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#4d241291-113b-44cd-bb0b-9c8abf1c7cba" |       | CRM02c                                                                            | All CRM | LAST 15M | Lipids |
 | "http://smartlifehealth.info/smh#0b116753-228a-4ee8-b8b5-171310fced17" |       | CRM02d                                                                            | All CRM | LAST 15M | Urine ACR |
 | "http://smartlifehealth.info/smh#23ad5912-0415-43e1-bc0c-32f89d0c164a" |       | CRM02e                                                                            | All CRM | LAST 15M | eGFR |
-| "http://smartlifehealth.info/smh#9051c4a8-6de4-4991-8802-a5a5c0e63388" | 63    | CRM02f                                                                            | All CRM | LAST 15M | BMI |
+| "http://smartlifehealth.info/smh#9051c4a8-6de4-4991-8802-a5a5c0e63388" | 2     | CRM02f                                                                            | All CRM | LAST 15M | BMI |
 | "http://smartlifehealth.info/smh#a5fc2f35-90cc-412c-a937-015599ec0f0f" |       | CRM02g                                                                            | All CRM | LAST 15M | Waist circumference |
 | "http://smartlifehealth.info/smh#48c6e455-8d4d-4f1c-b420-4a1bfaef7afb" |       | CRM02h                                                                            | All CRM | LAST 15M | Smoking Status |
 | "http://smartlifehealth.info/smh#f381fe5e-fb8a-4db7-a7f8-5f2c70b0704d" | 11    | Diabetic Patients                                                                 |
@@ -1148,10 +1148,10 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#0ff746d6-1145-4ee6-b6d7-9b8e9a79f847" | 27    | CRM02k                                                                            | Diabetes and Retinal Screening in last 27m OR No Diabetes |
 | "http://smartlifehealth.info/smh#7c3dc9f9-5625-4c78-bb66-1f45564a7c87" | 27    | CRM02l                                                                            | Diabetes or MASLD & FIB-4 in last 39m OR NO Diabetes or MASLD |
 | "http://smartlifehealth.info/smh#19e97ed5-d353-4240-9714-4f4711c4e98f" | 27    | NO Diabetes or Metabolic dysfunction-associated steototic disease                 |
-| "http://smartlifehealth.info/smh#72e59e7d-e600-4c61-9d31-bf1f402ac69c" | 22    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes (more detailed) -report |
+| "http://smartlifehealth.info/smh#72e59e7d-e600-4c61-9d31-bf1f402ac69c" | 18    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes (more detailed) -report |
 | "http://smartlifehealth.info/smh#ce5d6b25-3660-4990-9a24-b7fd41ae0ba6" |       | NHS NUMBERS                                                                       | CRM02 | Key Care Processes (more detailed) -report |
 | "http://smartlifehealth.info/smh#2b581c35-3b9d-4f32-b9eb-8ec1da84dfaa" |       | CRM02                                                                             | ACHIEVEMENT | Care Process Completed |
-| "http://smartlifehealth.info/smh#bdb82bcc-aa2f-49f1-9216-e37ab31657b4" | 35    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes (more detailed) -report |
+| "http://smartlifehealth.info/smh#bdb82bcc-aa2f-49f1-9216-e37ab31657b4" | 32    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes (more detailed) -report |
 | "http://smartlifehealth.info/smh#e2be2c3d-2be1-48f4-a4c3-ab667e991dec" | 11    | *CRM03D                                                                           | DENOMINATOR | CKD, Diabetes or Hypertension |
 | "http://smartlifehealth.info/smh#3372f17f-6c94-445b-a27d-a5292ea696fd" | 1     | Patients with Moderate or Severe Frailty or aged >= 80                            |
 | "http://smartlifehealth.info/smh#8ef17baa-921c-4f4e-a4ce-84b168bd75be" | 10    | Patients with no Moderate or Severe Frailty or aged < 80                          |
@@ -1163,21 +1163,21 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#caed1a83-81ad-4045-8201-bcaeb0a8378c" | 37    | CRM04D                                                                            | DEN | Either CKD, CVD, DM, HF or AF, HYP, MASLD NDH & QRISK>10% |
 | "http://smartlifehealth.info/smh#f9e1fe78-a94c-466e-b7fb-a6b9fdcfd0fa" |       | CRM04                                                                             | ACHIEVEMENT | LAST 6M | Moderate or High Intensity Statin |
 | "http://smartlifehealth.info/smh#04f8a9e8-0055-4238-acfa-8094ebbfa0e9" | 37    | NHS NUMBERS                                                                       | CRM04 | Moderate or High Intensity statins -report |
-| "http://smartlifehealth.info/smh#bfca7ab3-eb98-4f5d-94d7-7f45eb521a93" | 1     | CRM05D                                                                            | CKD & uACR >= 30 OR Diabetes & uACR >= 3 or eGFR < 60 |
+| "http://smartlifehealth.info/smh#bfca7ab3-eb98-4f5d-94d7-7f45eb521a93" | 0     | CRM05D                                                                            | CKD & uACR >= 30 OR Diabetes & uACR >= 3 or eGFR < 60 |
 | "http://smartlifehealth.info/smh#ff2a2d71-fb03-4379-aba5-3fa1374ec046" |       | CRM05                                                                             | ACHIEVE | LAST 6M | ACE inhibitor/Angiotensin Receptor Blocker |
-| "http://smartlifehealth.info/smh#50a1c728-d533-44ca-b90f-0529f5b0aa04" | 1     | NHS NUMBERS                                                                       | CRM05 | ACE Inhibitor/Angiotensin Receptor Blocker -report |
+| "http://smartlifehealth.info/smh#50a1c728-d533-44ca-b90f-0529f5b0aa04" | 0     | NHS NUMBERS                                                                       | CRM05 | ACE Inhibitor/Angiotensin Receptor Blocker -report |
 | "http://smartlifehealth.info/smh#b4d81b9c-8e13-4dcc-8bc0-dce4e6054d4b" |       | CRM06D                                                                            | CKD & eGFR btwn 20&45 OR CKD & uACR>=22.6 & eGFR btn 45&90 OR T2D OR HF |
 | "http://smartlifehealth.info/smh#366f7a8d-ff95-414b-bda2-857301b5264a" |       | CRM06N                                                                            | ACHIEVE | LAST 6M | SGLT-2 inhibitors |
 | "http://smartlifehealth.info/smh#1dae5ade-7c1f-48a0-85f5-6b2d5d8dc707" |       | NHS NUMBERS                                                                       | CRM06 | SGLT-2 inhibitors -report |
 | "http://smartlifehealth.info/smh#82b3b158-ccd2-439e-a763-b54734f535e9" | 35    | CRM07D                                                                            | DEN | Groups 1 or 2 CRM |
 | "http://smartlifehealth.info/smh#38dec5e0-8d0b-4efa-987c-e98292707fc8" |       | CRM07a                                                                            | LAST 15M | Care Plan |
-| "http://smartlifehealth.info/smh#8553a2f5-6270-47c6-9f8c-322da32c0f03" | 2     | CRM07b                                                                            | LAST 15M | Eat |
+| "http://smartlifehealth.info/smh#8553a2f5-6270-47c6-9f8c-322da32c0f03" | 0     | CRM07b                                                                            | LAST 15M | Eat |
 | "http://smartlifehealth.info/smh#986963e8-bc12-4153-bc02-b27f0e82f29e" |       | CRM07c                                                                            | LAST 15M | Physical Activity |
 | "http://smartlifehealth.info/smh#45570161-959b-43a0-80e3-bdd8f8d74f01" |       | CRM07d                                                                            | LAST 15M | Sleep Pattern |
 | "http://smartlifehealth.info/smh#b937b240-02ca-4981-8152-d28743d8dae8" |       | CRM07e                                                                            | LAST 15M | Relax |
 | "http://smartlifehealth.info/smh#6798a54a-9819-4e88-82d1-b65562075e81" |       | CRM07f                                                                            | LAST 15M | Connect |
 | "http://smartlifehealth.info/smh#17d41241-c9db-4007-91fe-61f4b2f110d5" |       | CRM07g                                                                            | LAST 15M | Avoid harmful substances |
-| "http://smartlifehealth.info/smh#95114e7c-6389-49b5-a863-3c1ddd85f4b9" | 46    | NHS NUMBERS                                                                       | CRM07 | Holistic Care Plan -report |
+| "http://smartlifehealth.info/smh#95114e7c-6389-49b5-a863-3c1ddd85f4b9" | 35    | NHS NUMBERS                                                                       | CRM07 | Holistic Care Plan -report |
 | "http://smartlifehealth.info/smh#a9aa276f-9b81-4516-9eee-8f145e490cb2" |       | CRM07                                                                             | ACHIEVEMENT | LAST 15M | Holistic Care Plan completed |
 | "http://smartlifehealth.info/smh#d7fac25c-d35a-460a-af46-0fc02aafaaf2" |       | CRM08AD                                                                           | Groups 1 or 2 | DEN | Earliest Inactive or moderate inactive |
 | "http://smartlifehealth.info/smh#1fed0619-0176-42dc-a0a1-9bf270ead7b0" |       | CRM08BD                                                                           | Groups 1 or 2 | DEN | Earliest BMI |
@@ -1237,8 +1237,8 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#2b226da9-cb16-4950-acc7-eefed767a25e" |       | Age < 65                                                                          |
 | "http://smartlifehealth.info/smh#1f812e46-4f09-411e-82f5-b8b1b1621dd8" |       | Age >= 65                                                                         |
 | "http://smartlifehealth.info/smh#0c6307cb-cba2-4e3c-8828-e0632b70d81a" |       | HYP001b -report                                                                   |
-| "http://smartlifehealth.info/smh#277f9f70-de4b-4ab0-87a8-28c3ba180670" | 1     | EMCRM05 -report                                                                   |
-| "http://smartlifehealth.info/smh#e19cf06e-e59a-4734-9e61-6f25ce8bb59e" | 1     | EMCRM05 - Female                                                                  |
+| "http://smartlifehealth.info/smh#277f9f70-de4b-4ab0-87a8-28c3ba180670" | 0     | EMCRM05 -report                                                                   |
+| "http://smartlifehealth.info/smh#e19cf06e-e59a-4734-9e61-6f25ce8bb59e" | 0     | EMCRM05 - Female                                                                  |
 | "http://smartlifehealth.info/smh#bb397fca-d180-41e9-bf1c-ad22a6dd8e8d" |       | EMCRM05 - Male                                                                    |
 | "http://smartlifehealth.info/smh#d0c5aea6-031f-4ea1-baa7-fcbac0d23b59" |       | EMCRM11 -report                                                                   |
 | "http://smartlifehealth.info/smh#6c8a8d5b-55be-4fbb-8425-a268c8f9fde7" |       | Age < 60                                                                          |
@@ -1256,7 +1256,7 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#cec3374e-0ceb-4e90-94d7-0bb74eaffb20" |       | HYP001bb -report                                                                  |
 | "http://smartlifehealth.info/smh#75504975-8355-48d3-b446-79717d6c0d95" |       | EMCRM01BD -report                                                                 |
 | "http://smartlifehealth.info/smh#ff394312-865e-44e3-8e70-ccc4bf018b1e" |       | EMCRM01CD -report                                                                 |
-| "http://smartlifehealth.info/smh#2d95f886-83cb-4f1d-b9cc-22452af6ac4a" | 1     | EMCRM05a -report                                                                  |
+| "http://smartlifehealth.info/smh#2d95f886-83cb-4f1d-b9cc-22452af6ac4a" | 0     | EMCRM05a -report                                                                  |
 | "http://smartlifehealth.info/smh#ca1e3052-e8e7-4835-bb76-caff60ae96a3" |       | EMCRM05b -report                                                                  |
 | "http://smartlifehealth.info/smh#859bba17-e506-45cd-88ae-09949db68535" | 16    | EMCRM01AD -report                                                                 |
 | "http://smartlifehealth.info/smh#6c056198-96e2-4a39-88d4-7c50f42a1865" | 7     | EMCRM01AD - Female                                                                |
@@ -1312,21 +1312,21 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#456db207-3fb1-4343-afe4-d30ca88f4a85" | 18    | EMCRM04ba -report                                                                 |
 | "http://smartlifehealth.info/smh#3a127759-bdc9-4d19-bf5a-91864542a0bb" | 3     | EMCRM04bb -report                                                                 |
 | "http://smartlifehealth.info/smh#b4c95f7d-fab6-4cad-9619-8935ad7848df" |       | EMCRM01DN -report                                                                 |
-| "http://smartlifehealth.info/smh#6fd7bd04-f245-45e0-9a6c-42af1546984a" | 46    | EMCRM07 -report                                                                   |
+| "http://smartlifehealth.info/smh#6fd7bd04-f245-45e0-9a6c-42af1546984a" | 35    | EMCRM07 -report                                                                   |
 | "http://smartlifehealth.info/smh#18374b3d-2fd0-4e7d-a60d-48e5721735be" |       | EMCRM08A -report                                                                  |
 | "http://smartlifehealth.info/smh#7079a07a-ac08-422e-8722-3fcdafcf9bb4" |       | EMCRM08B -report                                                                  |
 | "http://smartlifehealth.info/smh#a085223b-4eb7-4d20-9747-2ede9ecbf0e9" |       | EMCRM08C -report                                                                  |
 | "http://smartlifehealth.info/smh#ed90ba8f-5db1-46d8-8424-3e9f1b4fc492" | 35    | EMCRM09 -report                                                                   |
 | "http://smartlifehealth.info/smh#abb15564-bc8e-43e7-9905-5a20039a1220" | 11    | 03. Upload 1of1 NWL CRM 03BP v3.260813 -report                                    |
-| "http://smartlifehealth.info/smh#34a1b42c-71da-41ba-a4e4-118e720aa099" | 44    | 02a. Upload 1of2 NWL CRM 02KCP12 v3.260730 -report                                |
+| "http://smartlifehealth.info/smh#34a1b42c-71da-41ba-a4e4-118e720aa099" | 21    | 02a. Upload 1of2 NWL CRM 02KCP12 v3.260730 -report                                |
 | "http://smartlifehealth.info/smh#7c307223-5d78-41c2-9b41-990b05b94bdc" | 15    | 02a. Upload 2of2 NWL CRM 02KCP12 v3.260730 -report                                |
-| "http://smartlifehealth.info/smh#0b42458e-7490-4c43-947b-7276184e79d4" | 45    | 02c. Upload 1of1 NWL CRM 02KCP08 v3.260514 -report                                |
+| "http://smartlifehealth.info/smh#0b42458e-7490-4c43-947b-7276184e79d4" | 35    | 02c. Upload 1of1 NWL CRM 02KCP08 v3.260514 -report                                |
 | "http://smartlifehealth.info/smh#bc6080d2-c7d0-4efe-889d-1485133f8c30" |       | 02b. Upload 1of2 NWL CRM 02KCP09 v3.260801 -report                                |
 | "http://smartlifehealth.info/smh#e623a2a8-f912-4ae7-85e8-cc4ab5351128" |       | 02b. Upload 2of2 NWL CRM 02KCP09 v3.260801 -report                                |
 | "http://smartlifehealth.info/smh#a2f0cba6-5c04-4a45-b9ee-6bec090db9d7" | 35    | 09. Upload 1of1 NWL CRM 09HCS v3.260601 -report                                   |
-| "http://smartlifehealth.info/smh#c8b5b7b1-ffb9-48f7-be77-4b7f62d50825" | 51    | 07. Upload 1of1 NWL CRM 07HCP v3.260601 -report                                   |
+| "http://smartlifehealth.info/smh#c8b5b7b1-ffb9-48f7-be77-4b7f62d50825" | 35    | 07. Upload 1of1 NWL CRM 07HCP v3.260601 -report                                   |
 | "http://smartlifehealth.info/smh#be12ede9-1097-4540-92c6-d695d7063b51" |       | 06. Upload 1of1 NWL CRM 06SGLT2 v3.260601 -report                                 |
-| "http://smartlifehealth.info/smh#85b12f91-d54f-4d42-b1ee-2b86356ed9bd" | 1     | 05. Upload 1of1 NWL CRM 05ACEARB v3.260601 -report                                |
+| "http://smartlifehealth.info/smh#85b12f91-d54f-4d42-b1ee-2b86356ed9bd" | 0     | 05. Upload 1of1 NWL CRM 05ACEARB v3.260601 -report                                |
 | "http://smartlifehealth.info/smh#a321ea9b-c10b-4f1c-ab48-98bf204a18e8" | 37    | 04. Upload 1of1 NWL CRM 04STATIN v3.260601 -report                                |
 | "http://smartlifehealth.info/smh#153eff45-2db8-461b-a17a-40f2bbe539ab" |       | 08. Upload 1of1 NWL CRM 08IHF v3.260601 -report                                   |
 | "http://smartlifehealth.info/smh#9fbf3d9c-c69c-4077-aec2-aaf2db521451" |       | AS02Na-DQ-Patients MISSING Height recorded                                        |
@@ -1391,12 +1391,12 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#442a5494-9281-490a-9567-a43a93074bc3" | 11    | Diabetic Patients                                                                 |
 | "http://smartlifehealth.info/smh#deac9699-92c5-47e7-b520-a2438a1c5612" |       | Metabolic dysfunction-associated steototic disease patients                       |
 | "http://smartlifehealth.info/smh#dcf76cc5-de1d-43c2-bb2b-3566a4c9b264" | 27    | NO Diabetes or Metabolic dysfunction-associated steototic disease                 |
-| "http://smartlifehealth.info/smh#20908238-648d-4ad3-86b6-b92a1ce5ffc1" | 22    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed -report |
-| "http://smartlifehealth.info/smh#5f775c3d-6a2f-4f40-884c-4cc60de28531" | 22    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed (more detailed) -report |
+| "http://smartlifehealth.info/smh#20908238-648d-4ad3-86b6-b92a1ce5ffc1" | 18    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed -report |
+| "http://smartlifehealth.info/smh#5f775c3d-6a2f-4f40-884c-4cc60de28531" | 18    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed (more detailed) -report |
 | "http://smartlifehealth.info/smh#0ca6a127-9fd6-4794-a1e0-83d11538be4c" |       | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed -report |
 | "http://smartlifehealth.info/smh#3ca32935-2f4c-403e-94c9-b0e035405a60" |       | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed (more detailed) -report |
-| "http://smartlifehealth.info/smh#15e26b69-3e43-4d6b-9a97-cfc4f1f49882" | 35    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed -report |
-| "http://smartlifehealth.info/smh#652177c4-e8ff-49a9-941c-fcec0f8a7171" | 35    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed (more detailed) -report |
+| "http://smartlifehealth.info/smh#15e26b69-3e43-4d6b-9a97-cfc4f1f49882" | 32    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed -report |
+| "http://smartlifehealth.info/smh#652177c4-e8ff-49a9-941c-fcec0f8a7171" | 32    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed (more detailed) -report |
 | "http://smartlifehealth.info/smh#1d32a295-1c76-4616-948d-fb7dc399ee4d" | 10    | CRM03A                                                                            | DQ | NOT FRAIL OR AGE<79 | LAST 15M TO END OF FY | Latest BP>130/80 |
 | "http://smartlifehealth.info/smh#34a42578-8291-4fdf-a859-096d2591b3fd" | 1     | CRM03B                                                                            | DQ | FRAIL OR AGE>=80 | LAST 15M TO END OF FY | BP>150/90 |
 | "http://smartlifehealth.info/smh#6f802d0a-c7a1-41c2-b9e6-01c8b73d4f95" | 10    | CRM03                                                                             | NHS NUMBERS | Blood Pressure > 130/80 -report |
@@ -1404,8 +1404,8 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#0a5f4ef0-25ac-40a1-8547-c3691581c7f6" | 37    | CRM04                                                                             | DQ | NOT Prescribed Mod/High Intensity Statin OR Exception codes in FY |
 | "http://smartlifehealth.info/smh#200b229e-28f2-47a5-8efe-69904ffd7588" | 37    | CRM04a                                                                            | DQ | LAST 6M | NOT Prescribed Moderate or High Intensity Statin |
 | "http://smartlifehealth.info/smh#89eeb249-b780-4a23-b644-cf6cd6309d2f" | 37    | NHS NUMBERS                                                                       | DQ | Moderate or High Intensity Statins NOT Prescribed -report |
-| "http://smartlifehealth.info/smh#b09d7a79-03ea-4a11-9412-25a826ccce9b" | 1     | CRM05                                                                             | DQ | LAST 6M | NOT Prescribed ACE inhibitor/ARB |
-| "http://smartlifehealth.info/smh#fdded170-c932-43e6-94e8-97f903ec761a" | 1     | NHS NUMBERS                                                                       | DQ | ACE Inhibitor/ARB NOT Prescribed -report |
+| "http://smartlifehealth.info/smh#b09d7a79-03ea-4a11-9412-25a826ccce9b" | 0     | CRM05                                                                             | DQ | LAST 6M | NOT Prescribed ACE inhibitor/ARB |
+| "http://smartlifehealth.info/smh#fdded170-c932-43e6-94e8-97f903ec761a" | 0     | NHS NUMBERS                                                                       | DQ | ACE Inhibitor/ARB NOT Prescribed -report |
 | "http://smartlifehealth.info/smh#3a676633-74dc-430b-a6f1-1f1db487e7e8" |       | CRM06a                                                                            | DQ | LAST 6M | NOT Prescribed SGLT-2 inhibitors |
 | "http://smartlifehealth.info/smh#83fedd42-9896-4866-b5b5-c2eaed8b3e1d" |       | NHS NUMBERS                                                                       | DQ | SGLT-2 inhibitors NOT Prescribed -report |
 | "http://smartlifehealth.info/smh#63382cc2-0495-47a0-8fdb-378f1215ca05" | 35    | CRM07a                                                                            | DQ | LAST 15M TO END OF FY | MISSING Care Plan |
@@ -1416,8 +1416,8 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#478e2928-6db5-474d-9836-6d6ea0c0b14b" | 35    | CRM07f                                                                            | DQ | LAST 15M TO END OF FY | MISSING Connect |
 | "http://smartlifehealth.info/smh#df13cd79-9627-4784-90cc-154b296d0ce4" | 35    | CRM07                                                                             | DQ | LAST 15M TO END OF FY | Holistic Care Plan NOT Completed |
 | "http://smartlifehealth.info/smh#0c8ca3d0-72e6-4a24-9a16-3fa23f55e40e" | 35    | CRM07g                                                                            | DQ | LAST 15M TO END OF FY | MISSING Avoid harmful substances |
-| "http://smartlifehealth.info/smh#120c6e70-1718-4371-ae88-1e18d201eb4e" | 43    | NHS NUMBERS                                                                       | CRM07 | Holistic Care Plan NOT Completed -report |
-| "http://smartlifehealth.info/smh#bc26089d-f3ec-4ff1-a239-44a155fa8b95" | 43    | NHS NUMBERS                                                                       | CRM07 | Holistic Care Plan NOT Completed (more detailed) -report |
+| "http://smartlifehealth.info/smh#120c6e70-1718-4371-ae88-1e18d201eb4e" | 35    | NHS NUMBERS                                                                       | CRM07 | Holistic Care Plan NOT Completed -report |
+| "http://smartlifehealth.info/smh#bc26089d-f3ec-4ff1-a239-44a155fa8b95" | 35    | NHS NUMBERS                                                                       | CRM07 | Holistic Care Plan NOT Completed (more detailed) -report |
 | "http://smartlifehealth.info/smh#66ca64ff-b174-4214-9cf1-70f93340d2aa" |       | CRM08Aa                                                                           | DQ | MISSING 2nd Exercise Status codes |
 | "http://smartlifehealth.info/smh#fe79527f-a76f-4a70-b698-322f6f376029" |       | CRM08Ba                                                                           | DQ | MISSING 2nd BMI |
 | "http://smartlifehealth.info/smh#bbda0fc6-133e-4707-890f-021c6b1f6dcb" |       | CRM08Ca                                                                           | DQ | MISSING 2nd Smoking Status code |
@@ -1482,7 +1482,7 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#25db00e0-29cd-42d1-ac03-ee86c7995902" |       | CRM03ab                                                                           | Not Frail | Home | IN LAST 15M | 130/80 BP reading |
 | "http://smartlifehealth.info/smh#22fea025-45fd-4fc2-9d76-b26661f5717f" |       | CRM03ba                                                                           | Frail | Not Home | IN LAST 15M | 150/90 Blood Pressure reading |
 | "http://smartlifehealth.info/smh#17597095-8506-47a2-a708-af44f63bd067" |       | CRM03bb                                                                           | Frail | Home | IN LAST 15M | 150/90 Blood Pressure reading |
-| "http://smartlifehealth.info/smh#0a64ddf0-adef-4074-88b0-00ac7649d42f" | 1     | CRM05DBa                                                                          | Urine ACR >= 3 or eGFR < 60 |
+| "http://smartlifehealth.info/smh#0a64ddf0-adef-4074-88b0-00ac7649d42f" | 0     | CRM05DBa                                                                          | Urine ACR >= 3 or eGFR < 60 |
 | "http://smartlifehealth.info/smh#aaf09db4-e635-436f-ab7a-7cce4c95934a" |       | CRM12Na                                                                           | LAST 12M | Blood Pressure reading excluding home done 130/80 |
 | "http://smartlifehealth.info/smh#26b1bd0d-ce94-4765-9a36-e34f55c084e3" |       | CRM12Nb                                                                           | LAST 12M | Blood Pressure reading done at Home 125/75 |
 | "http://smartlifehealth.info/smh#77d165f7-dbcc-47a6-aa27-a72a971b7d66" | 6179  | CRM03cb                                                                           | No Moderate or Severe Fraility or aged < 80 |
@@ -1510,8 +1510,8 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#493cf048-cdf7-4a5f-bb59-b1f610977395" |       | CRM01Ea                                                                           | NDH | HbA1c =>42 &<48 before 1st Jan nxt yr AND NO DM or NDH diagnosis |
 | "http://smartlifehealth.info/smh#37136728-e3f5-4c95-9ab2-692313b537a0" |       | CRM01Ca                                                                           | DM | HbA1c >=48 or Fructosamine >= 228 & NOT on DM Register |
 | "http://smartlifehealth.info/smh#5a63d1e0-540d-4bc3-911b-490094b5fd0d" | 1     | CRM01Ba                                                                           | CKD | BEFORE START OF FY | Patients with CKD 1-2 or CKD 3-5 |
-| "http://smartlifehealth.info/smh#bb3b061a-4f5e-46f4-b662-18b38f437780" | 1     | CRM01Bb                                                                           | CKD | 2* eGFR<60 or 2*uACR>3 |
-| "http://smartlifehealth.info/smh#15f6fed1-8660-4c49-b6e4-2d5e94a8ce2f" | 1     | CRM01Bc                                                                           | CKD | BEFORE 1ST JAN NEXT YEAR | First eGFR<60 OR uACR>3 |
+| "http://smartlifehealth.info/smh#bb3b061a-4f5e-46f4-b662-18b38f437780" | 0     | CRM01Bb                                                                           | CKD | 2* eGFR<60 or 2*uACR>3 |
+| "http://smartlifehealth.info/smh#15f6fed1-8660-4c49-b6e4-2d5e94a8ce2f" | 0     | CRM01Bc                                                                           | CKD | BEFORE 1ST JAN NEXT YEAR | First eGFR<60 OR uACR>3 |
 | "http://smartlifehealth.info/smh#5b01115a-793d-42fa-8394-42f46cb5433b" |       | CRM01Dda                                                                          | HYP | NO FRAIL | Daytime Average BP>=135/85 |
 | "http://smartlifehealth.info/smh#342d24d4-c939-4137-95c2-4967c0efbd4f" |       | CRM01Dga                                                                          | HYP | FRAIL | Daytime Average BP>=145/85 |
 | "http://smartlifehealth.info/smh#1e610559-d580-4e3f-808d-780bed714c42" |       | CRM01Dba                                                                          | HYP | NO FRAIL | More than once BP>=140/90 |
@@ -1524,9 +1524,9 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#5f0db3fd-70fb-4eed-8b9a-418ad801fd6f" |       | CRM12Nb                                                                           | DQ | THIS FY | Blood Pressure reading done at Home 125/75 |
 | "http://smartlifehealth.info/smh#4e2e6e50-583d-4d2a-971b-c143c505418d" |       | CRM01Baa                                                                          | CKD | BEFORE START OF FY | Patients with CKD 1-2 |
 | "http://smartlifehealth.info/smh#6a1f69b6-ce0f-4f4c-91ca-ed7dd97778f0" | 1     | CRM01Bab                                                                          | CKD | BEFORE START OF FY | Patients with CKD 3-5 |
-| "http://smartlifehealth.info/smh#23e9a9fe-a41a-4cbd-932e-e379f4501790" | 1     | CRM01Bba                                                                          | CKD | Latest eGFR<60 & 2nd eGFR <60 between 3m and 2yrs ago |
+| "http://smartlifehealth.info/smh#23e9a9fe-a41a-4cbd-932e-e379f4501790" | 0     | CRM01Bba                                                                          | CKD | Latest eGFR<60 & 2nd eGFR <60 between 3m and 2yrs ago |
 | "http://smartlifehealth.info/smh#5059781b-bf35-4dd8-9eb6-9e1fc6d45a1a" |       | CRM01Bbb                                                                          | CKD | uACR> 3 & 2nd uACR>3 between 1 wk & 2 yrs ago |
-| "http://smartlifehealth.info/smh#a1c87095-b26e-4f54-a9a1-ea696e2cdb56" | 405   | CRM01Bca                                                                          | CKD | BEFORE 1ST JAN NEXT YEAR | First eGFR<60 |
+| "http://smartlifehealth.info/smh#a1c87095-b26e-4f54-a9a1-ea696e2cdb56" | 0     | CRM01Bca                                                                          | CKD | BEFORE 1ST JAN NEXT YEAR | First eGFR<60 |
 | "http://smartlifehealth.info/smh#76306d13-200f-491f-ada1-900a92c22816" |       | CRM01Bcb                                                                          | CKD | BEFORE 1ST JAN NEXT YR |1st uACR>3 OR Urine Protein/Creatine>30 |
 | "http://smartlifehealth.info/smh#9604a9bf-a3c1-4b28-8381-0bd157d0e511" | 15    | CRM01Caa                                                                          | DM | BEFORE START OF FY | Diabetes Register |
 | "http://smartlifehealth.info/smh#4366e18f-8e46-48d4-8907-98ec9813a419" |       | CRM01Cab                                                                          | DM | BEFORE 1ST JAN NEXT YEAR | HbA1c >= 48 OR Fructosamine >= 228 |
@@ -1565,23 +1565,23 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#867621b5-7e02-4749-8180-456f30a6bec5" |       | NHS NUMBERS                                                                       | EMCRM01E | Missing HbA1c in Financial Year -report |
 | "http://smartlifehealth.info/smh#6924bcc3-f3c8-41ca-a1e5-7e64663d6514" | 16    | CRM00A - Female                                                                   |
 | "http://smartlifehealth.info/smh#3c5d6ac5-2c10-436a-93a4-e4a586256dcf" | 22    | CRM00A - Male                                                                     |
-| "http://smartlifehealth.info/smh#4d2e07e1-c97b-4e82-9e48-8414c69f9fb2" | 59    | EMCRM00 -report                                                                   |
+| "http://smartlifehealth.info/smh#4d2e07e1-c97b-4e82-9e48-8414c69f9fb2" | 50    | EMCRM00 -report                                                                   |
 | "http://smartlifehealth.info/smh#693e0db0-8139-4cf9-b1ce-cf858b60f0fd" | 8     | Age < 45                                                                          |
 | "http://smartlifehealth.info/smh#85a86eaa-5a62-437a-9a3d-26ffca0749dc" | 2     | Age >= 45 & < 58                                                                  |
 | "http://smartlifehealth.info/smh#7bf88879-fd33-466d-bd06-c1e1dafcc30a" | 2     | Age >= 58 & < 70                                                                  |
 | "http://smartlifehealth.info/smh#152f6206-a34d-4074-b3f6-cd3bc300b098" | 4     | Age >= 70                                                                         |
-| "http://smartlifehealth.info/smh#9438e69e-74fd-42ff-ad16-700f5cc06c01" | 26    | EMCRM00a -report                                                                  |
+| "http://smartlifehealth.info/smh#9438e69e-74fd-42ff-ad16-700f5cc06c01" | 21    | EMCRM00a -report                                                                  |
 | "http://smartlifehealth.info/smh#7b91c2e9-1eb4-4666-9059-83364b5e9fcc" | 6     | Age < 45                                                                          |
 | "http://smartlifehealth.info/smh#e2343c6a-f1d9-4e5a-b304-24503a78f10d" | 8     | Age >= 45 & < 58                                                                  |
 | "http://smartlifehealth.info/smh#a55b103f-2eb4-401b-9cbc-d3de60c359f5" | 5     | Age >= 58 & < 70                                                                  |
 | "http://smartlifehealth.info/smh#f647c758-f8e4-45af-944e-d0df4e9d1213" | 3     | Age >= 70                                                                         |
-| "http://smartlifehealth.info/smh#bdede5fb-c756-4092-9cb9-3a0289321a27" | 32    | EMCRM00b -report                                                                  |
+| "http://smartlifehealth.info/smh#bdede5fb-c756-4092-9cb9-3a0289321a27" | 29    | EMCRM00b -report                                                                  |
 | "http://smartlifehealth.info/smh#27628645-4475-4cf6-99ae-4105abd26a0e" | 9     | EMCRM00aa -report                                                                 |
 | "http://smartlifehealth.info/smh#22db9fcd-c473-4dd1-850b-64f3875df576" | 3     | EMCRM00ab -report                                                                 |
-| "http://smartlifehealth.info/smh#32b1a0f7-1a0c-43ab-b6ae-3f263442fb4e" | 4     | EMCRM00ac -report                                                                 |
-| "http://smartlifehealth.info/smh#7b20728a-fa7a-4f55-a6d3-b7de7b079b61" | 10    | EMCRM00ad -report                                                                 |
+| "http://smartlifehealth.info/smh#32b1a0f7-1a0c-43ab-b6ae-3f263442fb4e" | 3     | EMCRM00ac -report                                                                 |
+| "http://smartlifehealth.info/smh#7b20728a-fa7a-4f55-a6d3-b7de7b079b61" | 6     | EMCRM00ad -report                                                                 |
 | "http://smartlifehealth.info/smh#eee3c226-1fbd-4a69-93b0-19535effcae5" | 11    | EMCRM00ba -report                                                                 |
-| "http://smartlifehealth.info/smh#28ffa8d7-95fe-4ec2-9dd7-07dd4d93547d" | 12    | EMCRM00bb -report                                                                 |
+| "http://smartlifehealth.info/smh#28ffa8d7-95fe-4ec2-9dd7-07dd4d93547d" | 10    | EMCRM00bb -report                                                                 |
 | "http://smartlifehealth.info/smh#885b4a61-7684-4909-b3f6-c3f4f9c44cb4" |       | EMCRM00bc -report                                                                 |
 | "http://smartlifehealth.info/smh#fe1d40dc-ab81-41ff-a999-3877753f21fa" |       | EMCRM00bd -report                                                                 |
 | "http://smartlifehealth.info/smh#45d250e6-66ba-4c83-a3d7-7f58f35a8e8d" |       | RISKA02 -report                                                                   |
@@ -1727,9 +1727,9 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#75ae18a9-db40-4b8f-9dd1-fc41165b6a2b" |       | *RESP01N-DQ-MISSING 8 Care Processes                                              |
 | "http://smartlifehealth.info/smh#388fe9b8-5051-4a2b-9d07-f4a2760e2cd6" |       | ANONYMISED-DQ-MISSING 8 Care Processes -report                                    |
 | "http://smartlifehealth.info/smh#870d44a7-ad1b-4e4b-885b-5812ed21a9e7" |       | NHS NUMBERS-DQ-MISSING 8 Care Processes -report                                   |
-| "http://smartlifehealth.info/smh#fc4945a7-6c26-4e5b-b7b9-5d63188c5e3a" | 7     | RESP02N-DQ-MISSING Inhaler Technique (in Financial Yr)                            |
-| "http://smartlifehealth.info/smh#0a4ec85d-2f69-4c08-aa55-69e31701aab5" | 7     | ANONYMISED-DQ-Missing Inhaler Technique -report                                   |
-| "http://smartlifehealth.info/smh#027bafd2-89c0-4d4d-8a9d-4f6813184edb" | 7     | NHS NUMBERS-DQ-Missing Inhaler Technique -report                                  |
+| "http://smartlifehealth.info/smh#fc4945a7-6c26-4e5b-b7b9-5d63188c5e3a" | 0     | RESP02N-DQ-MISSING Inhaler Technique (in Financial Yr)                            |
+| "http://smartlifehealth.info/smh#0a4ec85d-2f69-4c08-aa55-69e31701aab5" | 0     | ANONYMISED-DQ-Missing Inhaler Technique -report                                   |
+| "http://smartlifehealth.info/smh#027bafd2-89c0-4d4d-8a9d-4f6813184edb" | 0     | NHS NUMBERS-DQ-Missing Inhaler Technique -report                                  |
 | "http://smartlifehealth.info/smh#8c1096fe-0b42-4dbd-a531-6c017e8382fa" |       | RESP03-DQ-Asthma patients diagnosed in FY MISSING MART or AIR Inhaler Therapy     |
 | "http://smartlifehealth.info/smh#3e92f9c5-6c6b-4f58-8c7a-a52da66f9a58" |       | ANONYMISED-DQ-MISSING MART or AIR inhaled therapy -report                         |
 | "http://smartlifehealth.info/smh#217e6431-3062-4fb0-90dc-8d177086eb19" |       | NHS NUMBERS-DQ-MISSING MART or AIR inhaled therapy -report                        |
@@ -1769,12 +1769,12 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#670644f8-ef6a-42d6-a6e3-931c5af6d87c" | 11    | Diabetic Patients                                                                 |
 | "http://smartlifehealth.info/smh#4573afbc-cdab-4b77-bc20-444febb803af" |       | Metabolic dysfunction-associated steototic disease patients                       |
 | "http://smartlifehealth.info/smh#072146c4-df5a-42ad-bca7-7e8369b43e89" | 27    | NO Diabetes or Metabolic dysfunction-associated steototic disease                 |
-| "http://smartlifehealth.info/smh#cceb3237-889a-4926-be51-9bcac5a08b5e" | 22    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed -report |
-| "http://smartlifehealth.info/smh#26ca75bd-4f01-4e77-8c10-0c7f09b517ca" | 22    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed (more detailed) -report |
+| "http://smartlifehealth.info/smh#cceb3237-889a-4926-be51-9bcac5a08b5e" | 18    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed -report |
+| "http://smartlifehealth.info/smh#26ca75bd-4f01-4e77-8c10-0c7f09b517ca" | 18    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed (more detailed) -report |
 | "http://smartlifehealth.info/smh#d1c8d888-8bd5-483e-992d-0659079a2ce6" |       | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed -report |
 | "http://smartlifehealth.info/smh#8d4795a5-a77a-432c-830c-864e92fba80f" |       | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed (more detailed) -report |
-| "http://smartlifehealth.info/smh#65b84093-4f26-4128-958f-ef3bc0a7117c" | 35    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed -report |
-| "http://smartlifehealth.info/smh#b5a21ad7-175e-46ba-ad07-f5c5f7799b99" | 35    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed (more detailed) -report |
+| "http://smartlifehealth.info/smh#65b84093-4f26-4128-958f-ef3bc0a7117c" | 32    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed -report |
+| "http://smartlifehealth.info/smh#b5a21ad7-175e-46ba-ad07-f5c5f7799b99" | 32    | NHS NUMBERS                                                                       | CRM02 | Key Care Processes NOT Completed (more detailed) -report |
 | "http://smartlifehealth.info/smh#8c9b866b-7b23-4aef-93a0-ce309c186c6f" | 10    | CRM03A                                                                            | DQ | NOT FRAIL OR AGE<79 | LAST 15M TO END OF FY | Latest BP>130/80 |
 | "http://smartlifehealth.info/smh#73510d76-baad-4d5b-b154-ba39eb32d830" | 1     | CRM03B                                                                            | DQ | FRAIL OR AGE>=80 | LAST 15M TO END OF FY | BP>150/90 |
 | "http://smartlifehealth.info/smh#94603a5d-8809-4667-a9f5-7ab356844143" | 10    | CRM03                                                                             | NHS NUMBERS | Blood Pressure > 130/80 -report |
@@ -1782,8 +1782,8 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#baf81552-ad06-4744-bfc0-a00c42590628" | 37    | CRM04                                                                             | DQ | NOT Prescribed Mod/High Intensity Statin OR Exception codes in FY |
 | "http://smartlifehealth.info/smh#7fe2a0fe-ceae-41ed-a675-6eb8be70a6ef" | 37    | CRM04a                                                                            | DQ | LAST 6M | NOT Prescribed Moderate or High Intensity Statin |
 | "http://smartlifehealth.info/smh#5b99f11e-a07a-4b92-a76d-37546d6e4243" | 37    | NHS NUMBERS                                                                       | DQ | Moderate or High Intensity Statins NOT Prescribed -report |
-| "http://smartlifehealth.info/smh#3df569da-ad7f-4a26-b79c-a0ec927c82d7" | 1     | CRM05                                                                             | DQ | LAST 6M | NOT Prescribed ACE inhibitor/ARB |
-| "http://smartlifehealth.info/smh#fec668f1-e1d5-4487-80c9-a5f7b36d06f2" | 1     | NHS NUMBERS                                                                       | DQ | ACE Inhibitor/ARB NOT Prescribed -report |
+| "http://smartlifehealth.info/smh#3df569da-ad7f-4a26-b79c-a0ec927c82d7" | 0     | CRM05                                                                             | DQ | LAST 6M | NOT Prescribed ACE inhibitor/ARB |
+| "http://smartlifehealth.info/smh#fec668f1-e1d5-4487-80c9-a5f7b36d06f2" | 0     | NHS NUMBERS                                                                       | DQ | ACE Inhibitor/ARB NOT Prescribed -report |
 | "http://smartlifehealth.info/smh#70db1e71-989a-4454-9578-b78a2db95791" |       | CRM06a                                                                            | DQ | LAST 6M | NOT Prescribed SGLT-2 inhibitors |
 | "http://smartlifehealth.info/smh#3af34be2-e4ce-49a2-9cdd-c06204e62697" |       | NHS NUMBERS                                                                       | DQ | SGLT-2 inhibitors NOT Prescribed -report |
 | "http://smartlifehealth.info/smh#8c2c55ac-f5f1-44e8-a379-7192235bc463" | 35    | CRM07a                                                                            | DQ | LAST 15M TO END OF FY | MISSING Care Plan |
@@ -1794,8 +1794,8 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#1f679988-42b3-4117-b571-97cf691b276c" | 35    | CRM07f                                                                            | DQ | LAST 15M TO END OF FY | MISSING Connect |
 | "http://smartlifehealth.info/smh#516fa60c-11f7-46bf-a82c-775921b756b3" | 35    | CRM07                                                                             | DQ | LAST 15M TO END OF FY | Holistic Care Plan NOT Completed |
 | "http://smartlifehealth.info/smh#2b75e867-04a6-4438-b8e4-726cce10f9f4" | 35    | CRM07g                                                                            | DQ | LAST 15M TO END OF FY | MISSING Avoid harmful substances |
-| "http://smartlifehealth.info/smh#ff0cddf8-b998-4cdd-b92b-93a9955adce0" | 43    | NHS NUMBERS                                                                       | CRM07 | Holistic Care Plan NOT Completed -report |
-| "http://smartlifehealth.info/smh#c32efcfe-f246-4c64-bfbc-48eadf0d4d7d" | 43    | NHS NUMBERS                                                                       | CRM07 | Holistic Care Plan NOT Completed (more detailed) -report |
+| "http://smartlifehealth.info/smh#ff0cddf8-b998-4cdd-b92b-93a9955adce0" | 35    | NHS NUMBERS                                                                       | CRM07 | Holistic Care Plan NOT Completed -report |
+| "http://smartlifehealth.info/smh#c32efcfe-f246-4c64-bfbc-48eadf0d4d7d" | 35    | NHS NUMBERS                                                                       | CRM07 | Holistic Care Plan NOT Completed (more detailed) -report |
 | "http://smartlifehealth.info/smh#54069d37-78ba-4512-a83f-8e0667ed0b0b" |       | CRM08Aa                                                                           | DQ | MISSING 2nd Exercise Status codes |
 | "http://smartlifehealth.info/smh#064a9fa8-f730-434a-894d-8e9f9f19bec3" |       | CRM08Ba                                                                           | DQ | MISSING 2nd BMI |
 | "http://smartlifehealth.info/smh#90b6764e-bd18-42f9-bbd7-b5de8627cc87" |       | CRM08Ca                                                                           | DQ | MISSING 2nd Smoking Status code |
@@ -1850,8 +1850,8 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#60724459-600a-4917-b542-58219221b245" |       | NDH01                                                                             | BEFORE 1ST JAN NEXT YEAR | Non-Diabetic Hyperglycaemia |
 | "http://smartlifehealth.info/smh#9edfd26a-c5f1-47cd-bb82-eb609c5036b0" | 11    | DM017 - Patients aged 17 or over on the diabetes register                         |
 | "http://smartlifehealth.info/smh#fe7211df-be21-468b-8d83-85cf862e7385" | 1     | CRM01Ba                                                                           | CKD | BEFORE START OF FY | Patients with CKD 1-2 or CKD 3-5 |
-| "http://smartlifehealth.info/smh#277663a0-7bc0-44cd-9b71-1c637f161ed4" | 1     | CRM01Bb                                                                           | CKD | 2* eGFR<60 or 2*uACR>3 |
-| "http://smartlifehealth.info/smh#a853c224-6ad5-4c05-adb3-ebeea6a56443" | 1     | CRM01Bc                                                                           | CKD | BEFORE 1ST JAN NEXT YEAR | First eGFR<60 OR uACR>3 |
+| "http://smartlifehealth.info/smh#277663a0-7bc0-44cd-9b71-1c637f161ed4" | 0     | CRM01Bb                                                                           | CKD | 2* eGFR<60 or 2*uACR>3 |
+| "http://smartlifehealth.info/smh#a853c224-6ad5-4c05-adb3-ebeea6a56443" | 0     | CRM01Bc                                                                           | CKD | BEFORE 1ST JAN NEXT YEAR | First eGFR<60 OR uACR>3 |
 | "http://smartlifehealth.info/smh#aa788673-5044-4682-9d35-aa1690cba535" |       | CRM01Ca                                                                           | DM | HbA1c >=48 or Fructosamine >= 228 & NOT on DM Register |
 | "http://smartlifehealth.info/smh#b1171429-c1c9-4ca1-be75-f0d05bab651e" | 1     | CRM01Aa                                                                           | AF | BEFORE START OF FY | AF register or PAF |
 | "http://smartlifehealth.info/smh#e3a37e09-d6f9-42bd-a47d-de0d19b930dc" |       | CRM01Ea                                                                           | NDH | HbA1c =>42 &<48 before 1st Jan nxt yr AND NO DM or NDH diagnosis |
@@ -1884,7 +1884,7 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#5db7f362-bc11-4ba1-9293-50b4591365b3" |       | CRM03bb                                                                           | Frail | Home | IN LAST 15M | 150/90 Blood Pressure reading |
 | "http://smartlifehealth.info/smh#54d3cfc7-58ba-4116-ae37-20abecec3694" | 41    | CRM04DA                                                                           | CKD, CVD, DM or HF Registers |
 | "http://smartlifehealth.info/smh#e5bbab94-4288-4f8d-985e-8bf016f333db" |       | CRM04DB                                                                           | Atrial Fibrillation, Hypertension, MASLD or NDH | QRISK > 10% |
-| "http://smartlifehealth.info/smh#cd9a69bf-0ee5-4524-9e6d-a367aace6494" | 1     | CRM05DBa                                                                          | Urine ACR >= 3 or eGFR < 60 |
+| "http://smartlifehealth.info/smh#cd9a69bf-0ee5-4524-9e6d-a367aace6494" | 0     | CRM05DBa                                                                          | Urine ACR >= 3 or eGFR < 60 |
 | "http://smartlifehealth.info/smh#3fea7162-7478-4b6d-a694-6ca7f0e8dcc9" |       | CRM08Ba                                                                           | Earliest BMI >= 15 and < 30 |
 | "http://smartlifehealth.info/smh#dc452271-761a-4870-afe8-27c2e2f4585e" |       | CRM08Bb                                                                           | Earliest BMI >= 30 and < 50 |
 | "http://smartlifehealth.info/smh#c6650a48-c15d-489e-9862-792d983982e7" |       | CRM08Bc                                                                           | Earliest BMI >= 50 and <= 80 |
@@ -1902,9 +1902,9 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#32939ebb-ab90-43eb-99a7-fb98e13a45e9" |       | CRM12Nb                                                                           | DQ | THIS FY | Blood Pressure reading done at Home 125/75 |
 | "http://smartlifehealth.info/smh#8026f073-5476-41e6-939d-e55c2eb9b448" |       | CRM01Baa                                                                          | CKD | BEFORE START OF FY | Patients with CKD 1-2 |
 | "http://smartlifehealth.info/smh#440e442c-dc8d-4cbf-aeb3-cf72b90abd09" | 1     | CRM01Bab                                                                          | CKD | BEFORE START OF FY | Patients with CKD 3-5 |
-| "http://smartlifehealth.info/smh#3627c5f5-9d3d-4e0d-9ac6-cd8fec41c433" | 1     | CRM01Bba                                                                          | CKD | Latest eGFR<60 & 2nd eGFR <60 between 3m and 2yrs ago |
+| "http://smartlifehealth.info/smh#3627c5f5-9d3d-4e0d-9ac6-cd8fec41c433" | 0     | CRM01Bba                                                                          | CKD | Latest eGFR<60 & 2nd eGFR <60 between 3m and 2yrs ago |
 | "http://smartlifehealth.info/smh#220a32c1-5349-42dd-aa63-58d2dbc6f6c0" |       | CRM01Bbb                                                                          | CKD | uACR> 3 & 2nd uACR>3 between 1 wk & 2 yrs ago |
-| "http://smartlifehealth.info/smh#e6a0e400-234e-41e6-a65d-71b9be491755" | 405   | CRM01Bca                                                                          | CKD | BEFORE 1ST JAN NEXT YEAR | First eGFR<60 |
+| "http://smartlifehealth.info/smh#e6a0e400-234e-41e6-a65d-71b9be491755" | 0     | CRM01Bca                                                                          | CKD | BEFORE 1ST JAN NEXT YEAR | First eGFR<60 |
 | "http://smartlifehealth.info/smh#2a8f42fe-79ba-44ea-85fe-3b4e3c806368" |       | CRM01Bcb                                                                          | CKD | BEFORE 1ST JAN NEXT YR |1st uACR>3 OR Urine Protein/Creatine>30 |
 | "http://smartlifehealth.info/smh#53d7a311-70ad-494f-900d-cd07be2ad325" | 15    | CRM01Caa                                                                          | DM | BEFORE START OF FY | Diabetes Register |
 | "http://smartlifehealth.info/smh#799ac512-2854-4b67-9a9e-09915d38f85a" |       | CRM01Cab                                                                          | DM | BEFORE 1ST JAN NEXT YEAR | HbA1c >= 48 OR Fructosamine >= 228 |
@@ -1943,24 +1943,24 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#235b8b9b-b1b9-4c08-aa10-8f10119165fe" |       | NHS NUMBERS                                                                       | EMCRM01E | Missing HbA1c in Financial Year -report |
 | "http://smartlifehealth.info/smh#24efe363-c2e6-47ce-8a37-3ba78e0e04e5" | 16    | CRM00A - Female                                                                   |
 | "http://smartlifehealth.info/smh#c4828d0a-4832-4aa1-b713-03dfc650b75e" | 22    | CRM00A - Male                                                                     |
-| "http://smartlifehealth.info/smh#bc7d0f2b-4300-4791-b5a9-7486271881ac" | 59    | EMCRM00 -report                                                                   |
+| "http://smartlifehealth.info/smh#bc7d0f2b-4300-4791-b5a9-7486271881ac" | 50    | EMCRM00 -report                                                                   |
 | "http://smartlifehealth.info/smh#99317a7d-40d0-4759-8972-f9e16c514266" | 8     | Age < 45                                                                          |
 | "http://smartlifehealth.info/smh#d981b237-af88-4609-a264-05300cf5843e" | 2     | Age >= 45 & < 58                                                                  |
 | "http://smartlifehealth.info/smh#3499fc76-fd96-4910-a3f8-37fb76c49d11" | 2     | Age >= 58 & < 70                                                                  |
 | "http://smartlifehealth.info/smh#cf2167be-bf1f-4b8b-8049-c2ea37997e21" | 4     | Age >= 70                                                                         |
-| "http://smartlifehealth.info/smh#022b8522-7248-4941-9f88-77b6e3517ba2" | 26    | EMCRM00a -report                                                                  |
+| "http://smartlifehealth.info/smh#022b8522-7248-4941-9f88-77b6e3517ba2" | 21    | EMCRM00a -report                                                                  |
 | "http://smartlifehealth.info/smh#665529ad-4089-4d95-b211-b007d8ad6cea" | 6     | Age < 45                                                                          |
 | "http://smartlifehealth.info/smh#2062e6b5-0910-4193-8634-a09af3414d05" | 8     | Age >= 45 & < 58                                                                  |
 | "http://smartlifehealth.info/smh#212c8a65-9570-4112-85cd-d9ff13a51db7" | 5     | Age >= 58 & < 70                                                                  |
 | "http://smartlifehealth.info/smh#dc340629-745d-4285-970d-95487ae84d54" | 3     | Age >= 70                                                                         |
-| "http://smartlifehealth.info/smh#fb507523-c6a7-43bb-ab0a-ef3e84072c1c" | 32    | EMCRM00b -report                                                                  |
+| "http://smartlifehealth.info/smh#fb507523-c6a7-43bb-ab0a-ef3e84072c1c" | 29    | EMCRM00b -report                                                                  |
 | "http://smartlifehealth.info/smh#dbad0b92-e35e-4280-b06d-9e43da1d79cf" | 9     | EMCRM00aa -report                                                                 |
 | "http://smartlifehealth.info/smh#df10a18f-a80d-4528-8242-adf64bd3815e" | 3     | EMCRM00ab -report                                                                 |
-| "http://smartlifehealth.info/smh#980b5d56-4812-4771-89b9-9f8b8960fbdd" | 4     | EMCRM00ac -report                                                                 |
-| "http://smartlifehealth.info/smh#0e07725c-4d32-4fc7-9593-de5aa3422523" | 10    | EMCRM00ad -report                                                                 |
+| "http://smartlifehealth.info/smh#980b5d56-4812-4771-89b9-9f8b8960fbdd" | 3     | EMCRM00ac -report                                                                 |
+| "http://smartlifehealth.info/smh#0e07725c-4d32-4fc7-9593-de5aa3422523" | 6     | EMCRM00ad -report                                                                 |
 | "http://smartlifehealth.info/smh#a09c20ac-91a0-41c7-9ae6-246f18ab2624" | 11    | EMCRM00ba -report                                                                 |
-| "http://smartlifehealth.info/smh#6473d5a0-4bbf-4eb7-beb9-ca2506afe20c" | 12    | EMCRM00bb -report                                                                 |
-| "http://smartlifehealth.info/smh#8d720c6b-a936-403b-9dd9-1d3ba85d372e" | 6     | EMCRM00bc -report                                                                 |
+| "http://smartlifehealth.info/smh#6473d5a0-4bbf-4eb7-beb9-ca2506afe20c" | 10    | EMCRM00bb -report                                                                 |
+| "http://smartlifehealth.info/smh#8d720c6b-a936-403b-9dd9-1d3ba85d372e" | 5     | EMCRM00bc -report                                                                 |
 | "http://smartlifehealth.info/smh#201ae84f-069b-4f85-9ab1-cd6cb06f84cd" | 3     | EMCRM00bd -report                                                                 |
 | "http://smartlifehealth.info/smh#134c64a6-9e08-4993-8c2a-31d50ba41053" | 35    | RISKA02 -report                                                                   |
 | "http://smartlifehealth.info/smh#ef34897b-c56b-447f-9eef-bd7248f74bf2" |       | RISKB02 -report                                                                   |
@@ -2141,45 +2141,45 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#61190920-c39c-4407-80f6-173af739019d" |       | RISK00fc                                                                          | CKD | Age < 50 |
 | "http://smartlifehealth.info/smh#f9803051-cda6-4adc-a2df-a54cf4e877de" | 1     | CRM                                                                               | AF QOF register | AF001 - Patients on the AF register |
 | "http://smartlifehealth.info/smh#12d56ad9-d6dd-444d-bda7-a9d2f82b2a08" |       | CRM                                                                               | Antihypertensive medications | AHM01 | Prescribed in last 6 months |
-| "http://smartlifehealth.info/smh#9612a4e6-5a9e-4d27-af6a-777e8a9942a6" | 142   | CRM                                                                               | BMI00a | BMI > 50 |
-| "http://smartlifehealth.info/smh#9386f41c-8294-4edc-a1b1-29b4517ced90" | 145   | CRM                                                                               | BMI00b | BMI > 48 |
-| "http://smartlifehealth.info/smh#7397ffd7-a47d-4787-aae6-c8330c633fb2" | 148   | CRM                                                                               | BMI00c | BMI > 45 |
-| "http://smartlifehealth.info/smh#9b7f12b8-f429-4832-bc26-c0eb8bd8c99f" | 151   | CRM                                                                               | BMI00d | BMI > 43 |
-| "http://smartlifehealth.info/smh#e7d880dc-c557-4b05-98b2-a46cd0f23835" | 152   | CRM                                                                               | BMI00e | BMI > 40 |
-| "http://smartlifehealth.info/smh#37177c24-1828-47ec-ba99-d642c07f3d36" | 159   | CRM                                                                               | BMI00f | BMI > 38 |
-| "http://smartlifehealth.info/smh#10cb18c0-f4d8-4da3-a7c4-33bd0d3945dc" | 162   | CRM                                                                               | BMI00g | BMI > 35 |
-| "http://smartlifehealth.info/smh#86786890-f110-41a8-9495-1b450f9ebef8" | 181   | CRM                                                                               | BMI00h | BMI > 33 |
-| "http://smartlifehealth.info/smh#15f46d26-4ec1-41cc-809f-e6aa9d38114e" | 204   | CRM                                                                               | BMI00i | BMI > 30 |
-| "http://smartlifehealth.info/smh#6dae9307-f6e3-4cc7-a7f7-ef032cc7eb55" | 213   | CRM                                                                               | BMI00j | BMI > 28 |
+| "http://smartlifehealth.info/smh#9612a4e6-5a9e-4d27-af6a-777e8a9942a6" | 2     | CRM                                                                               | BMI00a | BMI > 50 |
+| "http://smartlifehealth.info/smh#9386f41c-8294-4edc-a1b1-29b4517ced90" | 4     | CRM                                                                               | BMI00b | BMI > 48 |
+| "http://smartlifehealth.info/smh#7397ffd7-a47d-4787-aae6-c8330c633fb2" | 4     | CRM                                                                               | BMI00c | BMI > 45 |
+| "http://smartlifehealth.info/smh#9b7f12b8-f429-4832-bc26-c0eb8bd8c99f" | 4     | CRM                                                                               | BMI00d | BMI > 43 |
+| "http://smartlifehealth.info/smh#e7d880dc-c557-4b05-98b2-a46cd0f23835" | 4     | CRM                                                                               | BMI00e | BMI > 40 |
+| "http://smartlifehealth.info/smh#37177c24-1828-47ec-ba99-d642c07f3d36" | 4     | CRM                                                                               | BMI00f | BMI > 38 |
+| "http://smartlifehealth.info/smh#10cb18c0-f4d8-4da3-a7c4-33bd0d3945dc" | 5     | CRM                                                                               | BMI00g | BMI > 35 |
+| "http://smartlifehealth.info/smh#86786890-f110-41a8-9495-1b450f9ebef8" | 5     | CRM                                                                               | BMI00h | BMI > 33 |
+| "http://smartlifehealth.info/smh#15f46d26-4ec1-41cc-809f-e6aa9d38114e" | 8     | CRM                                                                               | BMI00i | BMI > 30 |
+| "http://smartlifehealth.info/smh#6dae9307-f6e3-4cc7-a7f7-ef032cc7eb55" | 8     | CRM                                                                               | BMI00j | BMI > 28 |
 | "http://smartlifehealth.info/smh#6d07d8b2-c0c5-4fe0-933b-e7d34fb17ab1" |       | CRM                                                                               | BP001a | Systolic Blood Pressure > 179 |
 | "http://smartlifehealth.info/smh#7af33663-f2e3-4b6e-acda-9ff610bfa12d" |       | CRM                                                                               | BP001b | Systolic Blood Pressure > 162 |
 | "http://smartlifehealth.info/smh#1ad6b44b-e5d6-45da-b955-988f4f361180" |       | CRM                                                                               | BP001c | Systolic Blood Pressure > 145 |
-| "http://smartlifehealth.info/smh#d1c231e7-bbda-4ccd-9d98-afa86694083b" | 16    | CRM                                                                               | CHOL00a | Cholesterol:HDL Ratio > 8.5 |
-| "http://smartlifehealth.info/smh#d94c2db3-a903-4676-be58-71cc5b15f361" | 16    | CRM                                                                               | CHOL00b | Cholesterol:HDL Ratio > 8.0 |
-| "http://smartlifehealth.info/smh#ec3e6a93-adb7-486a-94c3-0c594cc6573b" | 16    | CRM                                                                               | CHOL00c | Cholesterol:HDL Ratio > 7.5 |
-| "http://smartlifehealth.info/smh#2272f0ac-e339-415e-94ec-a25e8faab515" | 16    | CRM                                                                               | CHOL00d | Cholesterol:HDL Ratio > 7.0 |
-| "http://smartlifehealth.info/smh#9f332cbf-d57b-4a7e-bd59-753b373bd87b" | 16    | CRM                                                                               | CHOL00e | Cholesterol:HDL Ratio > 6.5 |
-| "http://smartlifehealth.info/smh#df769768-ab0c-477e-9b3a-34ea47f10421" | 17    | CRM                                                                               | CHOL00f | Cholesterol:HDL Ratio > 6.0 |
-| "http://smartlifehealth.info/smh#9868d31c-70de-4faf-86fd-5fddef44636a" | 17    | CRM                                                                               | CHOL00g | Cholesterol:HDL Ratio > 5.5 |
-| "http://smartlifehealth.info/smh#49e6bde9-8948-4c18-a252-7ec2a797c7c7" | 17    | CRM                                                                               | CHOL00h | Cholesterol:HDL Ratio > 5.0 |
-| "http://smartlifehealth.info/smh#bc0fe12f-ac9b-4542-ac1b-e2de2b0c86c6" | 18    | CRM                                                                               | CHOL00i | Cholesterol:HDL Ratio > 4.5 |
-| "http://smartlifehealth.info/smh#7a449521-8576-47d8-a022-eb804764d26a" | 20    | CRM                                                                               | CHOL00j | Cholesterol:HDL Ratio > 4.0 |
+| "http://smartlifehealth.info/smh#d1c231e7-bbda-4ccd-9d98-afa86694083b" | 0     | CRM                                                                               | CHOL00a | Cholesterol:HDL Ratio > 8.5 |
+| "http://smartlifehealth.info/smh#d94c2db3-a903-4676-be58-71cc5b15f361" | 0     | CRM                                                                               | CHOL00b | Cholesterol:HDL Ratio > 8.0 |
+| "http://smartlifehealth.info/smh#ec3e6a93-adb7-486a-94c3-0c594cc6573b" | 0     | CRM                                                                               | CHOL00c | Cholesterol:HDL Ratio > 7.5 |
+| "http://smartlifehealth.info/smh#2272f0ac-e339-415e-94ec-a25e8faab515" | 0     | CRM                                                                               | CHOL00d | Cholesterol:HDL Ratio > 7.0 |
+| "http://smartlifehealth.info/smh#9f332cbf-d57b-4a7e-bd59-753b373bd87b" | 0     | CRM                                                                               | CHOL00e | Cholesterol:HDL Ratio > 6.5 |
+| "http://smartlifehealth.info/smh#df769768-ab0c-477e-9b3a-34ea47f10421" | 0     | CRM                                                                               | CHOL00f | Cholesterol:HDL Ratio > 6.0 |
+| "http://smartlifehealth.info/smh#9868d31c-70de-4faf-86fd-5fddef44636a" | 0     | CRM                                                                               | CHOL00g | Cholesterol:HDL Ratio > 5.5 |
+| "http://smartlifehealth.info/smh#49e6bde9-8948-4c18-a252-7ec2a797c7c7" | 0     | CRM                                                                               | CHOL00h | Cholesterol:HDL Ratio > 5.0 |
+| "http://smartlifehealth.info/smh#bc0fe12f-ac9b-4542-ac1b-e2de2b0c86c6" | 0     | CRM                                                                               | CHOL00i | Cholesterol:HDL Ratio > 4.5 |
+| "http://smartlifehealth.info/smh#7a449521-8576-47d8-a022-eb804764d26a" | 0     | CRM                                                                               | CHOL00j | Cholesterol:HDL Ratio > 4.0 |
 | "http://smartlifehealth.info/smh#e722461f-bd9d-4974-b72a-13892834fe1e" | 1     | CRM                                                                               | CKD QOF register | CKD005 - Patients on the CKD register |
-| "http://smartlifehealth.info/smh#a6e1868b-1d7e-4e9c-8fe9-f4cfdaec656d" | 1     | CRM                                                                               | CKD Undiagnosed | CKD01Dd | Latest eGFR<60 & 2nd eGFR<60 btwn 3m &2yrs ago |
+| "http://smartlifehealth.info/smh#a6e1868b-1d7e-4e9c-8fe9-f4cfdaec656d" | 0     | CRM                                                                               | CKD Undiagnosed | CKD01Dd | Latest eGFR<60 & 2nd eGFR<60 btwn 3m &2yrs ago |
 | "http://smartlifehealth.info/smh#013ad17c-0e0c-43ac-8197-51718e60ae73" |       | CRM                                                                               | CKD Undiagnosed | CKD01De | uACR> 3 & 2nd uACR>3 btwn 1 wk & 2 yrs ago |
 | "http://smartlifehealth.info/smh#6d2cd232-81e8-4e7e-a9a8-389099486244" | 12    | CRM                                                                               | DM | Patient having unresolved diabetes code |
 | "http://smartlifehealth.info/smh#0c160ab8-8fd7-4d9e-9fbe-ef4438dcdf37" |       | CRM                                                                               | ETH00b | South Asian Ethnicity |
-| "http://smartlifehealth.info/smh#7a8dcd1a-fe91-4bd7-ad26-5f54f3920b90" | 3     | CRM                                                                               | FHFD01 | Family history of heart disease < 60 |
+| "http://smartlifehealth.info/smh#7a8dcd1a-fe91-4bd7-ad26-5f54f3920b90" | 0     | CRM                                                                               | FHFD01 | Family history of heart disease < 60 |
 | "http://smartlifehealth.info/smh#5c4983af-c5e3-490a-8867-dd35e738661e" |       | CRM                                                                               | Mental health QOF register | MH1_REG - Psychosis, schizophrenia or bipolar |
 | "http://smartlifehealth.info/smh#9b5f701b-aed9-4bb5-afd1-913be87c5494" |       | CRM                                                                               | Mental health QOF register | MH2_REG - Lithium treatment in last 6m |
 | "http://smartlifehealth.info/smh#ac64c6a7-2b35-48f7-9af7-bb0f78ca6a54" |       | CRM                                                                               | SMOK01a | Heavy Smoker |
-| "http://smartlifehealth.info/smh#cbc7aa66-b150-4ec5-b1e9-362280cf17e5" | 4     | CRM                                                                               | SMOK01b | Moderate or Unclassified Smoker |
-| "http://smartlifehealth.info/smh#e8e42d2c-e3fa-4386-9679-25a4880ba770" | 1     | CRM                                                                               | SMOK01c | Light Smoker |
+| "http://smartlifehealth.info/smh#cbc7aa66-b150-4ec5-b1e9-362280cf17e5" | 0     | CRM                                                                               | SMOK01b | Moderate or Unclassified Smoker |
+| "http://smartlifehealth.info/smh#e8e42d2c-e3fa-4386-9679-25a4880ba770" | 0     | CRM                                                                               | SMOK01c | Light Smoker |
 | "http://smartlifehealth.info/smh#ffd659bf-c26b-4818-b560-5072363bf363" |       | CRM                                                                               | Systemic lupus erythematosus |
 | "http://smartlifehealth.info/smh#8fa3fea8-5081-49f5-bead-f9702568e723" | 3262  | RISK00b                                                                           | Gender | Male |
 | "http://smartlifehealth.info/smh#dd63450b-1f0f-49c6-982b-58e9d1b1ead0" |       | RISK00c                                                                           | Ethnicity | Black & Black British patients |
 | "http://smartlifehealth.info/smh#33ea1af2-3574-4ca2-8a83-00bb4b4a9d9e" | 6     | RISK00j                                                                           | Rheumatoid arthritis |
-| "http://smartlifehealth.info/smh#2d19e698-1bad-47ec-a570-d16a908c62b0" | 7     | RISK00l                                                                           | Migraine |
+| "http://smartlifehealth.info/smh#2d19e698-1bad-47ec-a570-d16a908c62b0" | 0     | RISK00l                                                                           | Migraine |
 | "http://smartlifehealth.info/smh#a99e9b9f-f5bf-476d-a45f-3b59c6bab872" | 3823  | RISK00ac                                                                          | Age | Age < 60 |
 | "http://smartlifehealth.info/smh#f516af2c-9414-4afc-90be-ec967b3ce91d" | 4233  | RISK00ab                                                                          | Age | Age < 65 |
 | "http://smartlifehealth.info/smh#8a22dd73-88b0-4d89-81bb-816634a6777a" | 4581  | RISK00aa                                                                          | Age | Age < 70 |
@@ -2202,26 +2202,26 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#f64fa208-839f-4742-889c-a7b3c0e6163e" |       | RISK00rf                                                                          | Systolic Blood Pressure > 145 |
 | "http://smartlifehealth.info/smh#8341b462-b327-4890-aa47-bac1d0841b6c" |       | RISK00rg                                                                          | Systolic Blood Pressure > 145 | Age < 50 |
 | "http://smartlifehealth.info/smh#412da09e-5673-4e8b-8c1b-478d71e105b4" |       | RISK00rh                                                                          | Systolic Blood Pressure > 145 | Age < 35 |
-| "http://smartlifehealth.info/smh#5ac0b65f-d01d-443c-a614-6720d71640a2" | 1     | RISK00pa                                                                          | Cholesterol:HDL Ratio > 8.5 |
-| "http://smartlifehealth.info/smh#f3885f92-bdd9-492c-9958-46527c48998d" | 1     | RISK00pb                                                                          | Cholesterol:HDL Ratio > 8.0 |
-| "http://smartlifehealth.info/smh#41156818-1d49-4860-882d-173a85ebd7e8" | 1     | RISK00qa                                                                          | Cholesterol:HDL Ratio > 8.0 | Age < 53 |
-| "http://smartlifehealth.info/smh#b9011e01-14cd-451d-8f28-e151e31c0843" | 1     | RISK00pc                                                                          | Cholesterol:HDL Ratio > 7.5 |
-| "http://smartlifehealth.info/smh#d2cad24c-d6c7-49ba-9a21-f58da5f4180f" | 1     | RISK00pd                                                                          | Cholesterol:HDL Ratio > 7.0 |
-| "http://smartlifehealth.info/smh#a76a2c71-a68a-4997-8253-e51fdb03f6b8" | 1     | RISK00qb                                                                          | Cholesterol:HDL Ratio > 7.0 | Age < 53 |
-| "http://smartlifehealth.info/smh#1d5df425-021c-489f-8efb-86f08f2c7289" | 1     | RISK00pe                                                                          | Cholesterol:HDL Ratio > 6.5 |
-| "http://smartlifehealth.info/smh#63731174-cff3-48c4-ad0e-58f0dd4066ed" | 1     | RISK00pf                                                                          | Cholesterol:HDL Ratio > 6.0 |
-| "http://smartlifehealth.info/smh#aa1dcfce-26fe-448f-ab9b-6a12fe9679bf" | 1     | RISK00qc                                                                          | Cholesterol:HDL Ratio > 6.0 | Age < 53 |
-| "http://smartlifehealth.info/smh#5cc036f2-fc77-412c-93f5-3cfa77478ecc" | 1     | RISK00pg                                                                          | Cholesterol:HDL Ratio > 5.5 |
-| "http://smartlifehealth.info/smh#cd36a572-746d-4094-a8da-271a495ae194" | 1     | RISK00ph                                                                          | Cholesterol:HDL Ratio > 5.0 |
-| "http://smartlifehealth.info/smh#d623e3a6-8e0a-44a1-9845-4327e505093d" | 1     | RISK00qd                                                                          | Cholesterol:HDL Ratio > 5.0 | Age < 53 |
-| "http://smartlifehealth.info/smh#59e306c9-762d-4df3-9280-547f65ecb9e2" | 1     | RISK00pi                                                                          | Cholesterol:HDL Ratio > 4.5 |
-| "http://smartlifehealth.info/smh#8b6810a7-36d2-43c1-b701-305b0d763128" | 1     | RISK00pj                                                                          | Cholesterol:HDL Ratio > 4.0 |
-| "http://smartlifehealth.info/smh#20188221-ab8e-448a-8b65-fcf8aa08bbac" | 1     | RISK00qe                                                                          | Cholesterol:HDL Ratio > 4.0 | Age < 53 |
-| "http://smartlifehealth.info/smh#39f8d5f9-8303-4884-bbd8-f73190daa866" | 1     | CRM                                                                               | CKD Undiagnosed | CKD01Df | Patients with 2* eGFR<60 or 2*uACR>3 |
+| "http://smartlifehealth.info/smh#5ac0b65f-d01d-443c-a614-6720d71640a2" | 0     | RISK00pa                                                                          | Cholesterol:HDL Ratio > 8.5 |
+| "http://smartlifehealth.info/smh#f3885f92-bdd9-492c-9958-46527c48998d" | 0     | RISK00pb                                                                          | Cholesterol:HDL Ratio > 8.0 |
+| "http://smartlifehealth.info/smh#41156818-1d49-4860-882d-173a85ebd7e8" | 0     | RISK00qa                                                                          | Cholesterol:HDL Ratio > 8.0 | Age < 53 |
+| "http://smartlifehealth.info/smh#b9011e01-14cd-451d-8f28-e151e31c0843" | 0     | RISK00pc                                                                          | Cholesterol:HDL Ratio > 7.5 |
+| "http://smartlifehealth.info/smh#d2cad24c-d6c7-49ba-9a21-f58da5f4180f" | 0     | RISK00pd                                                                          | Cholesterol:HDL Ratio > 7.0 |
+| "http://smartlifehealth.info/smh#a76a2c71-a68a-4997-8253-e51fdb03f6b8" | 0     | RISK00qb                                                                          | Cholesterol:HDL Ratio > 7.0 | Age < 53 |
+| "http://smartlifehealth.info/smh#1d5df425-021c-489f-8efb-86f08f2c7289" | 0     | RISK00pe                                                                          | Cholesterol:HDL Ratio > 6.5 |
+| "http://smartlifehealth.info/smh#63731174-cff3-48c4-ad0e-58f0dd4066ed" | 0     | RISK00pf                                                                          | Cholesterol:HDL Ratio > 6.0 |
+| "http://smartlifehealth.info/smh#aa1dcfce-26fe-448f-ab9b-6a12fe9679bf" | 0     | RISK00qc                                                                          | Cholesterol:HDL Ratio > 6.0 | Age < 53 |
+| "http://smartlifehealth.info/smh#5cc036f2-fc77-412c-93f5-3cfa77478ecc" | 0     | RISK00pg                                                                          | Cholesterol:HDL Ratio > 5.5 |
+| "http://smartlifehealth.info/smh#cd36a572-746d-4094-a8da-271a495ae194" | 0     | RISK00ph                                                                          | Cholesterol:HDL Ratio > 5.0 |
+| "http://smartlifehealth.info/smh#d623e3a6-8e0a-44a1-9845-4327e505093d" | 0     | RISK00qd                                                                          | Cholesterol:HDL Ratio > 5.0 | Age < 53 |
+| "http://smartlifehealth.info/smh#59e306c9-762d-4df3-9280-547f65ecb9e2" | 0     | RISK00pi                                                                          | Cholesterol:HDL Ratio > 4.5 |
+| "http://smartlifehealth.info/smh#8b6810a7-36d2-43c1-b701-305b0d763128" | 0     | RISK00pj                                                                          | Cholesterol:HDL Ratio > 4.0 |
+| "http://smartlifehealth.info/smh#20188221-ab8e-448a-8b65-fcf8aa08bbac" | 0     | RISK00qe                                                                          | Cholesterol:HDL Ratio > 4.0 | Age < 53 |
+| "http://smartlifehealth.info/smh#39f8d5f9-8303-4884-bbd8-f73190daa866" | 0     | CRM                                                                               | CKD Undiagnosed | CKD01Df | Patients with 2* eGFR<60 or 2*uACR>3 |
 | "http://smartlifehealth.info/smh#ac7ab4f0-b98d-4a7d-b1c3-4e5e752cbd46" | 11    | CRM                                                                               | DM QOF register | DM017 - Patients > = aged 17 on the diabetes register |
 | "http://smartlifehealth.info/smh#cd028c61-eb9d-4bc2-b2a4-a0e0b6f2a8d2" | 6479  | CRM                                                                               | ETH00a | Not South Asian Ethnicity |
-| "http://smartlifehealth.info/smh#a3c0d435-af8c-4c8c-8dff-82ffa4f3ac4f" | 1     | RISK00ea                                                                          | Family history of heart disease < 60 | Age < 60 |
-| "http://smartlifehealth.info/smh#ff4177a7-cbeb-412e-9c27-29317631f771" | 1     | RISK00eb                                                                          | Family history of heart disease < 60 | Age < 53 |
+| "http://smartlifehealth.info/smh#a3c0d435-af8c-4c8c-8dff-82ffa4f3ac4f" | 0     | RISK00ea                                                                          | Family history of heart disease < 60 | Age < 60 |
+| "http://smartlifehealth.info/smh#ff4177a7-cbeb-412e-9c27-29317631f771" | 0     | RISK00eb                                                                          | Family history of heart disease < 60 | Age < 53 |
 | "http://smartlifehealth.info/smh#a91c5706-04e0-4c5b-87c2-6c69601ab2fc" |       | RISK00ec                                                                          | Family history of heart disease < 60 | Age < 45 |
 | "http://smartlifehealth.info/smh#5e724c03-5231-43e4-87ea-db02faef2337" |       | RISK00ed                                                                          | Family history of heart disease < 60 | Age < 38 |
 | "http://smartlifehealth.info/smh#96bf7bea-39d3-4463-a3a1-57cfd0fd52f2" |       | RISK00ee                                                                          | Family history of heart disease < 60 | Age < 30 |
@@ -2231,16 +2231,16 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#29b3558a-0f02-4a9c-9d60-738a7e8f7132" |       | RISK00mc                                                                          | Heavy Smoker | Age < 53 |
 | "http://smartlifehealth.info/smh#073e14d6-6ff9-45aa-be43-78d0cd563e44" |       | RISK00md                                                                          | Heavy Smoker | Age < 38 |
 | "http://smartlifehealth.info/smh#a5d2f98c-ad29-409a-a4c0-2573b6d5e99c" |       | RISK00me                                                                          | Heavy Smoker | Age < 30 |
-| "http://smartlifehealth.info/smh#f62c5af3-9703-4593-b588-f9e03176fa7f" | 4     | RISK00na                                                                          | Moderate or Unclassified Smoker |
-| "http://smartlifehealth.info/smh#f245ac54-ec00-4748-a587-336c732f567f" | 1     | RISK00nb                                                                          | Moderate or Unclassified Smoker | Age < 65 |
-| "http://smartlifehealth.info/smh#6ccdf77a-ba54-481d-bccc-0454656e71c5" | 1     | RISK00nc                                                                          | Moderate or Unclassified Smoker | Age < 53 |
-| "http://smartlifehealth.info/smh#f9bd95ab-3e11-41f9-9020-ea0e3b23aecd" | 1     | RISK00nd                                                                          | Moderate or Unclassified Smoker | Age < 38 |
-| "http://smartlifehealth.info/smh#8ae692b4-3dba-471d-ac82-d95b2c01bc8e" | 1     | RISK00ne                                                                          | Moderate or Unclassified Smoker | Age < 30 |
-| "http://smartlifehealth.info/smh#7a3658f4-eabb-445a-a095-3c90332bd74a" | 1     | RISK00o                                                                           | Light Smoker |
+| "http://smartlifehealth.info/smh#f62c5af3-9703-4593-b588-f9e03176fa7f" | 0     | RISK00na                                                                          | Moderate or Unclassified Smoker |
+| "http://smartlifehealth.info/smh#f245ac54-ec00-4748-a587-336c732f567f" | 0     | RISK00nb                                                                          | Moderate or Unclassified Smoker | Age < 65 |
+| "http://smartlifehealth.info/smh#6ccdf77a-ba54-481d-bccc-0454656e71c5" | 0     | RISK00nc                                                                          | Moderate or Unclassified Smoker | Age < 53 |
+| "http://smartlifehealth.info/smh#f9bd95ab-3e11-41f9-9020-ea0e3b23aecd" | 0     | RISK00nd                                                                          | Moderate or Unclassified Smoker | Age < 38 |
+| "http://smartlifehealth.info/smh#8ae692b4-3dba-471d-ac82-d95b2c01bc8e" | 0     | RISK00ne                                                                          | Moderate or Unclassified Smoker | Age < 30 |
+| "http://smartlifehealth.info/smh#7a3658f4-eabb-445a-a095-3c90332bd74a" | 0     | RISK00o                                                                           | Light Smoker |
 | "http://smartlifehealth.info/smh#a04a508e-eaf2-4633-8582-9b0d24db4ad7" |       | RISK00ia                                                                          | Systemic lupus erythematosus |
 | "http://smartlifehealth.info/smh#f06ff682-ad6d-47f4-b939-92a508159506" |       | RISK00ib                                                                          | Systemic lupus erythematosus | Age < 45 |
 | "http://smartlifehealth.info/smh#3d4a6ba3-0490-4432-b57a-21c49ed195b4" |       | RISK00ic                                                                          | Systemic lupus erythematosus | Age < 30 |
-| "http://smartlifehealth.info/smh#00641af4-21aa-4caa-949d-a916a0714dfe" | 1     | CRM                                                                               | CKD Undiagnosed | CKD01D | Patients who are likely to have CKD |
+| "http://smartlifehealth.info/smh#00641af4-21aa-4caa-949d-a916a0714dfe" | 0     | CRM                                                                               | CKD Undiagnosed | CKD01D | Patients who are likely to have CKD |
 | "http://smartlifehealth.info/smh#a26aa36c-c626-4b4f-9dff-945c7a05afb8" |       | RISK00da                                                                          | Diabetes | Type 1 Diabetes |
 | "http://smartlifehealth.info/smh#712d6974-2f1c-435a-a53e-b5f11d35adaf" | 1     | RISK00db                                                                          | Diabetes | Type 2 Diabetes |
 | "http://smartlifehealth.info/smh#b18bf0f0-4a4e-4944-ab70-50d3e3083660" | 9     | RISK00dc                                                                          | Diabetes | Age < 65 |
@@ -2251,13 +2251,13 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#f306777b-e370-4165-b05c-68ef6b3621fc" | 1     | RISK00dh                                                                          | Diabetes | Age < 40 |
 | "http://smartlifehealth.info/smh#7b48e216-4f95-4716-a82b-c78fa5d1ff06" | 1     | RISK00di                                                                          | Diabetes | Age < 35 |
 | "http://smartlifehealth.info/smh#360373ff-0177-4f04-ac10-f163837bc876" |       | RISK00dj                                                                          | Diabetes | Age < 30 |
-| "http://smartlifehealth.info/smh#5bf4f0c0-4e9e-40c0-8ce5-8654b7033058" | 16    | RISK00sa                                                                          | BMI > 50 or South Asian and BMI > 48 |
-| "http://smartlifehealth.info/smh#020ee455-1c4c-43d2-b174-ac746a51824a" | 16    | RISK00sb                                                                          | BMI > 45 or South Asian and BMI > 43 |
-| "http://smartlifehealth.info/smh#2a690027-b4bb-490f-8c9d-1a59ef8687da" | 16    | RISK00sc                                                                          | BMI > 40 or South Asian and BMI > 38 |
-| "http://smartlifehealth.info/smh#bfd3e415-2db5-47e5-baee-929d8327f166" | 16    | RISK00sd                                                                          | BMI > 35 or South Asian and BMI > 33 |
-| "http://smartlifehealth.info/smh#b76c138b-7317-45f2-9ff2-665e7a8eeb27" | 16    | RISK00se                                                                          | BMI > 30 or South Asian and BMI > 28 |
+| "http://smartlifehealth.info/smh#5bf4f0c0-4e9e-40c0-8ce5-8654b7033058" | 2     | RISK00sa                                                                          | BMI > 50 or South Asian and BMI > 48 |
+| "http://smartlifehealth.info/smh#020ee455-1c4c-43d2-b174-ac746a51824a" | 4     | RISK00sb                                                                          | BMI > 45 or South Asian and BMI > 43 |
+| "http://smartlifehealth.info/smh#2a690027-b4bb-490f-8c9d-1a59ef8687da" | 4     | RISK00sc                                                                          | BMI > 40 or South Asian and BMI > 38 |
+| "http://smartlifehealth.info/smh#bfd3e415-2db5-47e5-baee-929d8327f166" | 5     | RISK00sd                                                                          | BMI > 35 or South Asian and BMI > 33 |
+| "http://smartlifehealth.info/smh#b76c138b-7317-45f2-9ff2-665e7a8eeb27" | 8     | RISK00se                                                                          | BMI > 30 or South Asian and BMI > 28 |
 | "http://smartlifehealth.info/smh#db84a295-8b8b-4c57-be26-95e861ac14ca" |       | RISK00k                                                                           | Serious Mental Illness |
-| "http://smartlifehealth.info/smh#12048079-cdb9-414a-b79b-149dc45571d5" | 1     | CRM                                                                               | CKD QOF register OR CKD undiagnosed | CKD005 or CKD01D |
+| "http://smartlifehealth.info/smh#12048079-cdb9-414a-b79b-149dc45571d5" | 0     | CRM                                                                               | CKD QOF register OR CKD undiagnosed | CKD005 or CKD01D |
 | "http://smartlifehealth.info/smh#f24c3871-ea8d-4033-b59b-c1b220d3c04f" |       | RISK00fa                                                                          | CKD | Age < 65 |
 | "http://smartlifehealth.info/smh#29eedc02-70f2-4a4c-bf04-b6e827c96b96" |       | RISK00fb                                                                          | CKD | Age < 58 |
 | "http://smartlifehealth.info/smh#52ad0830-99b8-4ef5-9991-aa40e8079105" |       | RISK00fc                                                                          | CKD | Age < 50 |
@@ -2453,45 +2453,45 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#3b8937fe-42a6-48d5-b4d8-851386071aef" |       | RISK00fc                                                                          | CKD | Age < 50 |
 | "http://smartlifehealth.info/smh#e8872f50-953b-4116-bcb4-b5ffb4f25b8f" | 1     | CRM                                                                               | AF QOF register | AF001 - Patients on the AF register |
 | "http://smartlifehealth.info/smh#1994cf47-9da0-4192-952d-200e3586989e" |       | CRM                                                                               | Antihypertensive medications | AHM01 | Prescribed in last 6 months |
-| "http://smartlifehealth.info/smh#54e9204f-0842-406d-9ff2-965dc7c8e4e0" | 142   | CRM                                                                               | BMI00a | BMI > 50 |
-| "http://smartlifehealth.info/smh#e710b150-d5e9-4907-a3cf-a6afce708654" | 145   | CRM                                                                               | BMI00b | BMI > 48 |
-| "http://smartlifehealth.info/smh#bef8789b-f06c-4a95-a98d-c5c0761468ee" | 148   | CRM                                                                               | BMI00c | BMI > 45 |
-| "http://smartlifehealth.info/smh#585c884f-b795-4999-97ce-a5d39c2d37ff" | 151   | CRM                                                                               | BMI00d | BMI > 43 |
-| "http://smartlifehealth.info/smh#93312ceb-4cf2-484a-8fff-7c80095283ea" | 152   | CRM                                                                               | BMI00e | BMI > 40 |
-| "http://smartlifehealth.info/smh#5a3f1849-baf2-4c62-a664-e5ea305373eb" | 159   | CRM                                                                               | BMI00f | BMI > 38 |
-| "http://smartlifehealth.info/smh#5284defb-1d28-4c5a-81e2-c6ebb4ccd649" | 162   | CRM                                                                               | BMI00g | BMI > 35 |
-| "http://smartlifehealth.info/smh#1576cca0-6964-443b-8841-53336a0bc8e0" | 181   | CRM                                                                               | BMI00h | BMI > 33 |
-| "http://smartlifehealth.info/smh#3f13831c-5fb6-4beb-9cff-2097a1e5dcfc" | 204   | CRM                                                                               | BMI00i | BMI > 30 |
-| "http://smartlifehealth.info/smh#0f581e62-e464-454f-95a5-6e85718a438c" | 213   | CRM                                                                               | BMI00j | BMI > 28 |
+| "http://smartlifehealth.info/smh#54e9204f-0842-406d-9ff2-965dc7c8e4e0" | 2     | CRM                                                                               | BMI00a | BMI > 50 |
+| "http://smartlifehealth.info/smh#e710b150-d5e9-4907-a3cf-a6afce708654" | 4     | CRM                                                                               | BMI00b | BMI > 48 |
+| "http://smartlifehealth.info/smh#bef8789b-f06c-4a95-a98d-c5c0761468ee" | 4     | CRM                                                                               | BMI00c | BMI > 45 |
+| "http://smartlifehealth.info/smh#585c884f-b795-4999-97ce-a5d39c2d37ff" | 4     | CRM                                                                               | BMI00d | BMI > 43 |
+| "http://smartlifehealth.info/smh#93312ceb-4cf2-484a-8fff-7c80095283ea" | 4     | CRM                                                                               | BMI00e | BMI > 40 |
+| "http://smartlifehealth.info/smh#5a3f1849-baf2-4c62-a664-e5ea305373eb" | 4     | CRM                                                                               | BMI00f | BMI > 38 |
+| "http://smartlifehealth.info/smh#5284defb-1d28-4c5a-81e2-c6ebb4ccd649" | 5     | CRM                                                                               | BMI00g | BMI > 35 |
+| "http://smartlifehealth.info/smh#1576cca0-6964-443b-8841-53336a0bc8e0" | 5     | CRM                                                                               | BMI00h | BMI > 33 |
+| "http://smartlifehealth.info/smh#3f13831c-5fb6-4beb-9cff-2097a1e5dcfc" | 8     | CRM                                                                               | BMI00i | BMI > 30 |
+| "http://smartlifehealth.info/smh#0f581e62-e464-454f-95a5-6e85718a438c" | 8     | CRM                                                                               | BMI00j | BMI > 28 |
 | "http://smartlifehealth.info/smh#1303e408-5d7e-4e6d-9c88-009cab915f1b" |       | CRM                                                                               | BP001a | Systolic Blood Pressure > 179 |
 | "http://smartlifehealth.info/smh#bf59cd45-0b77-47e0-af00-be28a6480b5f" |       | CRM                                                                               | BP001b | Systolic Blood Pressure > 162 |
 | "http://smartlifehealth.info/smh#68db0dc5-1ed9-4bef-bca6-ca9a4e10e931" |       | CRM                                                                               | BP001c | Systolic Blood Pressure > 145 |
-| "http://smartlifehealth.info/smh#82435511-73f3-4e46-a8f7-e3a6fa22043d" | 16    | CRM                                                                               | CHOL00a | Cholesterol:HDL Ratio > 8.5 |
-| "http://smartlifehealth.info/smh#7322d479-0f81-4904-b793-dc8f73f26695" | 16    | CRM                                                                               | CHOL00b | Cholesterol:HDL Ratio > 8.0 |
-| "http://smartlifehealth.info/smh#fc0aa332-8223-42dc-a1d8-3b5e8acf7bdf" | 16    | CRM                                                                               | CHOL00c | Cholesterol:HDL Ratio > 7.5 |
-| "http://smartlifehealth.info/smh#45ad4d1a-48ab-44d9-a994-83da92aa1a17" | 16    | CRM                                                                               | CHOL00d | Cholesterol:HDL Ratio > 7.0 |
-| "http://smartlifehealth.info/smh#4245d467-2f56-4d0e-b348-b723f6eb1681" | 16    | CRM                                                                               | CHOL00e | Cholesterol:HDL Ratio > 6.5 |
-| "http://smartlifehealth.info/smh#758c5c5a-b259-4d66-9df4-ce6e91e47047" | 17    | CRM                                                                               | CHOL00f | Cholesterol:HDL Ratio > 6.0 |
-| "http://smartlifehealth.info/smh#a9995fc9-5eb0-4a80-8821-752a2d931f45" | 17    | CRM                                                                               | CHOL00g | Cholesterol:HDL Ratio > 5.5 |
-| "http://smartlifehealth.info/smh#f069ba26-ebc4-4c28-b917-90036c9fd9f8" | 17    | CRM                                                                               | CHOL00h | Cholesterol:HDL Ratio > 5.0 |
-| "http://smartlifehealth.info/smh#653fa476-de74-41d7-a8e6-223f7a10fc2c" | 18    | CRM                                                                               | CHOL00i | Cholesterol:HDL Ratio > 4.5 |
-| "http://smartlifehealth.info/smh#b746a9dd-5a9e-4ca8-97f0-58b077533a47" | 20    | CRM                                                                               | CHOL00j | Cholesterol:HDL Ratio > 4.0 |
+| "http://smartlifehealth.info/smh#82435511-73f3-4e46-a8f7-e3a6fa22043d" | 0     | CRM                                                                               | CHOL00a | Cholesterol:HDL Ratio > 8.5 |
+| "http://smartlifehealth.info/smh#7322d479-0f81-4904-b793-dc8f73f26695" | 0     | CRM                                                                               | CHOL00b | Cholesterol:HDL Ratio > 8.0 |
+| "http://smartlifehealth.info/smh#fc0aa332-8223-42dc-a1d8-3b5e8acf7bdf" | 0     | CRM                                                                               | CHOL00c | Cholesterol:HDL Ratio > 7.5 |
+| "http://smartlifehealth.info/smh#45ad4d1a-48ab-44d9-a994-83da92aa1a17" | 0     | CRM                                                                               | CHOL00d | Cholesterol:HDL Ratio > 7.0 |
+| "http://smartlifehealth.info/smh#4245d467-2f56-4d0e-b348-b723f6eb1681" | 0     | CRM                                                                               | CHOL00e | Cholesterol:HDL Ratio > 6.5 |
+| "http://smartlifehealth.info/smh#758c5c5a-b259-4d66-9df4-ce6e91e47047" | 0     | CRM                                                                               | CHOL00f | Cholesterol:HDL Ratio > 6.0 |
+| "http://smartlifehealth.info/smh#a9995fc9-5eb0-4a80-8821-752a2d931f45" | 0     | CRM                                                                               | CHOL00g | Cholesterol:HDL Ratio > 5.5 |
+| "http://smartlifehealth.info/smh#f069ba26-ebc4-4c28-b917-90036c9fd9f8" | 0     | CRM                                                                               | CHOL00h | Cholesterol:HDL Ratio > 5.0 |
+| "http://smartlifehealth.info/smh#653fa476-de74-41d7-a8e6-223f7a10fc2c" | 0     | CRM                                                                               | CHOL00i | Cholesterol:HDL Ratio > 4.5 |
+| "http://smartlifehealth.info/smh#b746a9dd-5a9e-4ca8-97f0-58b077533a47" | 0     | CRM                                                                               | CHOL00j | Cholesterol:HDL Ratio > 4.0 |
 | "http://smartlifehealth.info/smh#1479a14e-8d57-458e-9d65-48a75c536081" | 1     | CRM                                                                               | CKD QOF register | CKD005 - Patients on the CKD register |
-| "http://smartlifehealth.info/smh#977cb475-2682-4abc-9377-73205e8e5cf9" | 1     | CRM                                                                               | CKD Undiagnosed | CKD01Dd | Latest eGFR<60 & 2nd eGFR<60 btwn 3m &2yrs ago |
+| "http://smartlifehealth.info/smh#977cb475-2682-4abc-9377-73205e8e5cf9" | 0     | CRM                                                                               | CKD Undiagnosed | CKD01Dd | Latest eGFR<60 & 2nd eGFR<60 btwn 3m &2yrs ago |
 | "http://smartlifehealth.info/smh#444d982a-5820-4264-9625-017303feb5a3" |       | CRM                                                                               | CKD Undiagnosed | CKD01De | uACR> 3 & 2nd uACR>3 btwn 1 wk & 2 yrs ago |
 | "http://smartlifehealth.info/smh#4d20ecc5-74dd-45d6-a41c-e1e16d09e1fc" | 12    | CRM                                                                               | DM | Patient having unresolved diabetes code |
 | "http://smartlifehealth.info/smh#4981e0a4-d77e-4d78-8116-eadbdffd2c77" |       | CRM                                                                               | ETH00b | South Asian Ethnicity |
-| "http://smartlifehealth.info/smh#1813576d-69cf-45af-90cd-b0cdabef3dc6" | 3     | CRM                                                                               | FHFD01 | Family history of heart disease < 60 |
+| "http://smartlifehealth.info/smh#1813576d-69cf-45af-90cd-b0cdabef3dc6" | 0     | CRM                                                                               | FHFD01 | Family history of heart disease < 60 |
 | "http://smartlifehealth.info/smh#94346c45-82cf-45bb-8106-2d30660420b6" |       | CRM                                                                               | Mental health QOF register | MH1_REG - Psychosis, schizophrenia or bipolar |
 | "http://smartlifehealth.info/smh#6ac420fe-6fe2-40cd-b6f9-842ead110f0f" |       | CRM                                                                               | Mental health QOF register | MH2_REG - Lithium treatment in last 6m |
 | "http://smartlifehealth.info/smh#b1aad8d1-5990-453d-b1ad-ab83ffb8aded" |       | CRM                                                                               | SMOK01a | Heavy Smoker |
-| "http://smartlifehealth.info/smh#1a2c3dd9-017f-4e56-8549-e82826103444" | 4     | CRM                                                                               | SMOK01b | Moderate or Unclassified Smoker |
-| "http://smartlifehealth.info/smh#efcbaee0-1220-4922-8497-32e6ba022d07" | 1     | CRM                                                                               | SMOK01c | Light Smoker |
+| "http://smartlifehealth.info/smh#1a2c3dd9-017f-4e56-8549-e82826103444" | 0     | CRM                                                                               | SMOK01b | Moderate or Unclassified Smoker |
+| "http://smartlifehealth.info/smh#efcbaee0-1220-4922-8497-32e6ba022d07" | 0     | CRM                                                                               | SMOK01c | Light Smoker |
 | "http://smartlifehealth.info/smh#cd2d2697-ba99-442b-81f0-b8b73b6a2abe" |       | CRM                                                                               | Systemic lupus erythematosus |
 | "http://smartlifehealth.info/smh#0bc101fa-b4aa-4a05-b442-8d67747e50c0" | 3262  | RISK00b                                                                           | Gender | Male |
 | "http://smartlifehealth.info/smh#09a2c288-7ed4-4d5c-8cae-3c30f0ccd947" |       | RISK00c                                                                           | Ethnicity | Black & Black British patients |
 | "http://smartlifehealth.info/smh#440debb9-d5b0-42fb-96cd-f165233ff2e5" | 6     | RISK00j                                                                           | Rheumatoid arthritis |
-| "http://smartlifehealth.info/smh#4ce4e405-6095-4cee-a74e-72fecad75027" | 7     | RISK00l                                                                           | Migraine |
+| "http://smartlifehealth.info/smh#4ce4e405-6095-4cee-a74e-72fecad75027" | 0     | RISK00l                                                                           | Migraine |
 | "http://smartlifehealth.info/smh#a47bb0b8-0e65-47e1-a0f5-cf8308111be8" | 3823  | RISK00ac                                                                          | Age | Age < 60 |
 | "http://smartlifehealth.info/smh#d12a411c-8769-4d9a-99a1-1492223050c7" | 4233  | RISK00ab                                                                          | Age | Age < 65 |
 | "http://smartlifehealth.info/smh#a8e21b71-5ef2-4500-a56b-60bc8d8748ce" | 4581  | RISK00aa                                                                          | Age | Age < 70 |
@@ -2514,26 +2514,26 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#89b868c4-f055-4855-8941-d90bdddce54b" |       | RISK00rf                                                                          | Systolic Blood Pressure > 145 |
 | "http://smartlifehealth.info/smh#53412ae0-bd8c-4532-9a5a-95327b8b35fd" |       | RISK00rg                                                                          | Systolic Blood Pressure > 145 | Age < 50 |
 | "http://smartlifehealth.info/smh#a0d71e28-c2e3-469b-8298-413985e258c6" |       | RISK00rh                                                                          | Systolic Blood Pressure > 145 | Age < 35 |
-| "http://smartlifehealth.info/smh#6fb9efde-e9a8-4a41-8b2f-7fd8c4da0626" | 1     | RISK00pa                                                                          | Cholesterol:HDL Ratio > 8.5 |
-| "http://smartlifehealth.info/smh#d0687a8a-37ca-4962-b4f3-45ec7757697a" | 1     | RISK00pb                                                                          | Cholesterol:HDL Ratio > 8.0 |
-| "http://smartlifehealth.info/smh#c6ca0856-57f8-4b05-b642-d2fabdfaa91a" | 1     | RISK00qa                                                                          | Cholesterol:HDL Ratio > 8.0 | Age < 53 |
-| "http://smartlifehealth.info/smh#b89192e3-2cea-4968-b463-3674529252e9" | 1     | RISK00pc                                                                          | Cholesterol:HDL Ratio > 7.5 |
-| "http://smartlifehealth.info/smh#3e6ab21f-1c20-4ca4-8aca-ae93ff76035f" | 1     | RISK00pd                                                                          | Cholesterol:HDL Ratio > 7.0 |
-| "http://smartlifehealth.info/smh#19291f75-5665-45aa-91e7-2e7330b63fa9" | 1     | RISK00qb                                                                          | Cholesterol:HDL Ratio > 7.0 | Age < 53 |
-| "http://smartlifehealth.info/smh#301c0790-354c-41e5-a352-52a367f355a0" | 1     | RISK00pe                                                                          | Cholesterol:HDL Ratio > 6.5 |
-| "http://smartlifehealth.info/smh#805c9b17-6bf1-4ca3-9204-dbf3d4be9efa" | 1     | RISK00pf                                                                          | Cholesterol:HDL Ratio > 6.0 |
-| "http://smartlifehealth.info/smh#30025855-6fe2-40aa-907d-04226de1238e" | 1     | RISK00qc                                                                          | Cholesterol:HDL Ratio > 6.0 | Age < 53 |
-| "http://smartlifehealth.info/smh#9c962ff0-4f66-45e0-a3ef-7c4e03dd9c6b" | 1     | RISK00pg                                                                          | Cholesterol:HDL Ratio > 5.5 |
-| "http://smartlifehealth.info/smh#b83f4529-ea3b-4232-a4ef-927b0822d816" | 1     | RISK00ph                                                                          | Cholesterol:HDL Ratio > 5.0 |
-| "http://smartlifehealth.info/smh#a479be77-f222-4f18-8b97-72dfdadce2e6" | 1     | RISK00qd                                                                          | Cholesterol:HDL Ratio > 5.0 | Age < 53 |
-| "http://smartlifehealth.info/smh#9e773ccc-45be-4966-a71d-2b47af1f26f5" | 1     | RISK00pi                                                                          | Cholesterol:HDL Ratio > 4.5 |
-| "http://smartlifehealth.info/smh#80516ea7-3540-431c-82c8-30ef6b711e75" | 1     | RISK00pj                                                                          | Cholesterol:HDL Ratio > 4.0 |
-| "http://smartlifehealth.info/smh#611e9501-203e-488b-87e0-9700b24597b4" | 1     | RISK00qe                                                                          | Cholesterol:HDL Ratio > 4.0 | Age < 53 |
-| "http://smartlifehealth.info/smh#ec087e3b-3af0-4d06-9116-f55f46c47e1f" | 1     | CRM                                                                               | CKD Undiagnosed | CKD01Df | Patients with 2* eGFR<60 or 2*uACR>3 |
+| "http://smartlifehealth.info/smh#6fb9efde-e9a8-4a41-8b2f-7fd8c4da0626" | 0     | RISK00pa                                                                          | Cholesterol:HDL Ratio > 8.5 |
+| "http://smartlifehealth.info/smh#d0687a8a-37ca-4962-b4f3-45ec7757697a" | 0     | RISK00pb                                                                          | Cholesterol:HDL Ratio > 8.0 |
+| "http://smartlifehealth.info/smh#c6ca0856-57f8-4b05-b642-d2fabdfaa91a" | 0     | RISK00qa                                                                          | Cholesterol:HDL Ratio > 8.0 | Age < 53 |
+| "http://smartlifehealth.info/smh#b89192e3-2cea-4968-b463-3674529252e9" | 0     | RISK00pc                                                                          | Cholesterol:HDL Ratio > 7.5 |
+| "http://smartlifehealth.info/smh#3e6ab21f-1c20-4ca4-8aca-ae93ff76035f" | 0     | RISK00pd                                                                          | Cholesterol:HDL Ratio > 7.0 |
+| "http://smartlifehealth.info/smh#19291f75-5665-45aa-91e7-2e7330b63fa9" | 0     | RISK00qb                                                                          | Cholesterol:HDL Ratio > 7.0 | Age < 53 |
+| "http://smartlifehealth.info/smh#301c0790-354c-41e5-a352-52a367f355a0" | 0     | RISK00pe                                                                          | Cholesterol:HDL Ratio > 6.5 |
+| "http://smartlifehealth.info/smh#805c9b17-6bf1-4ca3-9204-dbf3d4be9efa" | 0     | RISK00pf                                                                          | Cholesterol:HDL Ratio > 6.0 |
+| "http://smartlifehealth.info/smh#30025855-6fe2-40aa-907d-04226de1238e" | 0     | RISK00qc                                                                          | Cholesterol:HDL Ratio > 6.0 | Age < 53 |
+| "http://smartlifehealth.info/smh#9c962ff0-4f66-45e0-a3ef-7c4e03dd9c6b" | 0     | RISK00pg                                                                          | Cholesterol:HDL Ratio > 5.5 |
+| "http://smartlifehealth.info/smh#b83f4529-ea3b-4232-a4ef-927b0822d816" | 0     | RISK00ph                                                                          | Cholesterol:HDL Ratio > 5.0 |
+| "http://smartlifehealth.info/smh#a479be77-f222-4f18-8b97-72dfdadce2e6" | 0     | RISK00qd                                                                          | Cholesterol:HDL Ratio > 5.0 | Age < 53 |
+| "http://smartlifehealth.info/smh#9e773ccc-45be-4966-a71d-2b47af1f26f5" | 0     | RISK00pi                                                                          | Cholesterol:HDL Ratio > 4.5 |
+| "http://smartlifehealth.info/smh#80516ea7-3540-431c-82c8-30ef6b711e75" | 0     | RISK00pj                                                                          | Cholesterol:HDL Ratio > 4.0 |
+| "http://smartlifehealth.info/smh#611e9501-203e-488b-87e0-9700b24597b4" | 0     | RISK00qe                                                                          | Cholesterol:HDL Ratio > 4.0 | Age < 53 |
+| "http://smartlifehealth.info/smh#ec087e3b-3af0-4d06-9116-f55f46c47e1f" | 0     | CRM                                                                               | CKD Undiagnosed | CKD01Df | Patients with 2* eGFR<60 or 2*uACR>3 |
 | "http://smartlifehealth.info/smh#57e16eaf-e88f-4fc8-a21c-952d923bd345" | 11    | CRM                                                                               | DM QOF register | DM017 - Patients > = aged 17 on the diabetes register |
 | "http://smartlifehealth.info/smh#2d6f234b-89a5-4959-a9f2-a43804fdabce" | 6479  | CRM                                                                               | ETH00a | Not South Asian Ethnicity |
-| "http://smartlifehealth.info/smh#dde62ffa-4d08-44ee-b360-751a3081aed5" | 1     | RISK00ea                                                                          | Family history of heart disease < 60 | Age < 60 |
-| "http://smartlifehealth.info/smh#9c582e8b-ad64-428e-bb5a-a77674d40fb8" | 1     | RISK00eb                                                                          | Family history of heart disease < 60 | Age < 53 |
+| "http://smartlifehealth.info/smh#dde62ffa-4d08-44ee-b360-751a3081aed5" | 0     | RISK00ea                                                                          | Family history of heart disease < 60 | Age < 60 |
+| "http://smartlifehealth.info/smh#9c582e8b-ad64-428e-bb5a-a77674d40fb8" | 0     | RISK00eb                                                                          | Family history of heart disease < 60 | Age < 53 |
 | "http://smartlifehealth.info/smh#cadbde8d-448c-4ed2-9497-d63f515a22f3" |       | RISK00ec                                                                          | Family history of heart disease < 60 | Age < 45 |
 | "http://smartlifehealth.info/smh#ac5f37a9-6fcf-43dd-aa92-5f4c8720b7e2" |       | RISK00ed                                                                          | Family history of heart disease < 60 | Age < 38 |
 | "http://smartlifehealth.info/smh#15fb5b68-7209-43de-99c4-23d2fa82fbc7" |       | RISK00ee                                                                          | Family history of heart disease < 60 | Age < 30 |
@@ -2543,16 +2543,16 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#3485c17e-c970-42e6-b2ab-68a086694893" |       | RISK00mc                                                                          | Heavy Smoker | Age < 53 |
 | "http://smartlifehealth.info/smh#9d564bf7-0eb3-4ee5-ad3b-90f9c3317a1f" |       | RISK00md                                                                          | Heavy Smoker | Age < 38 |
 | "http://smartlifehealth.info/smh#9f0f1668-de92-4caa-9328-95fe91ee8138" |       | RISK00me                                                                          | Heavy Smoker | Age < 30 |
-| "http://smartlifehealth.info/smh#04dfa094-9d1f-4b0e-bf6a-4a46c771c4cc" | 4     | RISK00na                                                                          | Moderate or Unclassified Smoker |
-| "http://smartlifehealth.info/smh#47f91599-05ce-49ae-b6a2-9a14db7b7831" | 1     | RISK00nb                                                                          | Moderate or Unclassified Smoker | Age < 65 |
-| "http://smartlifehealth.info/smh#26f0f993-956e-4434-bd25-860e50ea0307" | 1     | RISK00nc                                                                          | Moderate or Unclassified Smoker | Age < 53 |
-| "http://smartlifehealth.info/smh#cc20a6b3-b59d-4796-b5b6-6d478b18f5f6" | 1     | RISK00nd                                                                          | Moderate or Unclassified Smoker | Age < 38 |
-| "http://smartlifehealth.info/smh#0ead284b-4b6f-4d37-91e1-4f5d7cbf3a8f" | 1     | RISK00ne                                                                          | Moderate or Unclassified Smoker | Age < 30 |
-| "http://smartlifehealth.info/smh#0e1ec059-cc64-49d0-8432-eff86eea7d4f" | 1     | RISK00o                                                                           | Light Smoker |
+| "http://smartlifehealth.info/smh#04dfa094-9d1f-4b0e-bf6a-4a46c771c4cc" | 0     | RISK00na                                                                          | Moderate or Unclassified Smoker |
+| "http://smartlifehealth.info/smh#47f91599-05ce-49ae-b6a2-9a14db7b7831" | 0     | RISK00nb                                                                          | Moderate or Unclassified Smoker | Age < 65 |
+| "http://smartlifehealth.info/smh#26f0f993-956e-4434-bd25-860e50ea0307" | 0     | RISK00nc                                                                          | Moderate or Unclassified Smoker | Age < 53 |
+| "http://smartlifehealth.info/smh#cc20a6b3-b59d-4796-b5b6-6d478b18f5f6" | 0     | RISK00nd                                                                          | Moderate or Unclassified Smoker | Age < 38 |
+| "http://smartlifehealth.info/smh#0ead284b-4b6f-4d37-91e1-4f5d7cbf3a8f" | 0     | RISK00ne                                                                          | Moderate or Unclassified Smoker | Age < 30 |
+| "http://smartlifehealth.info/smh#0e1ec059-cc64-49d0-8432-eff86eea7d4f" | 0     | RISK00o                                                                           | Light Smoker |
 | "http://smartlifehealth.info/smh#64cc36b7-60d6-4170-b97d-840de9a255a0" |       | RISK00ia                                                                          | Systemic lupus erythematosus |
 | "http://smartlifehealth.info/smh#cc39a055-23b9-4371-899d-1fd92b6e7536" |       | RISK00ib                                                                          | Systemic lupus erythematosus | Age < 45 |
 | "http://smartlifehealth.info/smh#50f8e855-d340-4b7d-9b92-a8553a9da0d8" |       | RISK00ic                                                                          | Systemic lupus erythematosus | Age < 30 |
-| "http://smartlifehealth.info/smh#a617f373-3576-42ab-9087-b5046178ffe3" | 1     | CRM                                                                               | CKD Undiagnosed | CKD01D | Patients who are likely to have CKD |
+| "http://smartlifehealth.info/smh#a617f373-3576-42ab-9087-b5046178ffe3" | 0     | CRM                                                                               | CKD Undiagnosed | CKD01D | Patients who are likely to have CKD |
 | "http://smartlifehealth.info/smh#798713c1-f660-4acd-81b1-51090665491a" |       | RISK00da                                                                          | Diabetes | Type 1 Diabetes |
 | "http://smartlifehealth.info/smh#54cc5f0c-cb82-48ea-b972-6ab090d0aa3b" | 1     | RISK00db                                                                          | Diabetes | Type 2 Diabetes |
 | "http://smartlifehealth.info/smh#b662f0a6-435a-4986-ac8c-5957b4237c11" | 9     | RISK00dc                                                                          | Diabetes | Age < 65 |
@@ -2563,13 +2563,13 @@ instead of its name, for every IRI in the table below.
 | "http://smartlifehealth.info/smh#328f516b-61b2-4a20-b37b-da9329989828" | 1     | RISK00dh                                                                          | Diabetes | Age < 40 |
 | "http://smartlifehealth.info/smh#0ec13858-7e1a-4d5a-a291-6f327347390a" | 1     | RISK00di                                                                          | Diabetes | Age < 35 |
 | "http://smartlifehealth.info/smh#a1c7d371-c6ce-4252-8c14-ec979633b3a5" |       | RISK00dj                                                                          | Diabetes | Age < 30 |
-| "http://smartlifehealth.info/smh#e1a2db51-ad42-41ba-89c5-02f262484729" | 16    | RISK00sa                                                                          | BMI > 50 or South Asian and BMI > 48 |
-| "http://smartlifehealth.info/smh#694f3adf-dde7-402f-a15c-50b86349ffdf" | 16    | RISK00sb                                                                          | BMI > 45 or South Asian and BMI > 43 |
-| "http://smartlifehealth.info/smh#bd0c0c29-eff6-40e3-9388-5c5926d82e5c" | 16    | RISK00sc                                                                          | BMI > 40 or South Asian and BMI > 38 |
-| "http://smartlifehealth.info/smh#f3f44660-016e-4db6-8e44-eaf50e715267" | 16    | RISK00sd                                                                          | BMI > 35 or South Asian and BMI > 33 |
-| "http://smartlifehealth.info/smh#302435fa-048c-45dc-96b2-97458b1a0887" | 16    | RISK00se                                                                          | BMI > 30 or South Asian and BMI > 28 |
+| "http://smartlifehealth.info/smh#e1a2db51-ad42-41ba-89c5-02f262484729" | 2     | RISK00sa                                                                          | BMI > 50 or South Asian and BMI > 48 |
+| "http://smartlifehealth.info/smh#694f3adf-dde7-402f-a15c-50b86349ffdf" | 4     | RISK00sb                                                                          | BMI > 45 or South Asian and BMI > 43 |
+| "http://smartlifehealth.info/smh#bd0c0c29-eff6-40e3-9388-5c5926d82e5c" | 4     | RISK00sc                                                                          | BMI > 40 or South Asian and BMI > 38 |
+| "http://smartlifehealth.info/smh#f3f44660-016e-4db6-8e44-eaf50e715267" | 5     | RISK00sd                                                                          | BMI > 35 or South Asian and BMI > 33 |
+| "http://smartlifehealth.info/smh#302435fa-048c-45dc-96b2-97458b1a0887" | 8     | RISK00se                                                                          | BMI > 30 or South Asian and BMI > 28 |
 | "http://smartlifehealth.info/smh#10a6219a-43ad-44ce-babb-31db09c157b7" |       | RISK00k                                                                           | Serious Mental Illness |
-| "http://smartlifehealth.info/smh#1e8b15e7-1a4e-41a3-a5e9-2f74c912f885" | 1     | CRM                                                                               | CKD QOF register OR CKD undiagnosed | CKD005 or CKD01D |
+| "http://smartlifehealth.info/smh#1e8b15e7-1a4e-41a3-a5e9-2f74c912f885" | 0     | CRM                                                                               | CKD QOF register OR CKD undiagnosed | CKD005 or CKD01D |
 | "http://smartlifehealth.info/smh#6b631abe-a185-464d-975e-730bc530d0a5" |       | RISK00fa                                                                          | CKD | Age < 65 |
 | "http://smartlifehealth.info/smh#8943d397-1048-4dee-8bb3-affe43a9cec7" |       | RISK00fb                                                                          | CKD | Age < 58 |
 | "http://smartlifehealth.info/smh#4d464655-9f35-44e2-9b3a-d5fb5104b47e" |       | RISK00fc                                                                          | CKD | Age < 50 |
