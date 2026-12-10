@@ -22,7 +22,7 @@ if (!baseline) {
 const { hostname } = new URL(url);
 console.log(`Marking ${baseline.name} as applied (without running it) in ${hostname}/${DATASET_SCHEMA}`);
 if (!process.argv.includes("--confirm")) {
-  console.log("Nothing changed. Check that database's tables match the baseline, then run again with --confirm.");
+  console.log("Nothing changes found. Check database tables match the baseline, then run again with --confirm.");
   process.exit(0);
 }
 
