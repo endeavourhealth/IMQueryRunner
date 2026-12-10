@@ -1,0 +1,2 @@
+# checks if migration file edited after application
+server/db/migrations/** text eol=lf

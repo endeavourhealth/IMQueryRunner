@@ -1,3 +1,4 @@
 #!/usr/bin/env sh
 node ./scripts/commit-link-check.js
+pnpm db:check
 npx lint-staged

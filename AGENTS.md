@@ -17,9 +17,10 @@ Use `pnpm` as the package manager.
 - **Build**: `pnpm build`
 - **Tests**: `pnpm test:unit`
 - **Type Check**: `npx vue-tsc`
-- **Database Schema Sync**:
-  - `pnpm drizzle-pull`: Pulls the MySQL schema (alias for `pnpm drizzle-pull-mysql`).
-  - `pnpm drizzle-pull-mysql`: Pulls the MySQL schema.
+- **Database migrations** (see [docs/DB_MIGRATIONS.MD](./docs/DB_MIGRATIONS.MD)): the `dataset` tables are defined in `server/db/mysql/datasetTables.ts` and the app applies migrations when it starts.
+  - `pnpm db:generate --name=<change>`: Writes a migration for a change to `datasetTables.ts`. Commit it with the change; never edit one that has been applied.
+  - `pnpm db:check`: Checks the migration files are consistent (`drizzle-kit check`).
+  - `pnpm db:baseline`: Marks the first migration as applied on a database created before migrations.
 
 ## Coding Style & Naming Conventions
 - **TypeScript**: Strictly enforced; `typescript.typeCheck` is enabled in `nuxt.config.ts`.

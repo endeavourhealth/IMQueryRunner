@@ -1,6 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import Aura from "@primeuix/themes/aura";
 import tailwindcss from "@tailwindcss/vite";
+import { cpSync } from "node:fs";
+import { join } from "node:path";
 
 const IM_FONTS_ORIGIN = "https://im.endhealth.co.uk";
 
@@ -36,6 +38,12 @@ export default defineNuxtConfig({
     devtools: { enabled: true }
   },
   nitro: {
+    hooks: {
+      compiled(nitro) {
+        if (nitro.options.dev) return;
+        cpSync("server/db/migrations", join(nitro.options.output.serverDir, "migrations"), { recursive: true });
+      }
+    },
     scheduledTasks: {
       //[process.env.QUERY_KILL_INTERVAL_CRON as string]: ['kill-queries']
       //[process.env.QUERY_RUNTIME_DAILY_CRON as string]: ['run-query-daily']
@@ -47,6 +55,8 @@ export default defineNuxtConfig({
     }
   },
   runtimeConfig: {
+    // NUXT_MIGRATIONS_DIR (default path server/plugins/00.migrate.ts)
+    migrationsDir: "",
     casdoor: {
       url: process.env.CASDOOR_URL,
       organisation: process.env.CASDOOR_ORGANISATION_NAME,
