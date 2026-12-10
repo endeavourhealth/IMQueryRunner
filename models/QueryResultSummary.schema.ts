@@ -22,7 +22,14 @@ export const QueryResultSummarySchema = z.strictObject({
   /** Result ids of the sub queries this result used directly, as recorded when the job ran */
   subQueryResultIds: z.array(z.number()).optional(),
   /** Copied from an earlier result of the daily cache rather than computed. Not set for an indicator */
-  fromDailyCache: z.boolean().optional()
+  fromDailyCache: z.boolean().optional(),
+  cachedFrom: z
+    .object({
+      queryResultId: z.number(),
+      endTime: z.date().nullable(),
+      jobId: z.number().optional()
+    })
+    .optional()
 });
 
 export type QueryResultSummary = z.output<typeof QueryResultSummarySchema>;

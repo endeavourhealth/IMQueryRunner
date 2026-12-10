@@ -25,6 +25,7 @@
             v-model:expandedKeys="expandedKeys"
             :value="nodes"
             :paginator="true"
+            :first="(page - 1) * rows"
             :rows="rows"
             :scrollable="true"
             scrollHeight="flex"
@@ -40,7 +41,12 @@
             <Column field="name" header="Name" :expander="true">
               <template #body="{ node }: { node: QueueNode }">
                 <span v-if="node.data.kind === 'job'">{{ node.data.job.jobName }}</span>
-                <span v-else>{{ node.data.summary.queryName }}</span>
+                <span
+                  v-else
+                  :data-node-key="node.key"
+                  :class="{ 'rounded bg-(--p-highlight-background) px-1 transition-colors': highlightedKey === node.key }"
+                  >{{ node.data.summary.queryName }}</span
+                >
               </template>
             </Column>
             <Column field="count" header="Count">
@@ -82,9 +88,12 @@
                   <Tag :severity="getStatusSeverity(node.data.summary.status)" :value="node.data.summary.status" />
                   <Tag
                     v-if="node.data.summary.fromDailyCache"
-                    v-tooltip.bottom="'Copied from a result computed earlier today'"
+                    v-tooltip.bottom="getCachedTooltip(node.data.summary)"
                     severity="secondary"
                     value="CACHED"
+                    :class="{ 'cursor-pointer': !!node.data.summary.cachedFrom?.jobId }"
+                    @click="showCacheSource(node.data.summary)"
+                    data-testid="cached-tag"
                   />
                 </span>
               </template>
@@ -176,7 +185,7 @@ import { JobStatus } from "~~/enums";
 import type { Job, QueryResultSummary, QueueUpdate } from "~~/models";
 
 import type { Ref } from "vue";
-import { onMounted, ref } from "vue";
+import { nextTick, onMounted, ref } from "vue";
 
 import { IMQType } from "@endeavour/vue-library/enums";
 import type { Argument } from "@endeavour/vue-library/models";
@@ -228,6 +237,7 @@ const reportMenuItems: MenuItem[] = (Object.keys(QUERY_REPORT_SUITES) as QueryRe
 const adminView = false; //TODO: determine admin view based on user role and preference
 
 type QueueNodeData = { kind: "job"; job: Job } | { kind: "query"; job: Job; summary: QueryResultSummary };
+
 interface QueueNode {
   key: string;
   data: QueueNodeData;
@@ -241,14 +251,25 @@ const expandedKeys: Ref<TreeTableExpandedKeys> = ref({});
 // tree up front could be far larger than what is ever looked at. Keys are paths, so a shared sub query gets a different key under each parent.
 const nodes = computed(() => jobs.value.map(jobNode));
 
-function jobNode(job: Job): QueueNode {
-  const key = `job-${job.id}`;
-  const summaries = getResultSummaries(job.id) ?? [];
-  const subQueriesOf = subQueryLookup(summaries);
-  // The job's own queries: one entry per query request, as the sub query results of one query can share its iri with another
-  const topLevel = [...new Set(job.queryRequests.map(queryRequest => queryRequest.query?.iri))]
+function topLevelSummaries(job: Job, summaries: QueryResultSummary[]): QueryResultSummary[] {
+  return [...new Set(job.queryRequests.map(queryRequest => queryRequest.query?.iri))]
     .map(iri => summaries.find(summary => summary.queryIri === iri))
     .filter((summary): summary is QueryResultSummary => !!summary);
+}
+
+function jobKey(job: Job): string {
+  return `job-${job.id}`;
+}
+
+function queryKey(parentKey: string, summary: QueryResultSummary): string {
+  return `${parentKey}/${summary.queryResultId ?? `indicator-${summary.indicatorResultId}`}`;
+}
+
+function jobNode(job: Job): QueueNode {
+  const key = jobKey(job);
+  const summaries = getResultSummaries(job.id) ?? [];
+  const subQueriesOf = subQueryLookup(summaries);
+  const topLevel = topLevelSummaries(job, summaries);
   return {
     key,
     data: { kind: "job", job },
@@ -258,7 +279,7 @@ function jobNode(job: Job): QueueNode {
 }
 
 function queryNode(parentKey: string, job: Job, summary: QueryResultSummary, subQueriesOf: (summary: QueryResultSummary) => QueryResultSummary[]): QueueNode {
-  const key = `${parentKey}/${summary.queryResultId ?? `indicator-${summary.indicatorResultId}`}`;
+  const key = queryKey(parentKey, summary);
   const subQueries = subQueriesOf(summary);
   return {
     key,
@@ -266,6 +287,64 @@ function queryNode(parentKey: string, job: Job, summary: QueryResultSummary, sub
     leaf: !subQueries.length,
     children: expandedKeys.value[key] ? subQueries.map(sub => queryNode(key, job, sub, subQueriesOf)) : []
   };
+}
+
+/**
+ * The tree keys from the job down to the result `queryResultId`, along the shortest path, the same keys `jobNode` and `queryNode` give
+ * them. Undefined when the job's tree does not hold that result.
+ */
+function pathToResult(job: Job, queryResultId: number): string[] | undefined {
+  const summaries = getResultSummaries(job.id) ?? [];
+  const subQueriesOf = subQueryLookup(summaries);
+  const root = jobKey(job);
+  const queue = topLevelSummaries(job, summaries).map(summary => ({ summary, path: [root, queryKey(root, summary)] }));
+  // A sub query shared by several queries is reached more than once: the first time is the shortest path, and it also ends any cycle
+  const seen = new Set<QueryResultSummary>(queue.map(item => item.summary));
+  for (const { summary, path } of queue) {
+    if (summary.queryResultId === queryResultId) return path;
+    for (const sub of subQueriesOf(summary)) {
+      if (seen.has(sub)) continue;
+      seen.add(sub);
+      queue.push({ summary: sub, path: [...path, queryKey(path.at(-1)!, sub)] });
+    }
+  }
+  return undefined;
+}
+
+const highlightedKey = ref<string>();
+let highlightTimer: ReturnType<typeof setTimeout> | undefined;
+
+function getCachedTooltip(summary: QueryResultSummary): string {
+  const source = summary.cachedFrom;
+  if (!source) return "Copied from a result computed earlier today. That result has since been deleted.";
+  const finished = source.endTime ? `that finished at ${getDisplayDateTime(source.endTime)}` : "computed earlier today";
+  return source.jobId ? `Copied from a result ${finished}. Click to show it.` : `Copied from a result ${finished}, in another user's job.`;
+}
+
+/** Shows the result a cached result was copied from: goes to the page of its job, expands the tree down to it and highlights it */
+async function showCacheSource(summary: QueryResultSummary) {
+  const source = summary.cachedFrom;
+  if (!source?.jobId) return;
+  if (!jobs.value.some(job => job.id === source.jobId)) await initSearch(source.jobId);
+  const job = jobs.value.find(item => item.id === source.jobId);
+  const path = job && pathToResult(job, source.queryResultId);
+  if (!path) {
+    toast.add({ severity: "warn", summary: "Cached result", detail: "The result this one was copied from could not be found", life: 5000 });
+    return;
+  }
+
+  const expanded = { ...expandedKeys.value };
+  for (const key of path.slice(0, -1)) expanded[key] = true;
+  expandedKeys.value = expanded;
+  const targetKey = path.at(-1)!;
+  highlightedKey.value = targetKey;
+  clearTimeout(highlightTimer);
+  highlightTimer = setTimeout(() => {
+    if (highlightedKey.value === targetKey) highlightedKey.value = undefined;
+  }, 4000);
+
+  await nextTick();
+  document.querySelector(`[data-node-key="${CSS.escape(targetKey)}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
 }
 
 function getResultSummaries(jobId: number): QueryResultSummary[] | undefined {
@@ -324,20 +403,24 @@ watch(selectedInterval, async () => {
   }
 });
 
-async function initSearch() {
+/** Loads the current page of jobs, or with `jobId` the page that holds that job */
+async function initSearch(jobId?: number) {
   searchLoading.value = true;
   try {
     const results = await $fetch<{
       totalCount: number;
       result: Job[];
+      page: number;
     }>("/api/queue", {
       query: {
         userId: userStore.currentUser?.id,
         page: page.value,
-        size: rows.value
+        size: rows.value,
+        jobId
       }
     });
     if (results) {
+      if (jobId) page.value = results.page;
       const summaries = await loadResultSummaries(results.result);
       const sortedJobs = results.result.sort((a, b) => {
         if (!a.queueDate) return 1;
@@ -712,6 +795,7 @@ function getDisplayRunTime(data: Job) {
 onBeforeUnmount(() => {
   disposed = true;
   stopPolling();
+  clearTimeout(highlightTimer);
   document.removeEventListener("visibilitychange", handleVisibilityChange);
   disconnectWebSocket();
 });
