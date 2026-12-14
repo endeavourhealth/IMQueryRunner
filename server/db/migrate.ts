@@ -1,11 +1,9 @@
-import { getTableName } from "drizzle-orm";
 import { readMigrationFiles } from "drizzle-orm/migrator";
 import { drizzle } from "drizzle-orm/mysql2";
 import { migrate } from "drizzle-orm/mysql2/migrator";
 import mysql, { type RowDataPacket } from "mysql2/promise";
 import { createHash } from "node:crypto";
 
-import * as migrationTables from "./migrations.schema";
 import { DATASET_SCHEMA } from "./mysql/datasetTables";
 
 const MIGRATIONS_TABLE = "__drizzle_migrations";
@@ -30,12 +28,6 @@ export async function runMigrations({ uri, migrationsFolder, log }: { uri: strin
   const conn = await mysql.createConnection({ uri });
   let locked = false;
   try {
-    // Checked first: CREATE DATABASE IF NOT EXISTS is refused, even for a database that exists, without the CREATE privilege
-    const [schemas] = await conn.query<RowDataPacket[]>("SELECT 1 FROM information_schema.schemata WHERE schema_name = ?", [DATASET_SCHEMA]);
-    if (schemas.length === 0) {
-      log.info(`Creating database ${DATASET_SCHEMA}`);
-      await conn.query(`CREATE DATABASE IF NOT EXISTS \`${DATASET_SCHEMA}\``);
-    }
     await conn.query(`USE \`${DATASET_SCHEMA}\``);
 
     const [[lock]] = await conn.query<RowDataPacket[]>("SELECT GET_LOCK(?, ?) AS acquired", [LOCK_NAME, LOCK_TIMEOUT_SECONDS]);
@@ -44,13 +36,6 @@ export async function runMigrations({ uri, migrationsFolder, log }: { uri: strin
 
     const local = readMigrationFiles({ migrationsFolder });
     const applied = await appliedMigrations(conn);
-
-    if (applied.length === 0 && (await hasAppTables(conn))) {
-      throw new MigrationError(
-        `The ${DATASET_SCHEMA} database already has the app's tables but no migration history, so the first migration would fail or ` +
-          `duplicate them. Check the database matches ${local[0]!.name}, then mark it as applied with \`pnpm db:baseline\` (docs/DB_MIGRATIONS.MD).`
-      );
-    }
 
     const appliedByName = new Map(applied.map(m => [m.name, m.hash]));
     const edited = local.filter(m => appliedByName.has(m.name) && !hashMatches(appliedByName.get(m.name)!, m.sql));
@@ -99,10 +84,4 @@ async function appliedMigrations(conn: mysql.Connection): Promise<AppliedMigrati
   if (tables.length === 0) return [];
   const [rows] = await conn.query<AppliedMigration[]>(`SELECT name, hash FROM \`${MIGRATIONS_TABLE}\``);
   return rows;
-}
-
-async function hasAppTables(conn: mysql.Connection): Promise<boolean> {
-  const names = Object.values(migrationTables).map(table => getTableName(table));
-  const [rows] = await conn.query<RowDataPacket[]>("SELECT 1 FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name IN (?)", [names]);
-  return rows.length > 0;
 }

@@ -46,9 +46,9 @@ export async function createJobEntry(jobRequest: JobRequest, accessToken: string
     jobName: jobRequest.jobName || (firstQueryName ? `Job ${firstQueryName}` : "Unnamed Job"),
     queryRequests: orderedQueryRequests,
     // The daily cache flags are stored in the start_of_day_snapshot columns
-    startOfDaySnapshot: jobRequest.saveAsDailyCache ? 1 : 0,
-    persistent: jobRequest.persistent ? 1 : 0,
-    useStartOfDaySnapshot: jobRequest.useDailyCache ? 1 : 0,
+    startOfDaySnapshot: !!jobRequest.saveAsDailyCache,
+    persistent: !!jobRequest.persistent,
+    useStartOfDaySnapshot: !!jobRequest.useDailyCache,
     userId: userId,
     queueDate: now,
     status: JobStatus.QUEUED,
@@ -65,7 +65,8 @@ export async function createJobEntry(jobRequest: JobRequest, accessToken: string
 /** The job, or undefined when there is none (e.g. it was deleted while its messages were still queued). For the queue consumer. */
 export async function findJobById(jobId: number): Promise<Job | undefined> {
   const jobs = await mysqlDb.select().from(jobTable).where(eq(jobTable.id, jobId));
-  return jobs[0];
+  // The job columns allow NULL in the database, but createJob always fills the ones Job requires
+  return jobs[0] as Job | undefined;
 }
 
 export async function getJobById(jobId: number): Promise<Job> {
@@ -89,16 +90,17 @@ export async function getJobForUser(jobId: number, userId: string): Promise<Job>
   if (!job) {
     throw createError({ status: 404, statusText: ErrorCode.MissingDataError, message: "Queue job not found" });
   }
-  return job;
+  return job as Job;
 }
 
 /** Loads the jobs in `jobIds` that belong to `userId`, in one query. Ids that are missing or owned by someone else are simply absent. */
 export async function getJobsForUser(jobIds: number[], userId: string): Promise<Job[]> {
   if (!jobIds.length) return [];
-  return mysqlDb
+  const jobs = await mysqlDb
     .select()
     .from(jobTable)
     .where(and(inArray(jobTable.id, jobIds), eq(jobTable.userId, userId)));
+  return jobs as Job[];
 }
 
 /** Rows removed per statement when clearing result tables, so a large cohort never holds one long lock. */
@@ -165,7 +167,7 @@ export async function deleteAllJobsForUser(userId: string): Promise<{ deleted: n
       skipped++;
       continue;
     }
-    await deleteJobData(job);
+    await deleteJobData(job as Job);
     deleted++;
   }
   if (deleted) emitQueueUpdate(userId);
@@ -316,9 +318,9 @@ export async function recordJobError(jobId: number, error: unknown) {
 export async function createResultSetEntry(queryRequest: any, job: Job): Promise<QueryResultSet> {
   const queryResultSet = {
     // The daily cache flags are the job's, and every result created in this set copies them
-    startOfDaySnapshot: job.startOfDaySnapshot ? 1 : 0,
-    persistent: queryRequest.persistent ? 1 : 0,
-    useStartOfDaySnapshot: job.useStartOfDaySnapshot ? 1 : 0,
+    startOfDaySnapshot: job.startOfDaySnapshot,
+    persistent: !!queryRequest.persistent,
+    useStartOfDaySnapshot: job.useStartOfDaySnapshot,
     userId: job.userId, // probably not needed
     startTime: getNow(),
     jobId: job.id,
@@ -381,7 +383,7 @@ export async function createQueryResultEntry(queryRequest: QueryRequest, queryRe
     case IMQType.DATASET:
       const queryResult = {
         // A debug-patient result is never offered as daily cache
-        startOfDaySnapshot: isDebugRequest(queryRequest) ? 0 : queryResultSet.startOfDaySnapshot,
+        startOfDaySnapshot: isDebugRequest(queryRequest) ? false : queryResultSet.startOfDaySnapshot,
         persistent: queryResultSet.persistent,
         useStartOfDaySnapshot: queryResultSet.useStartOfDaySnapshot,
         queryIri: queryRequest.query.iri,
@@ -554,7 +556,7 @@ export async function findDailyCacheResult(iri: string, version: number, today: 
       and(
         eq(queryResultTable.queryIri, iri),
         eq(queryResultTable.version, version),
-        eq(queryResultTable.startOfDaySnapshot, 1),
+        eq(queryResultTable.startOfDaySnapshot, true),
         eq(queryResultTable.status, JobStatus.COMPLETED),
         gte(queryResultTable.endTime, start),
         lt(queryResultTable.endTime, end),
@@ -605,7 +607,7 @@ export async function copyResultRows(sourceId: number, targetId: number, queryTy
       .orderBy(asc(table.entityId))
       .limit(1)
       .offset(DELETE_BATCH_SIZE - 1);
-    const upper = boundary[0]?.entityId;
+    const upper = boundary[0]?.entityId ?? undefined;
     const conditions = [sql`query_result_id = ${sourceId}`];
     if (lower !== undefined) conditions.push(sql`entity_id > ${lower}`);
     if (upper !== undefined) conditions.push(sql`entity_id <= ${upper}`);

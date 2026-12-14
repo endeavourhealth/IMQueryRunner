@@ -24,12 +24,10 @@
     "postinstall": "nuxt prepare",
     "db:generate": "drizzle-kit generate --config=server/db/mysql.drizzle.ts",
     "db:check": "drizzle-kit check --config=server/db/mysql.drizzle.ts",
-    "db:baseline": "node --env-file-if-exists=.env scripts/db-baseline.js",
     "format": "prettier --write \"{app,docs,enums,models,server,shared,types,tests}/**/*.{js,ts,vue,json,css,scss,md}\"",
     "format:check": "prettier --check \"{app,docs,enums,models,server,shared,types,tests}/**/*.{js,ts,vue,json,css,scss,md}\"",
     "prepare": "husky",
-    "preinstall": "pnpm config set \"@endeavour:registry=https://artifactory.endhealth.co.uk/repository/npm/\"",
-    "recreate:dataset": "node scripts/run-dataset-sql.js"
+    "preinstall": "pnpm config set \"@endeavour:registry=https://artifactory.endhealth.co.uk/repository/npm/\""
   },
   "dependencies": {
     "@braintree/sanitize-url": "7.1.2",

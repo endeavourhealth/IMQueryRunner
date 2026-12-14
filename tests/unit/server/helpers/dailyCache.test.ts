@@ -87,8 +87,8 @@ describe("createResultSetEntry", () => {
         { parameter: "$achievementDate", valueData: "2026-01-01" }
       ]
     };
-    await createResultSetEntry(request, { id: 7, userId: "u", startOfDaySnapshot: 1, useStartOfDaySnapshot: 0 } as any);
-    expect(state.inserted[0]).toMatchObject({ startOfDaySnapshot: 1, useStartOfDaySnapshot: 0 });
+    await createResultSetEntry(request, { id: 7, userId: "u", startOfDaySnapshot: true, useStartOfDaySnapshot: false } as any);
+    expect(state.inserted[0]).toMatchObject({ startOfDaySnapshot: true, useStartOfDaySnapshot: false });
   });
 });
 
@@ -108,7 +108,7 @@ describe("findDailyCacheResult", () => {
     expect(sql).toContain("`query_result_set`.`job_id` <> ?");
     expect(sql).not.toContain("user_id");
     // Written in UTC, like every end_time (drizzle stores Dates as UTC), so the day matches getToday()
-    expect(params).toEqual(["http://example.org/q", 123, 1, JobStatus.COMPLETED, "2026-11-26 00:00:00.000", "2026-11-27 00:00:00.000", 7]);
+    expect(params).toEqual(["http://example.org/q", 123, true, JobStatus.COMPLETED, "2026-11-26 00:00:00.000", "2026-11-27 00:00:00.000", 7]);
   });
 
   it("takes the most recent match", async () => {

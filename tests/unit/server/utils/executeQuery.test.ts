@@ -237,7 +237,7 @@ describe("executeQuery per-job lookups", () => {
 
 describe("daily cache", () => {
   const MAIN = "http://example.org/q1";
-  const cachingSet = { id: 1, jobId: 7, useStartOfDaySnapshot: 1, startOfDaySnapshot: 1 } as any;
+  const cachingSet = { id: 1, jobId: 7, useStartOfDaySnapshot: true, startOfDaySnapshot: true } as any;
   const source = (id: number, iri: string, extra: object = {}) => ({
     id,
     queryIri: iri,
@@ -300,7 +300,7 @@ describe("daily cache", () => {
   });
 
   it("does not look anything up when the job opted out", async () => {
-    await executeQuery("token", "SELECT 1", request(MAIN), { ...cachingSet, useStartOfDaySnapshot: 0 }, createExecutionContext());
+    await executeQuery("token", "SELECT 1", request(MAIN), { ...cachingSet, useStartOfDaySnapshot: false }, createExecutionContext());
 
     expect(helper.findDailyCacheResult).not.toHaveBeenCalled();
     expect(db.execute).toHaveBeenCalledTimes(2);

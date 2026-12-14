@@ -8,12 +8,12 @@ export const jobSchema = z.object({
   id: z.number().int(),
   jobName: z.string(),
   queryRequests: z.array(QueryRequestSchema),
-  startOfDaySnapshot: z.number().int(),
-  persistent: z.number().int(),
-  useStartOfDaySnapshot: z.number().int(),
+  startOfDaySnapshot: z.boolean(),
+  persistent: z.boolean(),
+  useStartOfDaySnapshot: z.boolean(),
   userId: z.string(),
   queueDate: z.date(),
-  runDate: z.date(),
+  runDate: z.date().nullable().optional(),
   finishDate: z.date().nullable().optional(),
   status: z.enum(JobStatus),
   error: z.any().optional()
@@ -23,12 +23,12 @@ export interface Job {
   id: number;
   jobName: string;
   queryRequests: QueryRequest[];
-  startOfDaySnapshot: number;
-  persistent: number;
-  useStartOfDaySnapshot: number;
+  startOfDaySnapshot: boolean;
+  persistent: boolean;
+  useStartOfDaySnapshot: boolean;
   userId: string;
   queueDate: Date;
-  runDate: Date;
+  runDate?: Date | null;
   finishDate?: Date | null;
   status: JobStatus;
   error?: any;

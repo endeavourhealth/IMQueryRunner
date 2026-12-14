@@ -16,17 +16,14 @@ For SQL that drizzle-kit can't generate run `pnpm db:generate --custom --name=<n
 
 Never edit a migration once it has been committed and make a new one instead.
 
-## Existing database (first time only)
+## Setting up a database
 
-1. Check the database's tables match the first migration's `migration.sql`.
-2. With `COMPASS_URL` pointing at it, run `pnpm db:baseline --confirm`.
-
-A new, empty database needs nothing: the app creates the tables itself.
+The `dataset` schema must exist, without the app's tables. The app creates them, and its migration history
+(`__drizzle_migrations`), on first start.
 
 ## If the app won't start
 
-| Log message                                             | Fix                                                                                          |
-| ------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `edited after they were applied`                        | Put the migration file back and make the change in a new migration.                          |
-| `already has the app's tables but no migration history` | See [Existing database](#existing-database-first-time-only).                                 |
-| A MySQL error                                           | Fix the migration or the data, then restart. Statements before the failing one stay applied. |
+| Log message                      | Fix                                                                                          |
+| -------------------------------- | -------------------------------------------------------------------------------------------- |
+| `edited after they were applied` | Put the migration file back and make the change in a new migration.                          |
+| A MySQL error                    | Fix the migration or the data, then restart. Statements before the failing one stay applied. |

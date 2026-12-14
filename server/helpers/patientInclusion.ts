@@ -65,12 +65,13 @@ export async function loadJobResultSummaries(jobId: number): Promise<QueryResult
     ...(indicatorsBySetId.get(setId) ?? []).map((indicator): QueryResultSummary => ({
       ...blank,
       indicatorResultId: indicator.id,
-      queryIri: indicator.queryIri,
+      // query_iri and query_type allow NULL in the database, but the app always sets them
+      queryIri: indicator.queryIri!,
       queryType: IMQType.INDICATOR,
       status: JobStatus.COMPLETED
     })),
     ...(rowsBySetId.get(setId) ?? []).map((row): QueryResultSummary => {
-      const summary: QueryResultSummary = { ...blank, queryResultId: row.id, queryIri: row.queryIri, queryType: row.queryType, status: row.status };
+      const summary: QueryResultSummary = { ...blank, queryResultId: row.id, queryIri: row.queryIri!, queryType: row.queryType!, status: row.status };
       const links = subQueryResultIdsById.get(row.id);
       if (links) summary.subQueryResultIds = links.map(link => link.subQueryResultId);
       if (row.indicatorResultId !== null) summary.indicatorResultId = row.indicatorResultId;
@@ -156,7 +157,7 @@ async function resultIdsIncludingPatient(patientId: number, summaries: QueryResu
           .where(and(inArray(datasetResultsTable.queryResultId, datasetIds), eq(datasetResultsTable.entityId, patientId)))
       : []
   ]);
-  return new Set([...cohortRows, ...datasetRows].map(row => row.id));
+  return new Set([...cohortRows, ...datasetRows].map(row => row.id).filter(id => id !== null));
 }
 
 function found(summary: QueryResultSummary, includingPatient: Set<number>): boolean | null {
