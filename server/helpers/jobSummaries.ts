@@ -186,25 +186,26 @@ export async function getJobsResultSummaries(accessToken: string, userId: string
           const rows = rowsBySetId.get(resultSet.id) ?? [];
           if (isCompleted && !rows.length) throw createError({ status: 404, statusText: ErrorCode.MissingDataError, message: "Query result not found" });
 
+          // query_iri and query_type allow NULL in the database, but the app always sets them
           const indicators = indicatorsBySetId.get(resultSet.id) ?? [];
-          const indicatorNames = await Promise.all(indicators.map(indicator => lookups.entityName(indicator.queryIri)));
+          const indicatorNames = await Promise.all(indicators.map(indicator => lookups.entityName(indicator.queryIri!)));
           indicators.forEach((indicator, index) => {
             const summary: QueryResultSummary = {
               indicatorResultId: indicator.id,
               totalCount: null,
               queryName: indicatorNames[index]!,
-              queryIri: indicator.queryIri,
+              queryIri: indicator.queryIri!,
               queryType: IMQType.INDICATOR,
               status: indicatorStatus(indicator, rows, job),
               startTime: indicator.startTime,
               endTime: indicator.endTime
             };
-            const subQueryIris = subQueryIrisByQueryIri.get(indicator.queryIri);
+            const subQueryIris = subQueryIrisByQueryIri.get(indicator.queryIri!);
             if (subQueryIris) summary.subQueryIris = subQueryIris;
             summaries.push(summary);
           });
 
-          const names = await Promise.all(rows.map(row => lookups.entityName(row.queryIri)));
+          const names = await Promise.all(rows.map(row => lookups.entityName(row.queryIri!)));
           rows.forEach((row, index) => {
             let totalCount: number | null;
             switch (row.queryType) {
@@ -225,13 +226,13 @@ export async function getJobsResultSummaries(accessToken: string, userId: string
               queryResultId: row.id,
               totalCount,
               queryName: names[index]!,
-              queryIri: row.queryIri,
-              queryType: row.queryType,
+              queryIri: row.queryIri!,
+              queryType: row.queryType!,
               status: row.status,
               startTime: row.startTime,
               endTime: row.endTime
             };
-            const subQueryIris = subQueryIrisByQueryIri.get(row.queryIri);
+            const subQueryIris = subQueryIrisByQueryIri.get(row.queryIri!);
             if (subQueryIris) summary.subQueryIris = subQueryIris;
             const subQueryResultIds = subQueryResultIdsById.get(row.id);
             if (subQueryResultIds) summary.subQueryResultIds = subQueryResultIds;

@@ -2,9 +2,9 @@ import { z } from "zod";
 
 export const queryResultSetSchema = z.object({
   id: z.number().int().optional(),
-  startOfDaySnapshot: z.number().int(),
-  persistent: z.number().int(),
-  useStartOfDaySnapshot: z.number().int(),
+  startOfDaySnapshot: z.boolean(),
+  persistent: z.boolean(),
+  useStartOfDaySnapshot: z.boolean(),
   userId: z.string(),
   startTime: z.date(),
   endTime: z.date().optional(),
