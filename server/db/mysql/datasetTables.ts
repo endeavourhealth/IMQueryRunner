@@ -11,7 +11,7 @@ export function defineDatasetTables<TSchema extends string | undefined>(table: M
   const jobTable = table(
     "job",
     {
-      id: bigint("id", { mode: "number" }).autoincrement().primaryKey(),
+      id: int("id").autoincrement().primaryKey(),
       jobName: varchar("job_name", { length: 255 }),
       queryRequests: json("query_requests").$type<QueryRequest[]>(),
       startOfDaySnapshot: boolean("start_of_day_snapshot"),
@@ -28,13 +28,13 @@ export function defineDatasetTables<TSchema extends string | undefined>(table: M
   );
 
   const queryResultSetTable = table("query_result_set", {
-    id: bigint("id", { mode: "number" }).autoincrement().primaryKey(),
+    id: int("id").autoincrement().primaryKey(),
     startTime: datetime("start_time", { mode: "date" }),
     endTime: datetime("end_time", { mode: "date" }),
     startOfDaySnapshot: boolean("start_of_day_snapshot"),
     persistent: boolean("persistent"),
     useStartOfDaySnapshot: boolean("use_start_of_day_snapshot"),
-    jobId: bigint("job_id", { mode: "number" }).references(() => jobTable.id),
+    jobId: int("job_id").references(() => jobTable.id),
     userId: varchar("user_id", { length: 45 }),
     queryIri: varchar("query_iri", { length: 100 }),
     searchDate: date("search_date", { mode: "date" }),
@@ -42,9 +42,9 @@ export function defineDatasetTables<TSchema extends string | undefined>(table: M
   });
 
   const indicatorResultTable = table("indicator_result", {
-    id: bigint("id", { mode: "number" }).autoincrement().primaryKey(),
+    id: int("id").autoincrement().primaryKey(),
     queryIri: varchar("query_iri", { length: 255 }),
-    queryResultSetId: bigint("query_result_set_id", { mode: "number" }).references(() => queryResultSetTable.id),
+    queryResultSetId: int("query_result_set_id").references(() => queryResultSetTable.id),
     searchDate: date("search_date"),
     achievementDate: date("achievement_date"),
     startTime: datetime("start_time", { mode: "date" }),
@@ -58,10 +58,10 @@ export function defineDatasetTables<TSchema extends string | undefined>(table: M
   const queryResultTable = table(
     "query_result",
     {
-      id: bigint("id", { mode: "number" }).autoincrement().primaryKey(),
+      id: int("id").autoincrement().primaryKey(),
       queryIri: varchar("query_iri", { length: 255 }),
-      queryResultSetId: bigint("query_result_set_id", { mode: "number" }).references(() => queryResultSetTable.id),
-      indicatorResultId: bigint("indicator_result_id", { mode: "number" }).references(() => indicatorResultTable.id),
+      queryResultSetId: int("query_result_set_id").references(() => queryResultSetTable.id),
+      indicatorResultId: int("indicator_result_id").references(() => indicatorResultTable.id),
       searchDate: date("search_date"),
       achievementDate: date("achievement_date"),
       startTime: datetime("start_time", { mode: "date" }),
@@ -72,7 +72,7 @@ export function defineDatasetTables<TSchema extends string | undefined>(table: M
       version: bigint("version", { mode: "number" }),
       executedSQL: mediumtext("executed_sql"),
       /** Set when the daily cache copied this result: the original it came from. No foreign key, so the source job can still be deleted */
-      cachedFromQueryResultId: bigint("cached_from_query_result_id", { mode: "number" }),
+      cachedFromQueryResultId: int("cached_from_query_result_id"),
       queryType: varchar("query_type", { length: 255 }).$type<IMQType>(),
       status: varchar("status", { length: 45 }).$type<JobStatus>().notNull()
     },
@@ -85,10 +85,10 @@ export function defineDatasetTables<TSchema extends string | undefined>(table: M
   const queryDependencyTable = table(
     "query_dependency",
     {
-      parentQueryResultId: bigint("parent_query_result_id", { mode: "number" })
+      parentQueryResultId: int("parent_query_result_id")
         .notNull()
         .references(() => queryResultTable.id),
-      subQueryResultId: bigint("sub_query_result_id", { mode: "number" })
+      subQueryResultId: int("sub_query_result_id")
         .notNull()
         .references(() => queryResultTable.id)
     },
@@ -98,7 +98,7 @@ export function defineDatasetTables<TSchema extends string | undefined>(table: M
   const cohortResultsTable = table(
     "cohort_results",
     {
-      queryResultId: bigint("query_result_id", { mode: "number" }).references(() => queryResultTable.id),
+      queryResultId: int("query_result_id").references(() => queryResultTable.id),
       entityId: bigint("entity_id", { mode: "number" }),
       entityOrgId: bigint("entity_org_id", { mode: "number" })
     },
@@ -108,7 +108,7 @@ export function defineDatasetTables<TSchema extends string | undefined>(table: M
   const datasetResultsTable = table(
     "dataset_results",
     {
-      queryResultId: bigint("query_result_id", { mode: "number" }).references(() => queryResultTable.id),
+      queryResultId: int("query_result_id").references(() => queryResultTable.id),
       entityId: bigint("entity_id", { mode: "number" }),
       columnGroup: varchar("column_group", { length: 255 }),
       json: json("json"),

@@ -1,11 +1,11 @@
 CREATE TABLE `cohort_results` (
-	`query_result_id` bigint,
+	`query_result_id` int,
 	`entity_id` bigint,
 	`entity_org_id` bigint
 );
 --> statement-breakpoint
 CREATE TABLE `dataset_results` (
-	`query_result_id` bigint,
+	`query_result_id` int,
 	`entity_id` bigint,
 	`column_group` varchar(255),
 	`json` json,
@@ -13,9 +13,9 @@ CREATE TABLE `dataset_results` (
 );
 --> statement-breakpoint
 CREATE TABLE `indicator_result` (
-	`id` bigint AUTO_INCREMENT PRIMARY KEY,
+	`id` int AUTO_INCREMENT PRIMARY KEY,
 	`query_iri` varchar(255),
-	`query_result_set_id` bigint,
+	`query_result_set_id` int,
 	`search_date` date,
 	`achievement_date` date,
 	`start_time` datetime,
@@ -27,7 +27,7 @@ CREATE TABLE `indicator_result` (
 );
 --> statement-breakpoint
 CREATE TABLE `job` (
-	`id` bigint AUTO_INCREMENT PRIMARY KEY,
+	`id` int AUTO_INCREMENT PRIMARY KEY,
 	`job_name` varchar(255),
 	`query_requests` json,
 	`start_of_day_snapshot` boolean,
@@ -50,19 +50,19 @@ CREATE TABLE `patient_exists` (
 );
 --> statement-breakpoint
 CREATE TABLE `query_dependency` (
-	`parent_query_result_id` bigint NOT NULL,
-	`sub_query_result_id` bigint NOT NULL,
+	`parent_query_result_id` int NOT NULL,
+	`sub_query_result_id` int NOT NULL,
 	CONSTRAINT PRIMARY KEY(`parent_query_result_id`,`sub_query_result_id`)
 );
 --> statement-breakpoint
 CREATE TABLE `query_result_set` (
-	`id` bigint AUTO_INCREMENT PRIMARY KEY,
+	`id` int AUTO_INCREMENT PRIMARY KEY,
 	`start_time` datetime,
 	`end_time` datetime,
 	`start_of_day_snapshot` boolean,
 	`persistent` boolean,
 	`use_start_of_day_snapshot` boolean,
-	`job_id` bigint,
+	`job_id` int,
 	`user_id` varchar(45),
 	`query_iri` varchar(100),
 	`search_date` date,
@@ -70,10 +70,10 @@ CREATE TABLE `query_result_set` (
 );
 --> statement-breakpoint
 CREATE TABLE `query_result` (
-	`id` bigint AUTO_INCREMENT PRIMARY KEY,
+	`id` int AUTO_INCREMENT PRIMARY KEY,
 	`query_iri` varchar(255),
-	`query_result_set_id` bigint,
-	`indicator_result_id` bigint,
+	`query_result_set_id` int,
+	`indicator_result_id` int,
 	`search_date` date,
 	`achievement_date` date,
 	`start_time` datetime,
@@ -83,7 +83,7 @@ CREATE TABLE `query_result` (
 	`use_start_of_day_snapshot` boolean,
 	`version` bigint,
 	`executed_sql` mediumtext,
-	`cached_from_query_result_id` bigint,
+	`cached_from_query_result_id` int,
 	`query_type` varchar(255),
 	`status` varchar(45) NOT NULL
 );

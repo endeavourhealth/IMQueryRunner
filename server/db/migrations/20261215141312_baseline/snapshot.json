@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "mysql",
-  "id": "19df444f-95c3-4fb9-b27f-387b47c29672",
+  "id": "87ff756c-480e-4e00-a606-3aeea35fd7d0",
   "prevIds": ["00000000-0000-0000-0000-000000000000"],
   "ddl": [
     {
@@ -37,7 +37,7 @@
       "entityType": "tables"
     },
     {
-      "type": "bigint",
+      "type": "int",
       "notNull": false,
       "autoIncrement": false,
       "default": null,
@@ -79,7 +79,7 @@
       "table": "cohort_results"
     },
     {
-      "type": "bigint",
+      "type": "int",
       "notNull": false,
       "autoIncrement": false,
       "default": null,
@@ -149,7 +149,7 @@
       "table": "dataset_results"
     },
     {
-      "type": "bigint",
+      "type": "int",
       "notNull": true,
       "autoIncrement": true,
       "default": null,
@@ -177,7 +177,7 @@
       "table": "indicator_result"
     },
     {
-      "type": "bigint",
+      "type": "int",
       "notNull": false,
       "autoIncrement": false,
       "default": null,
@@ -303,7 +303,7 @@
       "table": "indicator_result"
     },
     {
-      "type": "bigint",
+      "type": "int",
       "notNull": true,
       "autoIncrement": true,
       "default": null,
@@ -541,7 +541,7 @@
       "table": "patient_exists"
     },
     {
-      "type": "bigint",
+      "type": "int",
       "notNull": true,
       "autoIncrement": false,
       "default": null,
@@ -555,7 +555,7 @@
       "table": "query_dependency"
     },
     {
-      "type": "bigint",
+      "type": "int",
       "notNull": true,
       "autoIncrement": false,
       "default": null,
@@ -569,7 +569,7 @@
       "table": "query_dependency"
     },
     {
-      "type": "bigint",
+      "type": "int",
       "notNull": true,
       "autoIncrement": true,
       "default": null,
@@ -653,7 +653,7 @@
       "table": "query_result_set"
     },
     {
-      "type": "bigint",
+      "type": "int",
       "notNull": false,
       "autoIncrement": false,
       "default": null,
@@ -723,7 +723,7 @@
       "table": "query_result_set"
     },
     {
-      "type": "bigint",
+      "type": "int",
       "notNull": true,
       "autoIncrement": true,
       "default": null,
@@ -751,7 +751,7 @@
       "table": "query_result"
     },
     {
-      "type": "bigint",
+      "type": "int",
       "notNull": false,
       "autoIncrement": false,
       "default": null,
@@ -765,7 +765,7 @@
       "table": "query_result"
     },
     {
-      "type": "bigint",
+      "type": "int",
       "notNull": false,
       "autoIncrement": false,
       "default": null,
@@ -905,7 +905,7 @@
       "table": "query_result"
     },
     {
-      "type": "bigint",
+      "type": "int",
       "notNull": false,
       "autoIncrement": false,
       "default": null,
