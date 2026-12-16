@@ -14,9 +14,11 @@ export const queryResultSchema = z.object({
   /** Not set until the query starts running */
   startTime: z.date().optional(),
   endTime: z.date().optional(),
-  startOfDaySnapshot: z.number().int(),
-  persistent: z.number().int(),
-  useStartOfDaySnapshot: z.number().int(),
+  startOfDaySnapshot: z.boolean(),
+  persistent: z.boolean(),
+  useStartOfDaySnapshot: z.boolean(),
+  /** The result this one was copied from by the daily cache, always the original. Null when it was computed */
+  cachedFromQueryResultId: z.number().int().nullable().optional(),
   version: z.number().int(),
   queryType: z.enum(IMQType),
   status: z.enum(JobStatus)

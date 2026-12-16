@@ -67,4 +67,4 @@ Integration with the core Information Model API is handled in [./server/api/imap
 
 ## Useful Links
 - [Specification](./Specification.md) - Functional requirements and TODOs.
-- [Drizzle Kit](./package.json) - Check scripts for `drizzle-pull` to sync DB schemas.
+- [Database migrations](./docs/DB_MIGRATIONS.MD) - How the `dataset` tables are defined and migrated (`pnpm db:generate`).

@@ -222,6 +222,39 @@ describe("getJobsResultSummaries", () => {
     expect(result!.summaries[0]).toMatchObject({ queryType: IMQType.INDICATOR, status: expected });
   });
 
+  it("tells each cached result when its source finished, and its job only when the source is one of the user's own", async () => {
+    const user = newUser();
+    const finished = new Date("2026-12-10T08:02:20Z");
+    const cached = (id: number, source: number) => ({
+      id,
+      queryResultSetId: 10,
+      queryIri: IRI_A,
+      queryType: IMQType.COHORT,
+      status: JobStatus.COMPLETED,
+      cachedFromQueryResultId: source
+    });
+    state.responses = [
+      [{ id: 10, jobId: 1 }],
+      [cached(100, 900), cached(101, 901), cached(102, 902), { ...cached(103, 0), cachedFromQueryResultId: null }],
+      [],
+      [],
+      [],
+      [
+        { id: 900, endTime: finished, jobId: 7, userId: user },
+        { id: 901, endTime: finished, jobId: 8, userId: "someone-else" }
+      ]
+    ];
+
+    const [result] = await getJobsResultSummaries("token", user, [job(1)]);
+
+    expect(result!.summaries.map(s => [s.fromDailyCache, s.cachedFrom])).toEqual([
+      [true, { queryResultId: 900, endTime: finished, jobId: 7 }],
+      [true, { queryResultId: 901, endTime: finished }],
+      [true, undefined],
+      [false, undefined]
+    ]);
+  });
+
   it("does not share cached IMAPI answers between users", async () => {
     const respond = () => {
       state.responses = [

@@ -4,10 +4,18 @@ import type { Job } from "~~/models/job.schema";
 
 import { IMQType } from "@endeavour/vue-library/enums";
 
-import { asc, count, inArray } from "drizzle-orm";
+import { asc, count, eq, inArray } from "drizzle-orm";
 
 import { mysqlDb } from "../db/mysql";
-import { cohortResultsTable, datasetResultsTable, indicatorResultTable, queryDependencyTable, queryResultSetTable, queryResultTable } from "../db/mysql/schema";
+import {
+  cohortResultsTable,
+  datasetResultsTable,
+  indicatorResultTable,
+  jobTable,
+  queryDependencyTable,
+  queryResultSetTable,
+  queryResultTable
+} from "../db/mysql/schema";
 import EntityService from "../services/EntityService";
 import QueryService from "../services/QueryService";
 import { TtlCache, createLimiter } from "../utils/memoryCache";
@@ -29,7 +37,7 @@ export interface JobSummaryResult {
   error?: unknown;
 }
 
-function createLookups(accessToken: string, userId: string) {
+export function createLookups(accessToken: string, userId: string) {
   const limit = createLimiter(IMAPI_CONCURRENCY);
 
   const entityName = (iri: string) =>
@@ -104,7 +112,9 @@ export async function getJobsResultSummaries(accessToken: string, userId: string
   const datasetIds = idsOfType(IMQType.DATASET);
   const indicatorSetIds = [...new Set(resultRows.filter(row => row.queryType === IMQType.INDICATOR).map(row => row.queryResultSetId!))];
 
-  const [cohortCounts, datasetCounts, indicatorCounts, dependencies, indicatorResults] = await Promise.all([
+  const cacheSourceIds = [...new Set(resultRows.map(row => row.cachedFromQueryResultId).filter((id): id is number => id != null))];
+
+  const [cohortCounts, datasetCounts, indicatorCounts, dependencies, indicatorResults, cacheSources] = await Promise.all([
     cohortIds.length
       ? mysqlDb
           .select({ id: cohortResultsTable.queryResultId, total: count() })
@@ -137,8 +147,17 @@ export async function getJobsResultSummaries(accessToken: string, userId: string
             )
           )
       : [],
-    resultSetIds.length ? mysqlDb.select().from(indicatorResultTable).where(inArray(indicatorResultTable.queryResultSetId, resultSetIds)) : []
+    resultSetIds.length ? mysqlDb.select().from(indicatorResultTable).where(inArray(indicatorResultTable.queryResultSetId, resultSetIds)) : [],
+    cacheSourceIds.length
+      ? mysqlDb
+          .select({ id: queryResultTable.id, endTime: queryResultTable.endTime, jobId: jobTable.id, userId: jobTable.userId })
+          .from(queryResultTable)
+          .innerJoin(queryResultSetTable, eq(queryResultTable.queryResultSetId, queryResultSetTable.id))
+          .innerJoin(jobTable, eq(queryResultSetTable.jobId, jobTable.id))
+          .where(inArray(queryResultTable.id, cacheSourceIds))
+      : []
   ]);
+  const cacheSourceById = new Map(cacheSources.map(source => [source.id, source]));
   const cohortCountById = countsById(cohortCounts);
   const datasetCountById = countsById(datasetCounts);
   const indicatorCountBySetId = countsById(indicatorCounts);
@@ -167,25 +186,26 @@ export async function getJobsResultSummaries(accessToken: string, userId: string
           const rows = rowsBySetId.get(resultSet.id) ?? [];
           if (isCompleted && !rows.length) throw createError({ status: 404, statusText: ErrorCode.MissingDataError, message: "Query result not found" });
 
+          // query_iri and query_type allow NULL in the database, but the app always sets them
           const indicators = indicatorsBySetId.get(resultSet.id) ?? [];
-          const indicatorNames = await Promise.all(indicators.map(indicator => lookups.entityName(indicator.queryIri)));
+          const indicatorNames = await Promise.all(indicators.map(indicator => lookups.entityName(indicator.queryIri!)));
           indicators.forEach((indicator, index) => {
             const summary: QueryResultSummary = {
               indicatorResultId: indicator.id,
               totalCount: null,
               queryName: indicatorNames[index]!,
-              queryIri: indicator.queryIri,
+              queryIri: indicator.queryIri!,
               queryType: IMQType.INDICATOR,
               status: indicatorStatus(indicator, rows, job),
               startTime: indicator.startTime,
               endTime: indicator.endTime
             };
-            const subQueryIris = subQueryIrisByQueryIri.get(indicator.queryIri);
+            const subQueryIris = subQueryIrisByQueryIri.get(indicator.queryIri!);
             if (subQueryIris) summary.subQueryIris = subQueryIris;
             summaries.push(summary);
           });
 
-          const names = await Promise.all(rows.map(row => lookups.entityName(row.queryIri)));
+          const names = await Promise.all(rows.map(row => lookups.entityName(row.queryIri!)));
           rows.forEach((row, index) => {
             let totalCount: number | null;
             switch (row.queryType) {
@@ -206,17 +226,24 @@ export async function getJobsResultSummaries(accessToken: string, userId: string
               queryResultId: row.id,
               totalCount,
               queryName: names[index]!,
-              queryIri: row.queryIri,
-              queryType: row.queryType,
+              queryIri: row.queryIri!,
+              queryType: row.queryType!,
               status: row.status,
               startTime: row.startTime,
               endTime: row.endTime
             };
-            const subQueryIris = subQueryIrisByQueryIri.get(row.queryIri);
+            const subQueryIris = subQueryIrisByQueryIri.get(row.queryIri!);
             if (subQueryIris) summary.subQueryIris = subQueryIris;
             const subQueryResultIds = subQueryResultIdsById.get(row.id);
             if (subQueryResultIds) summary.subQueryResultIds = subQueryResultIds;
             if (row.indicatorResultId !== null) summary.indicatorResultId = row.indicatorResultId;
+            summary.fromDailyCache = row.cachedFromQueryResultId != null;
+            const cacheSource = row.cachedFromQueryResultId != null ? cacheSourceById.get(row.cachedFromQueryResultId) : undefined;
+            if (cacheSource) {
+              // The cache is shared by every user, but only the user's own jobs can be shown to them
+              summary.cachedFrom = { queryResultId: cacheSource.id, endTime: cacheSource.endTime };
+              if (cacheSource.userId === userId) summary.cachedFrom.jobId = cacheSource.jobId;
+            }
             summaries.push(summary);
           });
         }

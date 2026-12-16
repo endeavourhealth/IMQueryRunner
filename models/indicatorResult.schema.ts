@@ -8,9 +8,9 @@ export const indicatorResultSchema = z.object({
   achievementDate: z.date().optional(),
   startTime: z.date(),
   endTime: z.date().optional(),
-  startOfDaySnapshot: z.number().int(),
-  persistent: z.number().int(),
-  useStartOfDaySnapshot: z.number().int(),
+  startOfDaySnapshot: z.boolean(),
+  persistent: z.boolean(),
+  useStartOfDaySnapshot: z.boolean(),
   version: z.number().int()
 });
 export type IndicatorResult = z.infer<typeof indicatorResultSchema>;
