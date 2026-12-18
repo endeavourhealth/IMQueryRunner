@@ -1,19 +1,81 @@
 <template>
-  <div>
-    <div class="flex gap-2 m-2">
-      <div class="m-2">
-        <Button icon="fa-solid fa-arrow-left" label="Discard and exit" severity="secondary" @click="discardJob" />
+  <div class="app-page">
+    <div class="app-page-header">
+      <h1>New job</h1>
+      <span class="app-subtitle">Choose one or more queries, then run them together</span>
+      <div class="ml-auto flex items-center gap-2">
+        <Button label="Cancel" severity="secondary" outlined @click="discardJob" />
+        <Button label="Run job" icon="fa-solid fa-play" :disabled="!queuedQueries.length" :loading="submitting" @click="runQueries" />
       </div>
     </div>
-    <Dialog v-model:visible="showAddDialog" header="Add to job" :closable="false" :style="{ width: '60rem' }" :breakpoints="{ '960px': '95vw' }" modal>
-      <div class="mb-4">
-        <div class="mb-2">Find a query:</div>
+
+    <div class="grid grid-cols-[minmax(0,1fr)_22rem] items-start gap-3">
+      <section class="app-card overflow-hidden">
+        <div class="flex items-center justify-between border-b border-(--p-content-border-color) px-3 py-2">
+          <h2 class="m-0 text-base">Queries</h2>
+          <Button icon="fa-solid fa-plus" label="Add query" size="small" outlined @click="showAddDialog = true" />
+        </div>
+        <DataTable :value="queuedQueries" size="small">
+          <template #empty>
+            <div class="app-hint py-8 text-center">No queries added yet. Use <strong>Add query</strong> to search for one.</div>
+          </template>
+          <Column header="Query">
+            <template #body="{ data }: { data: QueuedQuery }">{{ data.selected.name }}</template>
+          </Column>
+          <Column header="Parameters">
+            <template #body="{ data }: { data: QueuedQuery }">
+              <span class="app-hint">{{ describeArguments(data.argument) }}</span>
+            </template>
+          </Column>
+          <Column style="width: 4rem">
+            <template #body="{ index }">
+              <Button
+                icon="fa-solid fa-xmark"
+                severity="secondary"
+                text
+                rounded
+                size="small"
+                aria-label="Remove query"
+                v-tooltip.left="'Remove'"
+                @click="removeFromQueue(index)"
+              />
+            </template>
+          </Column>
+        </DataTable>
+      </section>
+
+      <section class="app-card flex flex-col gap-3 p-3">
+        <h2 class="m-0 text-base">Job settings</h2>
+        <div class="flex flex-col gap-1">
+          <label class="app-label" for="job-name">Job name</label>
+          <InputText id="job-name" v-model="customName" :placeholder="defaultJobName || 'Named after the first query'" maxlength="200" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <Checkbox v-model="useDailyCache" inputId="use-daily-cache" binary data-testid="use-daily-cache" />
+            <label for="use-daily-cache">Use today's cache for sub queries</label>
+          </div>
+          <small class="app-hint">The queries you added always run. Only the queries they depend on are reused.</small>
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <Checkbox v-model="saveAsDailyCache" inputId="save-as-daily-cache" binary data-testid="save-as-daily-cache" />
+            <label for="save-as-daily-cache">Save as today's cache</label>
+          </div>
+          <small class="app-hint">Lets other jobs, from any user, reuse these results today.</small>
+        </div>
+      </section>
+    </div>
+
+    <Dialog v-model:visible="showAddDialog" header="Add query" :closable="false" :style="{ width: '44rem' }" modal>
+      <div class="mb-3 flex flex-col gap-1">
+        <label class="app-label" for="autocomplete-search">Query</label>
         <AutocompleteSearchBar
           id="autocomplete-search"
           v-model:selected="selected"
           :im-query="request"
           :root-entities="[IM.MODULE_QUERIES]"
-          placeholder="Search queries"
+          placeholder="Search by name or IRI"
         />
       </div>
       <ArgumentDisplay
@@ -25,54 +87,16 @@
         @arguments-completed="passArguments"
       />
       <template #footer>
-        <Button class="m-1" label="Cancel" variant="outlined" @click="cancelAdd" />
-        <Button class="m-1" label="Add" :disabled="selected === undefined || loading" @click="addToQueue" />
+        <Button label="Cancel" severity="secondary" outlined @click="cancelAdd" />
+        <Button label="Add" :disabled="selected === undefined || loading" :loading="loading" @click="addToQueue" />
       </template>
     </Dialog>
-    <DataTable v-if="queuedQueries.length" class="m-6" :value="queuedQueries">
-      <template #empty>None</template>
-      <Column header="Query">
-        <template #body="{ data }: { data: QueuedQuery }">{{ data.selected.name }}</template>
-      </Column>
-      <Column>
-        <template #body="{ index }">
-          <Button icon="fa-solid fa-trash" severity="danger" variant="outlined" @click="removeFromQueue(index)" />
-        </template>
-      </Column>
-    </DataTable>
-    <div class="mx-6 my-2 flex gap-2">
-      <Button icon="fa-solid fa-plus" label="Add to job" @click="showAddDialog = true" />
-      <Button icon="fa-solid fa-play" label="Queue job" :disabled="!queuedQueries.length" @click="showDialog = true" />
-    </div>
-    <Dialog v-model:visible="showDialog" :closable="false" modal>
-      Run <span class="font-bold">{{ jobName }}</span
-      >?
-      <div class="mt-4 flex flex-col gap-4">
-        <div class="flex flex-col gap-1">
-          <div class="flex items-center gap-2">
-            <Checkbox v-model="useDailyCache" inputId="use-daily-cache" binary data-testid="use-daily-cache" />
-            <label for="use-daily-cache">Use today's cache for sub queries</label>
-          </div>
-          <small class="text-color-secondary">The queries you added always run. Only the queries they depend on are reused.</small>
-        </div>
-        <div class="flex flex-col gap-1">
-          <div class="flex items-center gap-2">
-            <Checkbox v-model="saveAsDailyCache" inputId="save-as-daily-cache" binary data-testid="save-as-daily-cache" />
-            <label for="save-as-daily-cache">Save as today's cache</label>
-          </div>
-          <small class="text-color-secondary">Lets other jobs, from any user, reuse these results today.</small>
-        </div>
-      </div>
-      <template #footer>
-        <Button class="m-1" label="Cancel" variant="outlined" @click="showDialog = false" autofocus />
-        <Button class="m-1" label="Run" @click="runQueries" :disabled="disableRunButton" autofocus />
-      </template>
-    </Dialog>
+
     <Dialog v-model:visible="showDiscardDialog" header="Discard job?" :closable="false" modal>
-      This job has {{ queuedQueries.length }} {{ queuedQueries.length === 1 ? "query" : "queries" }} that will be lost if you go back.
+      This job has {{ queuedQueries.length }} {{ queuedQueries.length === 1 ? "query" : "queries" }} that will be lost if you leave.
       <template #footer>
-        <Button class="m-1" label="Keep editing" variant="outlined" @click="showDiscardDialog = false" autofocus />
-        <Button class="m-1" label="Discard" severity="danger" @click="confirmDiscard" />
+        <Button label="Keep editing" severity="secondary" outlined @click="showDiscardDialog = false" autofocus />
+        <Button label="Discard" severity="danger" @click="confirmDiscard" />
       </template>
     </Dialog>
   </div>
@@ -107,13 +131,15 @@ const queuedQueries: Ref<QueuedQuery[]> = ref([]);
 const loading = ref(false);
 const toast = useToast();
 
-const jobName = computed(() => {
+const customName = ref("");
+const defaultJobName = computed(() => {
   if (!queuedQueries.value.length) return "";
   const first = queuedQueries.value[0]!.selected.name;
   const others = queuedQueries.value.length - 1;
-  if (!others) return `Job: ${first}`;
-  return `Job: ${first} and ${others} other ${others === 1 ? "query" : "queries"}`;
+  if (!others) return first!;
+  return `${first} and ${others} other ${others === 1 ? "query" : "queries"}`;
 });
+const jobName = computed(() => customName.value.trim() || defaultJobName.value);
 const request: any = {
   query: {
     where: {
@@ -134,11 +160,10 @@ const request: any = {
   }
 };
 
-const showDialog = ref(false);
 const showAddDialog = ref(false);
 const showDiscardDialog = ref(false);
 const missingArgs = ref(true);
-const disableRunButton = ref(false);
+const submitting = ref(false);
 const useDailyCache = ref(true);
 const saveAsDailyCache = ref(true);
 
@@ -196,12 +221,28 @@ function cancelAdd() {
   showAddDialog.value = false;
 }
 
+const PARAMETER_NAMES: Record<string, string> = {
+  $organisationId: "organisations",
+  $patientId: "patients",
+  $debugPatientId: "debug patient",
+  $searchDate: "search date"
+};
+
+/** A one line summary of the parameters chosen for a query */
+function describeArguments(argument: Argument[]): string {
+  const parts = argument.map(arg => {
+    const name = PARAMETER_NAMES[arg.parameter!] ?? arg.parameter!.replace("$", "");
+    return arg.valueDataList ? `${arg.valueDataList.length} ${name}` : `${name} ${arg.valueData}`;
+  });
+  return parts.join(", ") || "Defaults";
+}
+
 function removeFromQueue(index: number) {
   queuedQueries.value.splice(index, 1);
 }
 
 async function runQueries() {
-  disableRunButton.value = true;
+  submitting.value = true;
   const jobRequest = {
     jobName: jobName.value,
     queryRequests: queuedQueries.value.map(queuedQuery => ({
@@ -214,12 +255,17 @@ async function runQueries() {
     useDailyCache: useDailyCache.value
   } as JobRequest;
 
-  await $fetch("/api/queue/job/add", {
-    method: "post",
-    body: jobRequest
-  });
-  showDialog.value = false;
-  backToQueue();
+  try {
+    await $fetch("/api/queue/job/add", {
+      method: "post",
+      body: jobRequest
+    });
+    backToQueue();
+  } catch (error: any) {
+    toast.add({ severity: "error", summary: "Could not queue the job", detail: error?.data?.message ?? String(error), life: 10000 });
+  } finally {
+    submitting.value = false;
+  }
 }
 
 async function getArguments() {
@@ -255,9 +301,6 @@ function confirmDiscard() {
 }
 
 function backToQueue() {
-  disableRunButton.value = false;
   navigateTo("/QueryRunner");
 }
 </script>
-
-<style scoped></style>

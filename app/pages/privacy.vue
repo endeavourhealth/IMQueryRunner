@@ -1,7 +1,7 @@
 <template>
-  <div id="privacy-policy-main-container">
-    <div class="privacy-policy-content">
-      <Button label="Back" icon="fa-solid fa-arrow-left" @click="goBack" class="back-button" />
+  <div id="privacy-policy-main-container" class="app-page overflow-auto">
+    <div class="app-card mx-auto w-full max-w-4xl p-6">
+      <Button label="Back" icon="fa-solid fa-arrow-left" severity="secondary" text @click="goBack" />
       <h1>{{ companyName }} Privacy Policy</h1>
       <p>
         This privacy policy details how {{ companyName }} (hereby covered by "we", "us" or "our") handles the use of your personal data. It explains our
@@ -38,36 +38,6 @@ const companyName = ref("Voror Health Technologies Ltd");
 
 async function goBack() {
   if (window.history.length > 2) router.back();
-  else await router.push("/directory");
+  else await router.push("/");
 }
 </script>
-
-<style scoped>
-#privacy-policy-main-container {
-  flex: 1 0 auto;
-  display: flex;
-  flex-flow: column nowrap;
-}
-
-.topbar-content {
-  height: 100%;
-  width: 100%;
-  display: flex;
-  flex-flow: row nowrap;
-  justify-content: flex-start;
-  align-items: center;
-}
-.title {
-  font-size: 2rem;
-}
-
-.privacy-policy-content {
-  flex: 1 1 auto;
-  overflow: auto;
-  padding: 1rem 20%;
-}
-
-.back-button {
-  width: fit-content;
-}
-</style>

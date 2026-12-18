@@ -1,10 +1,10 @@
 <template>
-  <div id="bug-report-main">
-    <div id="bug-report-content">
-      <h2>Submit a bug report</h2>
-      <Card class="bug-report-card">
+  <div class="app-page overflow-auto">
+    <div class="mx-auto w-full max-w-3xl">
+      <h1>Report a bug</h1>
+      <Card>
         <template #content>
-          <div class="bug-report-form">
+          <div class="flex flex-col gap-3">
             <div class="field">
               <label for="product">Select app where the issue occurred</label>
               <Select
@@ -19,7 +19,6 @@
             <div class="field">
               <label for="module">What module of the app were you in when the issue occurred? </label>
               <Select v-model="selectedModule" :options="moduleOptions" :class="{ 'p-invalid': moduleErrorMessage }" @blur="showErrorMessages.module = true" />
-              <small>Module can be identified in the browser url after the '#' e.g. http://im.endeavourhealth.net/#/<strong>auth</strong></small>
               <small v-if="showErrorMessages.module && moduleErrorMessage" class="p-error">{{ moduleErrorMessage }}</small>
             </div>
             <div class="field">
@@ -94,7 +93,8 @@
               <small>What actually happened when you followed the reproduction steps to encounter the bug?</small>
               <small v-if="showErrorMessages.actual && actualResultErrorMessage" class="p-error">{{ actualResultErrorMessage }}</small>
             </div>
-            <div class="button-container">
+            <div class="flex justify-end gap-2">
+              <Button label="Cancel" severity="secondary" outlined @click="router.back()" />
               <Button @click="onSubmit" :disabled="!allVerified" :loading="loading" label="Submit" />
             </div>
           </div>
@@ -262,44 +262,27 @@ async function onSubmit() {
 </script>
 
 <style scoped>
-#bug-report-main {
-  flex: 1 1 auto;
-  overflow: auto;
-  display: flex;
-  flex-flow: column nowrap;
-}
-
-#bug-report-content {
-  flex: 1 1 auto;
-  overflow: auto;
-  display: flex;
-  flex-flow: column nowrap;
-  align-items: center;
-  padding: 1rem;
-}
-
-.topbar-content {
-  height: 100%;
-  display: flex;
-  flex-flow: row nowrap;
-  align-items: center;
-}
-
-.bug-report-card {
-  width: 80%;
-  overflow: auto;
-}
-
 .field {
   display: flex;
   flex-flow: column nowrap;
+  gap: 0.25rem;
+}
+
+.field > label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field small {
+  color: var(--p-text-muted-color);
+}
+
+.field small.p-error {
+  color: var(--p-red-500);
 }
 
 .text-area {
   height: 5rem;
-}
-.title {
-  font-size: 2rem;
 }
 
 .other-container {

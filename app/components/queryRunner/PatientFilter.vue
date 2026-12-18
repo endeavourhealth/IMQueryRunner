@@ -1,6 +1,5 @@
 <template>
-  <div class="flex flex-col gap-2">
-    <label for="patientIds" class="font-medium">Patient IDs</label>
+  <div class="flex flex-col gap-1">
     <AutoComplete
       inputId="patientIds"
       :modelValue="patientIds"
@@ -9,11 +8,12 @@
       multiple
       :typeahead="false"
       :dropdown="false"
-      placeholder="Enter one or more patient IDs"
-      class="w-full"
+      placeholder="All patients"
+      aria-label="Patient IDs"
+      fluid
     />
 
-    <small class="text-color-secondary"> Run query against a specific set of patients. Enter multiple patient IDs and press Enter after each one. </small>
+    <small class="app-hint">Optional. Type a patient ID and press Enter; repeat for more.</small>
   </div>
 </template>
 
@@ -59,5 +59,3 @@ function onUpdateModelValue(value: string[]) {
   emit("update:modelValue", patientIds.value);
 }
 </script>
-
-<style scoped></style>

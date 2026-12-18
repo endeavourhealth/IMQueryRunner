@@ -1,8 +1,12 @@
 <template>
-  <div class="comparison-page">
-    <div class="comparison-actions">
-      <Button icon="fa-solid fa-arrow-left" label="Back to queue" @click="navigateTo('/')" />
-      <Button icon="fa-duotone fa-solid fa-list" label="View results" severity="secondary" @click="viewResults" data-testid="comparison-view-results" />
+  <div class="app-page comparison-page">
+    <div class="app-page-header">
+      <Button icon="fa-solid fa-arrow-left" label="Back to queue" severity="secondary" text @click="navigateTo('/')" />
+      <h1>Compare with CSV</h1>
+      <span class="app-subtitle">{{ queryName }}</span>
+      <div class="comparison-actions">
+        <Button icon="fa-solid fa-table-list" label="View results" severity="secondary" outlined @click="viewResults" data-testid="comparison-view-results" />
+      </div>
     </div>
     <Message v-if="!comparisonStore.csvIds.length" severity="warn" :closable="false" data-testid="comparison-no-csv">
       No CSV loaded. Go back to the queue and compare again.
@@ -10,10 +14,10 @@
     <Message v-else-if="error" severity="warn" :closable="false" data-testid="comparison-error">{{ error }}</Message>
     <ProgressSpinner v-else-if="loading" />
     <template v-else>
-      <div class="comparison-overview" data-testid="comparison-summary">
+      <div class="app-card comparison-overview" data-testid="comparison-summary">
         <div v-for="(column, index) in overview" :key="index" class="comparison-overview-column">
           <div v-for="item in column" :key="item.label" class="comparison-overview-item">
-            <span class="font-semibold">{{ item.label }}:</span> {{ item.value }}
+            <span class="app-label">{{ item.label }}:</span> {{ item.value }}
             <span v-if="item.note" class="comparison-overview-note">({{ item.note }})</span>
           </div>
         </div>
@@ -158,24 +162,19 @@ onMounted(async () => {
 <!-- Layout is plain CSS: Tailwind does not pick up classes from this file (its path has [brackets]) -->
 <style scoped>
 .comparison-page {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 0.5rem;
   overflow: auto;
-  padding: 0.5rem;
-  background-color: var(--p-content-background);
 }
 
 .comparison-actions {
-  display: flex;
-  gap: 0.5rem;
+  margin-left: auto;
 }
 
 .comparison-overview {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex: none;
   gap: 0.5rem 2rem;
+  padding: 0.75rem 1rem;
 }
 
 .comparison-overview-column {

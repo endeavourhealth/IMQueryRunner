@@ -1,77 +1,73 @@
 <template>
-  <div class="flex-auto overflow-auto">
-    <div class="h-[calc(100% - 3.5rem)] overflow-auto">
-      <div class="flex h-full flex-auto flex-col flex-nowrap overflow-auto bg-(--p-content-background)">
-        <div class="m-2">
-          <Button icon="fa-solid fa-arrow-left" label="Back to queue" @click="backToQueue" />
-        </div>
-        <div v-if="executedSql" ref="sqlPanel" class="m-2 min-w-0">
-          <Panel v-model:collapsed="sqlCollapsed" :toggleable="true">
-            <template #header>
-              <div class="flex items-center gap-2">
-                <span class="font-bold">Executed SQL</span>
-                <Tag v-if="highlightedCte" severity="warn" data-testid="query-results-highlighted-cte">
-                  <span>{{ highlightedCte }}</span>
-                  <i class="fa-solid fa-xmark ml-1 cursor-pointer" title="Clear highlight" @click.stop="highlightedCte = null" />
-                </Tag>
-              </div>
-            </template>
-            <SQLViewer ref="sqlViewer" :sql="executedSql" :highlight="highlightedCte" />
-          </Panel>
-        </div>
-        <Message v-if="resultsError" class="m-2" severity="warn" :closable="false" data-testid="query-results-error">{{ resultsError }}</Message>
-        <DataTable
-          v-else
-          ref="dt"
-          :size="'small'"
-          :value="queryResults"
-          :paginator="true"
-          :rows="rows"
-          :scrollable="true"
-          scroll-height="600px"
-          :autoLayout="true"
-          @page="onPage($event)"
-          :lazy="true"
-          :total-records="totalCount"
-          :rows-per-page-options="[originalSize, originalSize * 2, originalSize * 4, originalSize * 8]"
-          :loading="loading"
-          :paginatorTemplate="'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'"
-          data-testid="query-results-table"
-        >
-          <template #header>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xl font-bold">Total results: {{ totalCount }}</span>
-            </div>
+  <div class="app-page">
+    <div class="app-page-header">
+      <Button icon="fa-solid fa-arrow-left" label="Back to queue" severity="secondary" text @click="backToQueue" />
+      <h1 class="truncate">{{ queryName || "Query results" }}</h1>
+      <div class="ml-auto">
+        <Button
+          icon="fa-solid fa-download"
+          label="Download CSV"
+          :disabled="!queryResults.length"
+          :loading="downloadLoading"
+          data-testid="query-results-download"
+          @click="downloadQueryResults()"
+        />
+      </div>
+    </div>
+
+    <div v-if="executedSql" ref="sqlPanel" class="min-w-0 flex-none">
+      <Panel v-model:collapsed="sqlCollapsed" :toggleable="true">
+        <template #header>
+          <div class="flex items-center gap-2">
+            <span class="font-semibold">Executed SQL</span>
+            <Tag v-if="highlightedCte" severity="warn" data-testid="query-results-highlighted-cte">
+              <span>{{ highlightedCte }}</span>
+              <i class="fa-solid fa-xmark ml-1 cursor-pointer" title="Clear highlight" @click.stop="highlightedCte = null" />
+            </Tag>
+          </div>
+        </template>
+        <SQLViewer ref="sqlViewer" :sql="executedSql" :highlight="highlightedCte" />
+      </Panel>
+    </div>
+
+    <Message v-if="resultsError" severity="warn" :closable="false" data-testid="query-results-error">{{ resultsError }}</Message>
+    <div v-else class="app-card flex min-h-80 flex-1 flex-col overflow-hidden">
+      <DataTable
+        ref="dt"
+        :size="'small'"
+        :value="queryResults"
+        :paginator="true"
+        :rows="rows"
+        :scrollable="true"
+        scroll-height="flex"
+        striped-rows
+        :autoLayout="true"
+        @page="onPage($event)"
+        :lazy="true"
+        :total-records="totalCount"
+        :rows-per-page-options="[originalSize, originalSize * 2, originalSize * 4, originalSize * 8]"
+        :loading="loading"
+        :paginatorTemplate="'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'"
+        data-testid="query-results-table"
+      >
+        <template #header>
+          <span class="font-semibold">Total results: {{ totalCount }}</span>
+        </template>
+        <template #empty><div class="app-hint py-8 text-center">No results</div></template>
+        <Column v-for="col of columns" :key="col.field" :field="col.field" :header="col.header">
+          <template v-if="col.field === CTE_NAME_FIELD && executedSql" #body="{ data }">
+            <Button
+              :label="data[col.field]"
+              link
+              size="small"
+              class="p-0!"
+              :class="{ 'font-bold': data[col.field] === highlightedCte }"
+              title="Show in the executed SQL"
+              @click="showCteInSql(data[col.field])"
+            />
           </template>
-          <template #empty>None</template>
-          <Column v-for="col of columns" :key="col.field" :field="col.field" :header="col.header">
-            <template v-if="col.field === CTE_NAME_FIELD && executedSql" #body="{ data }">
-              <Button
-                :label="data[col.field]"
-                link
-                size="small"
-                class="p-0!"
-                :class="{ 'font-bold': data[col.field] === highlightedCte }"
-                title="Show in the executed SQL"
-                @click="showCteInSql(data[col.field])"
-              />
-            </template>
-          </Column>
-        </DataTable>
-      </div>
-      <div class="im-dialog-footer">
-        <div class="button-footer">
-          <Button
-            class="m-2"
-            :disabled="!queryResults.length"
-            data-testid="query-results-download"
-            label="Download"
-            :loading="downloadLoading"
-            @click="downloadQueryResults()"
-            autofocus
-          />
-        </div>
-      </div>
+        </Column>
+      </DataTable>
     </div>
   </div>
 </template>
@@ -104,6 +100,7 @@ const rows = ref(25);
 const originalSize = ref(25);
 const totalCount = ref();
 const columns: Ref<any[]> = ref([]);
+const queryName = ref("");
 const executedSql = ref<string | null>(null);
 const resultsError = ref<string | null>(null);
 const sqlCollapsed = ref(true);
@@ -115,6 +112,7 @@ const sqlViewer = useTemplateRef<InstanceType<typeof SQLViewer>>("sqlViewer");
 const CTE_NAME_FIELD = "cteName";
 
 onMounted(async () => {
+  getQueryName();
   // Independent: a query that failed has no results, but its SQL is what you came to see
   const [results, sql] = await Promise.allSettled([getQueryResults(), getExecutedSql()]);
   if (results.status === "rejected") resultsError.value = results.reason?.data?.message ?? "Could not load the results";
@@ -139,6 +137,18 @@ async function getQueryResults() {
       totalCount.value = value.totalCount;
       queryResults.value = value.result;
     }
+  }
+}
+
+// Only a title: the page works without it
+async function getQueryName() {
+  try {
+    const context = await $fetch<{ queryName: string }>(
+      `/api/queue/job/results/${props.jobId}/${props.queryType}/${encodeURIComponent(props.queryIri as string)}/context`
+    );
+    queryName.value = context.queryName;
+  } catch (e) {
+    console.warn("Could not load the query name:", e);
   }
 }
 

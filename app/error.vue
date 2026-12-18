@@ -1,30 +1,21 @@
 <template>
-  <div id="error-container" class="flex w-full flex-[1_0_auto] flex-col flex-nowrap justify-center items-center">
-    <IMFontAwesomeIcon icon="fa-solid fa-bolt-lightning" size="10x" />
-    <IMFontAwesomeIcon icon="fa-solid fa-robot" class="error-icon" size="10x" />
-    <h1 class="error-code">{{ code }}</h1>
-    <h2 class="error-header">{{ header }}</h2>
-    <p class="error-text">
-      <span>{{ message }}</span>
-      <br v-if="requiredAccess.length" />
-      <span v-if="requiredAccess.length">
-        Missing:
-        <div v-for="access of requiredAccess">
-          <Tag :value="access" severity="warn" :rounded="true" />
-        </div>
-        permissions required to access this resource.
-      </span>
-      <br v-if="secondaryMessage" />
-      <span v-if="secondaryMessage">{{ secondaryMessage }}</span>
-      <br v-if="showConsoleMessage" />
-      <span v-if="showConsoleMessage">Please check the console for details on this error.</span>
-    </p>
-    <div v-if="showReportBug">
-      <Button label="Report bug" @click="routeToBugReport" />
-    </div>
-    <div class="button-container">
-      <Button label="Back" @click="goBack" icon="fa-solid fa-arrow-left" />
-      <Button label="Home" @click="goHome" icon="fa-solid fa-home" />
+  <div id="error-container" class="flex min-h-screen w-full flex-col items-center justify-center p-4">
+    <div class="app-card flex w-full max-w-xl flex-col items-center gap-2 p-8 text-center">
+      <i class="fa-solid fa-triangle-exclamation text-4xl text-red-500" />
+      <div class="app-subtitle">Error {{ code }}</div>
+      <h1 class="error-header">{{ header }}</h1>
+      <p>{{ message }}</p>
+      <div v-if="requiredAccess.length" class="flex flex-wrap items-center justify-center gap-1">
+        <span>Missing permissions:</span>
+        <Tag v-for="access of requiredAccess" :key="access" :value="access" severity="warn" />
+      </div>
+      <p v-if="secondaryMessage">{{ secondaryMessage }}</p>
+      <p v-if="showConsoleMessage" class="app-hint">Details are in the browser console.</p>
+      <div class="mt-3 flex gap-2">
+        <Button label="Back" severity="secondary" outlined @click="goBack" icon="fa-solid fa-arrow-left" />
+        <Button v-if="showReportBug" label="Report bug" severity="secondary" outlined @click="routeToBugReport" icon="fa-solid fa-bug" />
+        <Button label="Home" @click="goHome" icon="fa-solid fa-house" />
+      </div>
     </div>
   </div>
 </template>
@@ -32,7 +23,6 @@
 <script setup lang="ts">
 import { ErrorCode } from "~~/enums";
 
-import { IMFontAwesomeIcon } from "@endeavour/vue-library/components";
 import { isArrayHasLength, isArrayOf, isObjectHasKeys } from "@endeavour/vue-library/helpers";
 
 import { isString } from "lodash-es";
@@ -157,26 +147,3 @@ async function goHome() {
   clearError({ redirect: "/" });
 }
 </script>
-
-<style scoped>
-.error-icon {
-  color: var(--p-red-500);
-}
-
-.error-code {
-  color: var(--p-text-color);
-  font-size: 6rem;
-  margin: 1.5rem 0 0.5rem 0;
-}
-
-.error-header {
-  color: var(--p-text-color);
-  margin: 0.5rem;
-}
-
-.button-container {
-  display: flex;
-  flex-flow: row;
-  gap: 1rem;
-}
-</style>

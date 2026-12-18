@@ -1,38 +1,28 @@
 <template>
-  <Drawer
+  <Dialog
     id="cookies-sidebar"
-    :blockScroll="true"
-    :dismissable="false"
-    :modal="true"
-    :showCloseIcon="false"
     :visible="!cookiesEssentialAccepted || showCookieConsent"
-    position="left"
-    style="width: 40%"
+    modal
+    position="bottom"
+    header="Cookies"
+    :closable="false"
+    :draggable="false"
+    :style="{ width: '42rem' }"
   >
-    <h1>Our use of cookies</h1>
-    <p>We use necessary cookies to make this site work.</p>
     <p>
-      For detailed information on the cookies we use, please visit our
-      <router-link to="/cookies">cookies page</router-link>
-      .
+      We use necessary cookies to make this site work: security, network management and accessibility. See the
+      <router-link to="/cookies">cookie policy</router-link> for details.
     </p>
-    <div class="buttons-container">
+    <label class="mt-3 flex items-center gap-3">
+      <ToggleSwitch v-model="optionalChecked" data-testid="optional-cookies-switch" />
+      <span>Optional cookies <span class="app-hint">- remember your preferences. Recommended, but not required.</span></span>
+    </label>
+    <template #footer>
+      <Button class="mr-auto" severity="secondary" text data-testid="cookies-save" label="Save my choice" @click="handleSave" />
+      <Button severity="secondary" outlined data-testid="accept-essential-cookies" label="Essential only" @click="handleAcceptEssential" />
       <Button data-testid="accept-all-cookies" label="Accept all cookies" @click="handleAcceptAll" />
-      <Button data-testid="accept-essential-cookies" label="Accept essential only" @click="handleAcceptEssential" />
-    </div>
-    <h2>Essential cookies</h2>
-    <p>These cookies enable core functionality such as security, network management and accessibility.</p>
-
-    <h2>Optional cookies</h2>
-    <ToggleSwitch v-model="optionalChecked" data-testid="optional-cookies-switch" />
-    <p>
-      These cookies are used to improve the user experience on this site. These cookies are recommended for the best experience, but are not required to use the
-      site's core functionality.
-    </p>
-    <div class="save-button-container">
-      <Button class="save-button" data-testid="cookies-save" label="Save and close" @click="handleSave" />
-    </div>
-  </Drawer>
+    </template>
+  </Dialog>
 </template>
 
 <script lang="ts" setup>
@@ -77,22 +67,3 @@ function handleSave() {
   sharedStore.updateShowCookieConsent(false);
 }
 </script>
-
-<style scoped>
-.save-button-container {
-  display: flex;
-  justify-content: center;
-  flex-flow: row;
-}
-
-.buttons-container {
-  display: flex;
-  justify-content: center;
-  flex-flow: row;
-  gap: 0.5rem;
-}
-
-.save-button {
-  width: fit-content;
-}
-</style>

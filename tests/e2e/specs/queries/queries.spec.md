@@ -17,12 +17,11 @@
 
 * Open IMQueryRunner
 * Login
-* Click "Create job" button
-* Click "Add to job" button
+* Click "New job" button
+* Click "Add query" button
 * Search for <iri> and select <label>
 * Click "Add" button
-* Click "Queue job" button
-* Click "Run" button
+* Click "Run job" button
 * Wait for job to submit
 * Wait for job to complete
 * Click "Refresh" button

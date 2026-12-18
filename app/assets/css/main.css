@@ -2,75 +2,114 @@
 
 @custom-variant dark (&:where(.my-app-dark, .my-app-dark *));
 
+/* The root size is the density of the whole app: PrimeVue and Tailwind are sized in rem. Users can change it under Appearance. */
 html {
   font-family:
     "Inter var",
+    Inter,
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
     Roboto,
     Helvetica,
     Arial,
-    sans-serif,
-    "Apple Color Emoji",
-    "Segoe UI Emoji",
-    "Segoe UI Symbol";
+    sans-serif;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   font-size: 14px;
 }
 
 body {
-  margin: 0px;
-  min-height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  background-color: var(--ground-background);
-  font-weight: normal;
-  color: var(--text-color);
+  margin: 0;
+  /* Desktop only */
+  min-width: 64rem;
+  background-color: var(--app-ground);
+  color: var(--p-text-color);
+  font-size: 1rem;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 :root {
-  --hyperlink-blue: #2196f3;
+  --app-ground: var(--p-surface-100);
+}
+
+:root.my-app-dark {
+  --app-ground: var(--p-surface-950);
 }
 
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  body {
-    @apply text-base sm:text-sm md:text-base lg:text-lg xl:text-xl;
-  }
-
   h1 {
-    @apply text-3xl;
-    @apply font-bold;
-    @apply my-2;
+    @apply my-2 text-xl font-semibold;
   }
 
   h2 {
-    @apply text-2xl;
-    @apply font-bold;
-    @apply my-2;
+    @apply my-2 text-lg font-semibold;
   }
 
-  h3 {
-    @apply text-xl;
-    @apply font-semibold;
-    @apply my-2;
-  }
-
+  h3,
   h4 {
-    @apply text-lg;
-    @apply font-semibold;
-    @apply my-1;
+    @apply my-2 text-base font-semibold;
   }
 
   p {
     @apply my-1;
   }
+
+  a {
+    color: var(--p-primary-color);
+  }
+}
+
+/* A page: a title row above one or more cards, filling the space under the top bar */
+.app-page {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 0;
+  padding: 0.75rem 1rem;
+}
+
+.app-page-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+}
+
+.app-page-header h1 {
+  margin: 0;
+}
+
+.app-subtitle {
+  color: var(--p-text-muted-color);
+  font-size: 0.875rem;
+}
+
+.app-card {
+  background: var(--p-content-background);
+  border: 1px solid var(--p-content-border-color);
+  border-radius: var(--p-border-radius-lg);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
+}
+
+.app-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.app-hint {
+  color: var(--p-text-muted-color);
+  font-size: 0.8125rem;
+}
+
+.p-datatable-thead > tr > th,
+.p-treetable-thead > tr > th {
+  font-size: 0.8125rem;
+  color: var(--p-text-muted-color);
+  white-space: nowrap;
 }
 
 .p-menu {

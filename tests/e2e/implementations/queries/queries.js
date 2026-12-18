@@ -25,7 +25,7 @@ async function terminalJobRow() {
   let status;
   while (true) {
     await row.waitFor({ state: "visible" });
-    status = (await row.locator(".p-tag").innerText()).trim();
+    status = await row.locator('[data-testid="job-status"]').getAttribute("data-status");
     if (TERMINAL_STATUSES.includes(status) || Date.now() >= deadline) break;
     await pw.page.waitForTimeout(2000);
     await pw.page.getByRole("button", { name: "Refresh", exact: true }).click();
