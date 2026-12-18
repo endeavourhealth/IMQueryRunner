@@ -4,14 +4,14 @@
 |------------------------------------------------------------------------|-------|------------------------------------------------------------|
 | "http://endhealth.info/im#Q_RegisteredGMS"                             | 6479  | Patients registered for GMS services on the reference date |
 | "http://endhealth.info/qof#abd9ffb6-891e-4c61-99bd-ce3b70ce4f3e"       | 12    | Patient having unresolved Diabetes code                    |
-| "http://smartlifehealth.info/smh#4f227531-005f-4293-99b0-ad35379c4f10" | 12    | DM017 - Patients on Diabetes QOF Register                  |
+| "http://smartlifehealth.info/smh#09758fd4-a6ed-41ad-8061-cb52493d3422" | 12    | DM017 - Patients on Diabetes QOF Register                  |
 | "http://smartlifehealth.info/smh#0b42458e-7490-4c43-947b-7276184e79d4" | 32    | 02c. Upload 1of1 NWL CRM 02KCP08 v3.260514 -report         |
-| "http://smartlifehealth.info/smh#0b18fbfa-4f42-4070-9101-c197e99b93be" | 3     | DM017a -report                                             |
+| "http://smartlifehealth.info/smh#6dd462a8-fb65-49d9-90d1-0b145f75d0e6" | 3     | DM017a -report                                             |
 | "http://endhealth.info/qof#d453fa6c-8b7b-418f-80d0-789e303f13e8"       |       | CD001 - CHD / stroke / TIA age <=79 and BP <=140/90        |
 | "http://endhealth.info/qof#af79dc89-9e7e-4ccd-999a-4291972982d5"       |       | AF006 - Patients with AF and CHA2DS2-VASc score            |
 | "http://endhealth.info/qof#fd3a4119-5a23-4c0c-b9e6-5b77dad9d0a1"       |       | DM035 - Diabetes with CVD                                  |
 | "http://endhealth.info/qof#5a588247-94e8-4c1c-889b-b8bc7acbf7eb"       |       | VI001 - Three or more DTaP vaccine doses before 8 months   |
-| "http://smartlifehealth.info/smh#4e99d752-d893-47ad-8a8a-ff4880b04590" |       | PT02r -report                                              |
+| "http://smartlifehealth.info/smh#e0b76761-234e-460e-ab5e-5551e326cb5c" |       | PT02r -report                                              |
 
 ## Run query for <label>
 
