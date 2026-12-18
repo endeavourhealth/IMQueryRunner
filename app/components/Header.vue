@@ -1,378 +1,250 @@
 <template>
-  <div class="h-[3.5rem] flex flex-row flex-nowrap justify-start items-center border-b border-solid border-(--p-content-border-color)">
-    <div id="header-start" class="h-full flex-initial flex flex-row justify-center items-center">
-      <img class="cursor-pointer w-[2.25rem] ml-[0.5rem] mr-[0.5rem]" src="/Logo-object-empty.png" alt="IM logo" v-on:click="toLandingPage" />
+  <header class="app-bar">
+    <div id="header-start" class="flex items-center gap-4">
+      <NuxtLink to="/" class="brand" data-testid="im-logo">
+        <img class="h-6 w-6" src="/Logo-object-empty.png" alt="IM logo" />
+        <span>Query Runner</span>
+      </NuxtLink>
+      <nav class="flex items-center gap-1">
+        <NuxtLink to="/QueryRunner" class="nav-link" active-class="nav-link-active">Job queue</NuxtLink>
+        <NuxtLink to="/run" class="nav-link" active-class="nav-link-active">New job</NuxtLink>
+      </nav>
     </div>
-    <div id="header-content" class="h-full flex-grow-1 flex-shrink-1 flex-auto flex flex-row justify-center items-center">
-      <slot name="content" />
-    </div>
-    <div id="header-end" class="h-full flex-grow-0 flex-shrink-1 flex-auto flex flex-row items-center justify-self-end justify-end gap-[0.25rem]">
-      <Popover ref="themesMenu" id="themesMenu" @mouseleave="themesMenu.hide()" scrollable>
-        <div class="theme-container">
-          <h2>Primary</h2>
-          <div class="color-picker">
-            <Button
-              v-for="(color, index) in themeOptions.primaryColours"
-              rounded
-              class="round-button border-none"
-              :class="selectedPrimaryColor === color && 'selected-primary'"
-              :style="'background-color:var(--p-' + color + '-500)'"
-              v-tooltip="color"
-              @click="
-                () => {
-                  selectedPrimaryColor = color;
-                  changePrimaryColor(color);
-                }
-              "
-              v-bind:key="index"
-            />
-          </div>
-          <h2>Surface</h2>
-          <div class="color-picker">
-            <Button
-              v-for="(color, index) in themeOptions.surfaceColours"
-              rounded
-              class="round-button border-none"
-              :class="selectedSurfaceColor === color && 'selected-surface'"
-              :style="'background-color:var(--p-' + color + '-500)'"
-              v-tooltip="color"
-              @click="
-                () => {
-                  selectedSurfaceColor = color;
-                  changeSurfaceColor(color);
-                }
-              "
-              v-bind:key="index"
-            />
-          </div>
-          <h2>Presets</h2>
-          <div class="flex flex-row flex-wrap">
-            <SelectButton v-model="preset" :options="themeOptions.presets" :allowEmpty="false" />
-          </div>
-          <h2>Dark mode</h2>
-          <ToggleSwitch v-model="darkMode" />
-        </div>
-      </Popover>
-      <Button
-        v-tooltip.bottom="'Apps'"
-        icon="fa-regular fa-grid-2"
-        class="p-button-rounded p-button-text p-button-plain p-button-lg p-button-icon-only topbar-end-button"
-        @click="openAppsOverlay"
-        data-testid="apps-button"
-      />
-      <Popover ref="appsOP" class="app-overlay-panel" id="apps-menu">
-        <div class="flex flex-row flex-wrap justify-start gap-2">
-          <template v-for="(item, index) in appItems" v-bind:key="index">
-            <Shortcut :label="item.label" :icon="item.icon" :command="item.command" :color="item.color" :size="item.size" :visible="item.visible" />
-          </template>
-        </div>
-      </Popover>
-      <Button
-        v-tooltip.left="'Account'"
-        v-if="!isLoggedIn"
-        icon="fa-duotone fa-user"
-        class="p-button-rounded p-button-text p-button-plain p-button-lg p-button-icon-only topbar-end-button"
-        @click="openUserMenu"
+
+    <div id="header-end" class="ml-auto flex items-center gap-1">
+      <a
+        v-if="isDevMode"
+        class="env-badge"
+        href="https://im.endhealth.co.uk"
+        v-tooltip.bottom="'Development site: it may behave unexpectedly. Click to go to the live site.'"
+        >DEVELOPMENT</a
+      >
+      <a class="bar-button" :href="directoryUrl" target="_blank" rel="noopener" data-testid="apps-button">
+        <i class="fa-solid fa-folder-open" /> <span>Directory</span>
+      </a>
+      <button
+        type="button"
+        class="bar-button"
+        aria-label="Help"
         aria-haspopup="true"
-        aria-controls="overlay_menu"
-        data-testid="account-menu"
-      />
-      <Button
-        id="account-button"
-        v-tooltip.left="'Account'"
+        v-tooltip.bottom="'Help'"
+        @click="helpMenu.toggle($event)"
+        data-testid="help-menu"
+      >
+        <i class="fa-regular fa-circle-question" />
+      </button>
+      <Menu ref="helpMenu" :model="helpItems" popup>
+        <template #item="{ item, props }">
+          <a v-bind="props.action" :data-testid="item.testId">
+            <span :class="item.icon" />
+            <span>{{ item.label }}</span>
+          </a>
+        </template>
+      </Menu>
+      <button
+        type="button"
+        class="bar-button"
+        aria-label="Appearance"
+        aria-haspopup="true"
+        v-tooltip.bottom="'Appearance'"
+        @click="appearance.toggle($event)"
+        data-testid="appearance-menu"
+      >
+        <i class="fa-solid fa-sliders" />
+      </button>
+      <Popover ref="appearance">
+        <div class="flex w-72 flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <span class="app-label">Text size</span>
+            <SelectButton v-model="fontSize" :options="fontSizes" option-label="label" option-value="value" :allow-empty="false" size="small" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="app-label">Accent colour</span>
+            <div class="flex flex-wrap gap-1">
+              <button
+                v-for="color in primaryColors"
+                :key="color"
+                type="button"
+                class="swatch"
+                :class="{ 'swatch-selected': currentPrimaryColor === color }"
+                :style="{ backgroundColor: `var(--p-${color}-500)` }"
+                :aria-label="color"
+                v-tooltip.top="color"
+                @click="changePrimaryColor(color)"
+              />
+            </div>
+          </div>
+          <label class="flex items-center justify-between">
+            <span class="app-label">Dark mode</span>
+            <ToggleSwitch v-model="darkMode" />
+          </label>
+        </div>
+      </Popover>
+
+      <button
         v-if="currentUser && isLoggedIn"
-        class="p-button-rounded p-button-text p-button-plain p-button-lg p-button-icon-only topbar-end-button"
-        @click="openUserMenu"
+        id="account-button"
+        type="button"
+        class="bar-button"
+        aria-label="Account"
         aria-haspopup="true"
-        aria-controls="overlay_menu"
+        aria-controls="account-menu"
+        @click="userMenu.toggle($event)"
         data-testid="account-menu-logged-in"
       >
-        <img class="avatar-icon" alt="avatar icon" :src="currentUser.avatar" style="min-width: 1.75rem" />
-      </Button>
-      <TieredMenu ref="userMenu" id="account-menu" :model="getItems()" :popup="true">
-        <template #item="{ item, props }">
-          <router-link v-if="item.route" v-slot="{ href, navigate }" :to="item.route" custom>
-            <a v-ripple :href="href" v-bind="props.action" @click="navigate" style="color: var(--p-text-color)">
-              <span :class="item.icon" />
-              <span class="ml-2">{{ item.label }}</span>
-            </a>
-          </router-link>
-          <a v-else-if="item.url" v-ripple :href="item.url" :target="item.target" v-bind="props.action" style="color: var(--p-text-color)">
-            <span :class="item.icon" />
-            <span class="ml-2">{{ item.label }}</span>
-          </a>
-          <div v-else v-ripple @mouseenter="toggleThemesMenu($event, item.key)" :target="item.target" v-bind="props.action" style="color: var(--p-text-color)">
-            <span :class="item.icon" />
-            <span class="ml-2">{{ item.label }} </span>
-            <span v-if="item.key === currentFontSize" class="theme-icon p-menuitem-icon fa-regular fa-check" />
-          </div>
-        </template>
-      </TieredMenu>
+        <img class="h-6 w-6 rounded-full" alt="" :src="currentUser.avatar" />
+        <i class="fa-solid fa-chevron-down text-xs" />
+      </button>
+      <button
+        v-else
+        type="button"
+        class="bar-button"
+        aria-haspopup="true"
+        aria-controls="account-menu"
+        @click="userMenu.toggle($event)"
+        data-testid="account-menu"
+      >
+        <i class="fa-solid fa-user" /> <span>Sign in</span>
+      </button>
+      <Menu ref="userMenu" id="account-menu" :model="userItems" popup />
     </div>
-  </div>
+  </header>
 </template>
 
 <script setup lang="ts">
 import { useChangeFontSize, useChangeThemeOptions } from "@endeavour/vue-library/composables";
-import { presets, primaryColors, surfaceColors } from "@endeavour/vue-library/constants";
-import { FontSize, PrimeVueColors, PrimeVuePresetThemes } from "@endeavour/vue-library/enums";
+import { primaryColors } from "@endeavour/vue-library/constants";
+import { FontSize } from "@endeavour/vue-library/enums";
 import { useUserStore } from "@endeavour/vue-library/stores";
 
 import type { MenuItem } from "primevue/menuitem";
 
 const userStore = useUserStore();
+const sharedStore = useSharedStore();
 const { login, logout, profile } = useAuth();
 const { changeFontSize } = useChangeFontSize();
-const { changeDarkMode, changePreset, changePrimaryColor, changeSurfaceColor } = useChangeThemeOptions();
+const { changeDarkMode, changePrimaryColor } = useChangeThemeOptions();
+const directoryUrl = useRuntimeConfig().public.imDirectoryUrl || "https://im.endhealth.co.uk/#/";
 
 const currentUser = computed(() => userStore.currentUser);
 const isLoggedIn = computed(() => userStore.isLoggedIn);
-const currentFontSize = computed(() => userStore.currentFontSize);
-const currentPreset = computed(() => userStore.currentPreset);
+const isDevMode = computed(() => sharedStore.isDevMode);
 const currentPrimaryColor = computed(() => userStore.currentPrimaryColor);
-const currentSurfaceColor = computed(() => userStore.currentSurfaceColor);
-const userDarkMode = computed(() => userStore.darkMode);
-
-const loginItems: Ref<MenuItem[]> = ref([]);
-const accountItems: Ref<MenuItem[]> = ref([]);
-const appItems: Ref<{ icon: string; command?: () => void; url?: string; label: string; color: string; size: number; visible?: boolean }[]> = ref([]);
-
-const themeOptions: Ref<{ primaryColours: PrimeVueColors[]; surfaceColours: PrimeVueColors[]; presets: PrimeVuePresetThemes[] }> = ref({
-  presets: presets,
-  primaryColours: primaryColors,
-  surfaceColours: surfaceColors
-});
-const preset: Ref<PrimeVuePresetThemes> = ref(themeOptions.value.presets[0]!);
-const darkMode: Ref<boolean> = ref(false);
-const selectedPrimaryColor: Ref<PrimeVueColors> = ref(themeOptions.value.primaryColours[0]!);
-const selectedSurfaceColor: Ref<PrimeVueColors> = ref(themeOptions.value.surfaceColours[0]!);
 
 const userMenu = ref();
-const themesMenu = ref();
-const fontSizeMenu = ref();
-const appsOP = ref();
+const helpMenu = ref();
+const appearance = ref();
 
-watch(preset, async newValue => {
-  await changePreset(newValue);
+const fontSizes = [
+  { label: "Small", value: FontSize.SMALL },
+  { label: "Default", value: FontSize.MEDIUM },
+  { label: "Large", value: FontSize.LARGE },
+  { label: "Larger", value: FontSize.XL }
+];
+
+const fontSize = computed({
+  get: () => userStore.currentFontSize,
+  set: value => value && changeFontSize(value)
+});
+const darkMode = computed({
+  get: () => userStore.darkMode,
+  set: value => changeDarkMode(value)
 });
 
-watch(darkMode, async newValue => {
-  await changeDarkMode(newValue);
-});
-
-onMounted(() => {
-  darkMode.value = userDarkMode.value;
-  if (currentPreset.value) preset.value = currentPreset.value;
-  if (currentPrimaryColor.value) selectedPrimaryColor.value = currentPrimaryColor.value;
-  if (currentSurfaceColor.value) selectedSurfaceColor.value = currentSurfaceColor.value;
-  setUserMenuItems();
-  setAppMenuItems();
-});
-
-async function toLandingPage() {
-  return navigateTo("/");
-}
-
-function getItems(): MenuItem[] {
-  if (isLoggedIn.value) return accountItems.value;
-  else return loginItems.value;
-}
-
-function openUserMenu(event: MouseEvent) {
-  userMenu.value.toggle(event);
-}
-
-function openAppsOverlay(event: MouseEvent) {
-  appsOP.value.toggle(event);
-}
-
-function setUserMenuItems(): void {
-  loginItems.value = [
-    {
-      label: "Login",
-      icon: "fa-solid fa-fw fa-user",
-      command: async () => {
-        await login();
-      }
-    },
-    { separator: true },
-    {
-      label: "Display settings",
-      icon: "fa-solid fa-fw fa-gear",
-      items: [
-        {
-          key: "fontSize",
-          label: "Change font size",
-          icon: "fa-duotone fa-text-size",
-          items: getFontSizes()
-        },
-        {
-          key: "themes",
-          label: "Change theme",
-          icon: "fa-regular fa-palette"
-        }
+const userItems = computed<MenuItem[]>(() =>
+  isLoggedIn.value
+    ? [
+        { label: "My account", icon: "fa-solid fa-fw fa-id-badge", command: () => profile() },
+        { label: "Sign out", icon: "fa-solid fa-fw fa-arrow-right-from-bracket", command: () => logout() }
       ]
-    }
-  ];
-  accountItems.value = [
-    {
-      label: "My Account",
-      icon: "fa-solid fa-fw fa-cog",
-      command: async () => {
-        await profile();
-      }
-    },
-    {
-      label: "Logout",
-      icon: "fa-solid fa-fw fa-arrow-right-from-bracket",
-      command: async () => {
-        await logout();
-      }
-    },
-    { separator: true },
-    {
-      label: "Display settings",
-      icon: "fa-solid fa-fw fa-gear",
-      items: [
-        {
-          key: "fontSize",
-          label: "Change font size",
-          icon: "fa-duotone fa-text-size",
-          items: getFontSizes()
-        },
-        {
-          key: "themes",
-          label: "Change theme",
-          icon: "fa-regular fa-palette"
-        }
-      ]
-    }
-  ];
-}
+    : [{ label: "Sign in", icon: "fa-solid fa-fw fa-user", command: () => login() }]
+);
 
-function toggleThemesMenu(event: MouseEvent, key: string | undefined) {
-  if (key) {
-    switch (key) {
-      case "themes":
-        if (fontSizeMenu.value && fontSizeMenu.value.visible) fontSizeMenu.value.hide();
-        else themesMenu.value.show(event);
-        break;
-      case "fontSize":
-        if (themesMenu.value.visible) themesMenu.value.hide();
-        break;
-    }
+const helpItems: MenuItem[] = [
+  { label: "Report a bug", icon: "fa-solid fa-fw fa-bug", testId: "reportbug-button", command: () => navigateTo("/BugReport") },
+  { label: "Release notes", icon: "fa-solid fa-fw fa-bullhorn", testId: "releases-button", command: () => sharedStore.updateShowReleaseNotes(true) },
+  { separator: true },
+  { label: "Privacy policy", icon: "fa-solid fa-fw fa-shield-halved", command: () => navigateTo("/privacy") },
+  { label: "Cookie policy", icon: "fa-solid fa-fw fa-file-lines", command: () => navigateTo("/cookies") },
+  {
+    label: "Cookie settings",
+    icon: "fa-solid fa-fw fa-cookie-bite",
+    testId: "cookie-settings-button",
+    command: () => sharedStore.updateShowCookieConsent(true)
   }
-}
-
-function getFontSizes(): MenuItem[] {
-  return [
-    {
-      key: "12px",
-      label: "Small",
-      icon: "fa-regular fa-a fa-xs",
-      command: async () => {
-        await changeFontSize(FontSize.SMALL);
-      }
-    },
-    {
-      key: "14px",
-      label: "Medium",
-      icon: "fa-regular fa-a fa-sm",
-      command: async () => {
-        await changeFontSize(FontSize.MEDIUM);
-      }
-    },
-    {
-      key: "16px",
-      label: "Large",
-      icon: "fa-regular fa-a",
-      command: async () => {
-        await changeFontSize(FontSize.LARGE);
-      }
-    },
-    {
-      key: "18px",
-      label: "XLarge",
-      icon: "fa-regular fa-a",
-      command: async () => {
-        await changeFontSize(FontSize.XL);
-      }
-    }
-  ];
-}
-
-function setAppMenuItems() {
-  appItems.value = [
-    {
-      label: "Directory",
-      icon: "fa-duotone fa-folder-open",
-      command: () => {
-        navigateTo("https://im.endhealth.co.uk/#/", { external: true });
-      },
-      color: "var(--p-blue-500)",
-      size: 2
-    }
-  ];
-}
+];
 </script>
 
 <style scoped>
-.im-logo {
-  cursor: pointer;
-  margin: 0 0.5rem;
-  width: 2.25rem;
+.app-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1rem;
+  height: 3.25rem;
+  padding: 0 1rem;
+  background: var(--p-slate-900);
+  color: var(--p-slate-200);
+  border-bottom: 1px solid var(--p-slate-800);
 }
 
-.font-size-row {
-  display: flex;
-  flex-flow: row;
-  justify-content: flex-start;
+.brand,
+.nav-link,
+.bar-button,
+.env-badge {
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 30px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand {
+  color: white;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav-link,
+.bar-button {
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  border-radius: var(--p-border-radius-md);
   cursor: pointer;
 }
 
-.theme-icon {
-  margin-left: 1rem;
-  display: flex;
-  flex-flow: row;
-  justify-content: center;
-  align-items: center;
-  padding: 0.125rem 0;
+.nav-link:hover,
+.bar-button:hover {
+  background: var(--p-slate-800);
+  color: white;
 }
 
-.header-end-button:hover {
-  background-color: var(--p-text-color) !important;
-  color: var(--p-content-background) !important;
+.nav-link-active {
+  background: var(--p-slate-800);
+  color: white;
+  box-shadow: inset 0 -2px 0 var(--p-primary-color);
 }
 
-.app-overlay-panel {
-  z-index: 1;
+.env-badge {
+  margin-right: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--p-amber-400);
+  border-radius: var(--p-border-radius-md);
+  color: var(--p-amber-300);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
-#themes-menu {
-  overflow: auto;
+.swatch {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  cursor: pointer;
 }
 
-.theme-container {
-  display: flex;
-  flex-flow: column nowrap;
-  width: 18rem;
-}
-
-.color-picker {
-  display: flex;
-  flex-flow: row wrap;
-  gap: 0.25rem;
-}
-
-.round-button {
-  height: 2rem;
-  width: 2rem;
-}
-
-.filter-text {
-  font-size: 0.8em;
+.swatch-selected {
+  outline: 2px solid var(--p-text-color);
+  outline-offset: 1px;
 }
 </style>

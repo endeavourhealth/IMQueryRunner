@@ -10,7 +10,7 @@
   >
     <div class="flex flex-col gap-4">
       <div class="flex flex-col gap-2">
-        <label class="font-semibold">CSV file</label>
+        <label class="app-label">CSV file</label>
         <FileUpload
           mode="basic"
           accept=".csv,text/csv"
@@ -25,13 +25,13 @@
         <small v-if="error" class="text-red-500">{{ error }}</small>
       </div>
       <div v-if="headers.length" class="flex flex-col gap-2">
-        <label class="font-semibold">Entity id column</label>
+        <label class="app-label">Patient ID column</label>
         <Select v-model="idColumn" :options="headers" placeholder="Select a column" data-testid="query-comparison-id-column" />
       </div>
     </div>
     <template #footer>
       <Button label="Cancel" severity="secondary" outlined @click="visible = false" />
-      <Button label="Compare" icon="fa-solid fa-diagram-venn" :disabled="!idColumn" @click="compare" data-testid="query-comparison-submit" />
+      <Button label="Compare" icon="fa-solid fa-code-compare" :disabled="!idColumn" @click="compare" data-testid="query-comparison-submit" />
     </template>
   </Dialog>
 </template>

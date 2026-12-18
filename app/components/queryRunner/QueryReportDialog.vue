@@ -1,18 +1,12 @@
 <template>
-  <Dialog
-    v-model:visible="showDialog"
-    modal
-    :header="suite ? QUERY_REPORT_SUITES[suite].label : 'Query report'"
-    :style="{ width: '32rem' }"
-    pt:mask:class="backdrop-blur-sm"
-  >
-    <div class="flex flex-col gap-5">
+  <Dialog v-model:visible="showDialog" modal :header="suite ? QUERY_REPORT_SUITES[suite].label : 'Query report'" :style="{ width: '32rem' }">
+    <div class="flex flex-col gap-4">
       <div class="flex flex-col gap-2">
-        <label class="font-semibold">Organisations</label>
+        <label class="app-label">Organisations</label>
         <OrganisationSelect v-model="organisationIds" />
       </div>
       <div class="flex flex-col gap-2">
-        <label class="font-semibold" for="report-search-date">Search date</label>
+        <label class="app-label" for="report-search-date">Search date</label>
         <DatePicker
           v-model="searchDate"
           inputId="report-search-date"
@@ -23,18 +17,18 @@
           placeholder="Today"
           data-testid="report-search-date-input"
         />
-        <small class="text-color-secondary"> Run the queries on a specific date. </small>
+        <small class="app-hint"> Run the queries on a specific date. </small>
       </div>
       <div class="flex flex-col gap-2">
         <div class="flex items-center gap-2">
           <Checkbox v-model="singleJob" inputId="report-single-job" binary data-testid="report-single-job" />
           <label for="report-single-job">Run as a single job</label>
         </div>
-        <small class="text-color-secondary"> Send all the queries in one job instead of a job each. The first query to fail stops the rest. </small>
+        <small class="app-hint"> Send all the queries in one job instead of a job each. The first query to fail stops the rest. </small>
       </div>
     </div>
     <template #footer>
-      <Button label="Cancel" severity="secondary" @click="showDialog = false" />
+      <Button label="Cancel" severity="secondary" outlined @click="showDialog = false" />
       <Button label="Run report" icon="fa-solid fa-play" @click="run" data-testid="report-run" />
     </template>
   </Dialog>

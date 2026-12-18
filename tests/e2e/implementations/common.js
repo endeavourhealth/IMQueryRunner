@@ -232,7 +232,7 @@ async function searchAndSelect(search, select) {
   await dialog.locator("#autocomplete-search").nth(0).fill(search);
   await pw.page.locator(".p-autocomplete-option").filter({ hasText: select }).click();
   await expect(pw.page.locator(".p-autocomplete-overlay")).toBeHidden();
-  await expect(dialog.locator(".p-datatable")).toBeVisible({ timeout: 30000 });
+  await expect(dialog.locator('[data-testid="parameter-table"]')).toBeVisible({ timeout: 30000 });
   await setSearchDate();
   await expect(dialog.getByRole("button", { name: "Add", exact: true })).toBeEnabled();
 }
@@ -260,7 +260,7 @@ step("Wait for job to submit", async () => {
 
 step("Wait for job to complete", async () => {
   // Each step has its own timeout, so a slow add response gets a second full window here
-  const job = pw.submittedJob || (await withTimeout(pw.job, JOB_TIMEOUT, `No job add response within ${SUBMIT_TIMEOUT + JOB_TIMEOUT}ms of clicking Run`));
+  const job = pw.submittedJob || (await withTimeout(pw.job, JOB_TIMEOUT, `No job add response within ${SUBMIT_TIMEOUT + JOB_TIMEOUT}ms of clicking Run job`));
   const deadline = Date.now() + JOB_TIMEOUT;
   assert.ok(job.id, `Queueing job "${job.name}" returned no jobId (HTTP ${job.status}); check the RabbitMQ connection`);
   let status;
@@ -277,7 +277,7 @@ step("Wait for job to complete", async () => {
       await expect(pw.page.locator('[data-testid="job-table"]')).toBeVisible();
       const row = pw.page.locator("table tbody tr").filter({ hasText: job.name }).nth(0);
       await expect(row).toBeVisible();
-      await expect(row.locator(".p-tag")).toContainText(status);
+      await expect(row.locator('[data-testid="job-status"]')).toHaveAttribute("data-status", status);
       return;
     }
   }

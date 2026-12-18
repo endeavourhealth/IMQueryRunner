@@ -4,13 +4,13 @@
     :options="organisations"
     optionLabel="label"
     optionValue="id"
-    placeholder="Select organisations"
+    placeholder="All organisations"
     filter
     :loading="loading"
     class="w-full"
     @update:modelValue="emit('update:modelValue', $event)"
   />
-  <small class="text-color-secondary"> Run query against a specific organisation. </small>
+  <small class="app-hint">Leave empty to run against all organisations.</small>
 </template>
 
 <script setup lang="ts">

@@ -1,39 +1,50 @@
 <template>
-  <div class="flex items-center gap-1">
-    <Menu ref="viewMultiQueryMenu" :model="viewMultiQueryMenuItems" popup class="w-40" />
+  <div class="flex items-center justify-end">
     <Button
-      v-if="job.status && [JobStatus.QUEUED, JobStatus.RUNNING].includes(job.status)"
-      icon="fa-duotone fa-solid fa-ban"
+      v-if="job.status === JobStatus.ERRORED"
+      icon="fa-solid fa-circle-exclamation"
       severity="danger"
-      class="p-button-rounded p-button-text activity-row-button"
-      @click="cancelQuery"
-      v-tooltip.left="'Cancel query'"
+      text
+      rounded
+      size="small"
+      @click="showErrorDialog = true"
+      v-tooltip.left="'Error details'"
+      aria-label="Error details"
+      data-testid="show-error-button"
+    />
+    <Button
+      v-if="[JobStatus.QUEUED, JobStatus.RUNNING].includes(job.status)"
+      icon="fa-solid fa-ban"
+      severity="danger"
+      text
+      rounded
+      size="small"
+      @click="cancelJob"
+      v-tooltip.left="'Cancel job'"
+      aria-label="Cancel job"
       data-testid="cancel-query-button"
     />
     <Button
-      v-if="job.status && [JobStatus.COMPLETED, JobStatus.CANCELLED, JobStatus.ERRORED].includes(job.status)"
-      icon="fa-duotone fa-solid fa-repeat"
-      severity="warn"
-      class="p-button-rounded p-button-text activity-row-button"
-      @click="requeueQuery"
-      v-tooltip.left="'Requeue job'"
+      v-if="[JobStatus.COMPLETED, JobStatus.CANCELLED, JobStatus.ERRORED].includes(job.status)"
+      icon="fa-solid fa-rotate-right"
+      severity="secondary"
+      text
+      rounded
+      size="small"
+      @click="emit('requeueQuery', job.id)"
+      v-tooltip.left="'Run again'"
+      aria-label="Run again"
       data-testid="requeue-query-button"
     />
     <Button
-      v-if="job.status && [JobStatus.ERRORED].includes(job.status)"
-      icon="fa-duotone fa-solid fa-triangle-exclamation"
-      class="p-button-rounded p-button-text activity-row-button"
-      @click="showErrorDialog = true"
-      v-tooltip.left="'Error details'"
-      data-testid="show-error-button"
-    />
-    <Menu ref="viewResultsMenu" id="view-results-menu" :model="viewResultsMenuItems" :popup="true" />
-    <Button
-      icon="fa-duotone fa-solid fa-trash"
-      severity="danger"
-      class="p-button-rounded p-button-text activity-row-button"
-      @click="deleteQuery"
-      v-tooltip.left="'Delete'"
+      icon="fa-solid fa-trash"
+      severity="secondary"
+      text
+      rounded
+      size="small"
+      @click="deleteJob"
+      v-tooltip.left="'Delete job'"
+      aria-label="Delete job"
       data-testid="delete-query-button"
     />
   </div>
@@ -42,199 +53,61 @@
     modal
     maximizable
     header="Error details"
-    :style="{ width: '75vw', maxHeight: '85vh' }"
-    :breakpoints="{ '1199px': '85vw', '575px': '95vw' }"
+    :style="{ width: '60rem', maxHeight: '85vh' }"
     :contentStyle="{ overflow: 'auto' }"
   >
-    <div v-if="job.error.cause" class="flex min-w-0 flex-col gap-2">
-      <div class="whitespace-pre-wrap break-words"><span class="font-semibold">SQL Error:</span> {{ job.error.cause.sqlMessage }}</div>
-      <div class="font-semibold">SQL Query:</div>
-      <SQLViewer v-if="job.error.cause.sql" :sql="job.error.cause.sql" />
+    <div v-if="job.error?.cause" class="flex min-w-0 flex-col gap-2">
+      <Message severity="error" :closable="false" class="whitespace-pre-wrap break-words">{{ job.error.cause.sqlMessage }}</Message>
+      <template v-if="job.error.cause.sql">
+        <div class="app-label">SQL query</div>
+        <SQLViewer :sql="job.error.cause.sql" />
+      </template>
     </div>
-
     <div v-else class="whitespace-pre-wrap break-words">{{ job.error }}</div>
     <template #footer>
-      <div class="im-dialog-footer">
-        <div class="button-footer">
-          <Button label="Close" @click="showErrorDialog = false" text />
-        </div>
-      </div>
+      <Button label="Close" severity="secondary" outlined @click="showErrorDialog = false" />
     </template>
   </Dialog>
 </template>
 
 <script setup lang="ts">
 import { JobStatus } from "@@/enums";
-import type { Job, QueryResultSummary } from "~~/models";
+import type { Job } from "~~/models";
 
-import { ref } from "vue";
-
-import { isArrayHasLength } from "@endeavour/vue-library";
-import { IMQType } from "@endeavour/vue-library/enums";
-
-import type { MenuItem } from "primevue/menuitem";
 import { useConfirm } from "primevue/useconfirm";
 
 import SQLViewer from "./SQLViewer.vue";
 
-interface Props {
-  job: Job;
-  resultSummary: QueryResultSummary[] | undefined;
-}
+const props = defineProps<{ job: Job }>();
 
-const props = defineProps<Props>();
-
-const emit = defineEmits({
-  goToQuery: _payload => true,
-  cancelQuery: _payload => true,
-  viewQueryResults: _payload => true,
-  deleteQuery: _payload => true,
-  requeueQuery: _payload => true
-});
+const emit = defineEmits<{
+  cancelQuery: [jobId: any];
+  deleteQuery: [jobId: any];
+  requeueQuery: [jobId: any];
+}>();
 
 const confirm = useConfirm();
-
 const showErrorDialog = ref(false);
-const viewResultsMenuItems: Ref<any[]> = ref([]);
-const viewResultsMenu = ref();
-const resultLoading = ref(false);
-const viewMultiQueryMenu = ref();
-const viewMultiQueryMenuItems: Ref<MenuItem[]> = ref([]);
 
-function openViewResultsMenuItems(event: MouseEvent): void {
-  resultLoading.value = true;
-  viewResultsMenuItems.value = [];
-  for (const queryRequest of props.job.queryRequests) {
-    const iri = queryRequest.query?.iri;
-    const queryType = queryRequest.query?.queryType;
-    if (!iri) throw createError(`Query iri is required`);
-    if (!queryType) throw createError(`Query type is required`);
-    const details = getResultDetails(iri);
-    if (!details) {
-      console.warn(`No result summary found for job ${props.job.id} query ${iri}`);
-      continue;
-    }
-    const item: MenuItem = {
-      label: "Results",
-      items: [
-        {
-          label: withCount(details.primaryQueryResultsDetails),
-          icon: "fa-duotone fa-solid fa-table-list",
-          // An indicator has no result rows of its own, only its sub queries do
-          disabled: queryType === IMQType.INDICATOR,
-          command: () => viewQueryResults(encodeURIComponent(iri), queryType)
-        }
-      ]
-    };
-    viewResultsMenuItems.value.push(item);
-    viewResultsMenuItems.value.push({ separator: true });
-    if (isArrayHasLength(details.subQueryResultsDetails)) {
-      const subMenuItems: MenuItem = {
-        label: "Sub queries",
-        items: details.subQueryResultsDetails.map(subQuery => ({
-          label: `    ${withCount(subQuery)}`,
-          icon: "fa-duotone fa-solid fa-table-list",
-          command: () => viewQueryResults(encodeURIComponent(subQuery.queryIri), subQuery.queryType)
-        }))
-      };
-      viewResultsMenuItems.value.push(subMenuItems);
-    }
-  }
-  resultLoading.value = false;
-  viewResultsMenu.value.toggle(event);
-}
-
-function goToQuery(event: MouseEvent) {
-  if (!(isArrayHasLength(props.job.queryRequests) && props.job.queryRequests.every(qr => qr.query?.iri)))
-    throw createError("Job query requests must have an iri");
-  const queriesCount = props.job.queryRequests.length;
-  if (queriesCount > 1) {
-    viewMultiQueryMenuItems.value = props.job.queryRequests.map(qr => {
-      return {
-        label: qr.query?.name || "",
-        command: () => emit("goToQuery", qr.query?.iri)
-      };
-    });
-    viewMultiQueryMenu.value.toggle(event);
-  } else emit("goToQuery", props.job.queryRequests[0].query?.iri);
-}
-
-function cancelQuery() {
+function cancelJob() {
   confirm.require({
-    message: "Are you sure you want to cancel query '" + props.job.jobName + "'?",
-    header: "Confirm cancellation",
-    icon: "pi pi-exclamation-triangle",
-    rejectProps: {
-      label: "No",
-      severity: "secondary",
-      outlined: true
-    },
-    acceptProps: {
-      label: "Yes"
-    },
-    accept: () => emit("cancelQuery", props.job.id),
-    reject: () => confirm.close()
+    header: "Cancel job",
+    message: `Cancel "${props.job.jobName}"?`,
+    icon: "fa-solid fa-triangle-exclamation",
+    rejectProps: { label: "Keep running", severity: "secondary", outlined: true },
+    acceptProps: { label: "Cancel job", severity: "danger" },
+    accept: () => emit("cancelQuery", props.job.id)
   });
 }
 
-function deleteQuery() {
+function deleteJob() {
   confirm.require({
-    message: "Are you sure you want to delete query '" + props.job.jobName + "' from the queue?",
-    header: "Confirm cancellation",
-    icon: "pi pi-exclamation-triangle",
-    rejectProps: {
-      label: "No",
-      severity: "secondary",
-      outlined: true
-    },
-    acceptProps: {
-      label: "Yes"
-    },
-    accept: () => emit("deleteQuery", props.job.id),
-    reject: () => confirm.close()
+    header: "Delete job",
+    message: `Delete "${props.job.jobName}" and its results from the queue?`,
+    icon: "fa-solid fa-triangle-exclamation",
+    rejectProps: { label: "Keep", severity: "secondary", outlined: true },
+    acceptProps: { label: "Delete", severity: "danger" },
+    accept: () => emit("deleteQuery", props.job.id)
   });
 }
-
-async function viewQueryResults(queryIri: string, queryType: string) {
-  await navigateTo({
-    path: `/results/${props.job.id}/${queryType}/${queryIri}`
-  });
-}
-
-function requeueQuery() {
-  emit("requeueQuery", props.job.id);
-}
-
-function getResultDetails(queryIri: string):
-  | {
-      primaryQueryResultsDetails: QueryResultSummary;
-      subQueryResultsDetails: QueryResultSummary[];
-    }
-  | undefined {
-  const results = props.resultSummary;
-  if (!results) return undefined;
-  const details = results;
-  const primaryQueryResultsDetails = details.find(d => d.queryIri === queryIri);
-  if (!primaryQueryResultsDetails) return undefined;
-  const subQueryIris = new Set(primaryQueryResultsDetails.subQueryIris ?? []);
-  const subQueryResultsDetails = details.filter(d => subQueryIris.has(d.queryIri));
-  return {
-    primaryQueryResultsDetails: primaryQueryResultsDetails,
-    subQueryResultsDetails: subQueryResultsDetails
-  };
-}
-
-function withCount(summary: QueryResultSummary): string {
-  return summary.totalCount === null ? summary.queryName : `${summary.queryName} (${summary.totalCount})`;
-}
-
-function showErrorDetails() {}
 </script>
-
-<style scoped>
-.activity-row-button:hover {
-  background-color: var(--p-text-color) !important;
-  color: var(--p-content-background) !important;
-  z-index: 999;
-}
-</style>

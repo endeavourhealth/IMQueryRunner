@@ -1,164 +1,170 @@
 <template>
-  <div class="flex-auto overflow-auto">
-    <div class="h-[calc(100% - 3.5rem)] overflow-auto">
-      <div class="flex h-full flex-auto flex-col flex-nowrap overflow-auto bg-(--p-content-background)">
-        <div class="flex gap-4 m-2">
-          <div class="flex gap-1 m-0">
-            <Button class="flex" severity="secondary" icon="fa-solid fa-arrows-rotate" label="Refresh" @click="refresh" />
-            <Select v-model="selectedInterval" :options="intervalList" optionLabel="name" placeholder="Refresh options"></Select>
-          </div>
-          <Button class="flex" icon="fa-solid fa-magnifying-glass" label="Create job" @click="runQuery" />
-          <Button
-            class="flex"
-            severity="secondary"
-            :icon="reportProgress ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-file-arrow-down'"
-            :label="reportProgress ? `Running report ${reportProgress.done}/${reportProgress.total}` : 'Query reports'"
-            :disabled="!!reportProgress"
-            aria-haspopup="true"
-            aria-controls="query-report-menu"
-            @click="reportMenu.toggle($event)"
-          />
-          <Menu ref="reportMenu" id="query-report-menu" :model="reportMenuItems" :popup="true" />
-        </div>
-        <transition name="fade">
-          <TreeTable
-            v-model:expandedKeys="expandedKeys"
-            :value="nodes"
-            :paginator="true"
-            :first="(page - 1) * rows"
-            :rows="rows"
-            :scrollable="true"
-            scrollHeight="flex"
-            @page="onPage($event)"
-            :lazy="true"
-            :totalRecords="totalCount"
-            :rows-per-page-options="[rowsOriginal, rowsOriginal * 2, rowsOriginal * 4, rowsOriginal * 8]"
-            :loading="searchLoading"
-            :paginatorTemplate="'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'"
-            data-testid="job-table"
-          >
-            <template #empty>None</template>
-            <Column field="name" header="Name" :expander="true">
-              <template #body="{ node }: { node: QueueNode }">
-                <span v-if="node.data.kind === 'job'">{{ node.data.job.jobName }}</span>
-                <span
-                  v-else
-                  :data-node-key="node.key"
-                  :class="{ 'rounded bg-(--p-highlight-background) px-1 transition-colors': highlightedKey === node.key }"
-                  >{{ node.data.summary.queryName }}</span
-                >
-              </template>
-            </Column>
-            <Column field="count" header="Count">
-              <template #body="{ node }: { node: QueueNode }">
-                <span v-if="node.data.kind === 'query'">{{ node.data.summary.totalCount }}</span>
-              </template>
-            </Column>
-            <Column v-if="adminView" header="User">
-              <template #body="{ node }: { node: QueueNode }">
-                <span v-if="node.data.kind === 'job'">{{ node.data.job.userId }}</span>
-              </template>
-            </Column>
-            <Column field="queuedAt" header="Queued/Started">
-              <template #body="{ node }: { node: QueueNode }">
-                <span v-if="node.data.kind === 'job'">{{ node.data.job.queueDate ? getDisplayDateTime(node.data.job.queueDate) : "-" }}</span>
-                <span v-else>{{ node.data.summary.startTime ? getDisplayDateTime(node.data.summary.startTime) : "-" }}</span>
-              </template>
-            </Column>
-            <Column field="stoppedAt" header="Finished">
-              <template #body="{ node }: { node: QueueNode }">
-                <span v-if="node.data.kind === 'job'">{{ node.data.job.finishDate ? getDisplayDateTime(node.data.job.finishDate) : "-" }}</span>
-                <span v-else>{{ node.data.summary.endTime ? getDisplayDateTime(node.data.summary.endTime) : "-" }}</span>
-              </template>
-            </Column>
-            <Column field="runTime" header="Run time">
-              <template #body="{ node }: { node: QueueNode }">
-                <span v-if="node.data.kind === 'job'">{{ node.data.job.finishDate ? getDisplayRunTime(node.data.job) : "-" }}</span>
-                <span v-else>{{ getDisplayRunSeconds(node.data.summary) }}</span>
-              </template>
-            </Column>
-            <Column field="status" header="Status">
-              <template #body="{ node }: { node: QueueNode }">
-                <Tag
-                  v-if="node.data.kind === 'job'"
-                  :severity="node.data.job.status ? getStatusSeverity(node.data.job.status) : '-'"
-                  :value="node.data.job.status"
-                />
-                <span v-else class="inline-flex items-center gap-1">
-                  <Tag :severity="getStatusSeverity(node.data.summary.status)" :value="node.data.summary.status" />
-                  <Tag
-                    v-if="node.data.summary.fromDailyCache"
-                    v-tooltip.bottom="getCachedTooltip(node.data.summary)"
-                    severity="secondary"
-                    value="CACHED"
-                    :class="{ 'cursor-pointer': !!node.data.summary.cachedFrom?.jobId }"
-                    @click="showCacheSource(node.data.summary)"
-                    data-testid="cached-tag"
-                  />
-                </span>
-              </template>
-            </Column>
-            <Column :pt="{ columnHeaderContent: { class: 'justify-end' } }">
-              <template #header>
-                <Button
-                  severity="danger"
-                  outlined
-                  size="small"
-                  icon="fa-solid fa-trash"
-                  label="Clear all jobs"
-                  :loading="clearing"
-                  :disabled="!jobs.length"
-                  @click="confirmClearAll"
-                  data-testid="job-table-clear"
-                />
-              </template>
-              <template #body="{ node }: { node: QueueNode }">
-                <ActionButtons
-                  v-if="node.data.kind === 'job'"
-                  :job="node.data.job"
-                  :resultSummary="getResultSummaries(node.data.job.id)"
-                  @cancel-query="cancelJob"
-                  @go-to-query="goToQuery"
-                  @view-query-results="viewQueryResults"
-                  @delete-query="deleteJob"
-                  @requeue-query="requeueJob"
-                />
-                <div v-else class="flex items-center gap-1">
-                  <Button
-                    icon="fa-duotone fa-solid fa-magnifying-glass"
-                    class="p-button-rounded p-button-text p-button-plain"
-                    @click="goToQuery(node.data.summary.queryIri)"
-                    v-tooltip.top="'View query'"
-                  />
-                  <Button
-                    v-if="node.data.summary.queryType !== IMQType.INDICATOR && node.data.summary.status === JobStatus.COMPLETED"
-                    icon="fa-duotone fa-solid fa-list"
-                    class="p-button-rounded p-button-text p-button-plain"
-                    @click="viewSummaryResults(node.data.job.id, node.data.summary)"
-                    v-tooltip.left="'View results'"
-                    data-testid="view-query-results-button"
-                  />
-                  <Button
-                    v-if="node.data.summary.queryType !== IMQType.INDICATOR && node.data.summary.status === JobStatus.COMPLETED"
-                    icon="fa-duotone fa-solid fa-diagram-venn"
-                    class="p-button-rounded p-button-text p-button-plain"
-                    @click="openComparison(node.data.job.id, node.data.summary)"
-                    v-tooltip.left="'Compare with CSV'"
-                    data-testid="compare-query-button"
-                  />
-                  <Button
-                    v-if="node.data.summary.queryType !== IMQType.INDICATOR && node.data.summary.status === JobStatus.ERRORED"
-                    icon="fa-duotone fa-solid fa-code"
-                    class="p-button-rounded p-button-text p-button-plain"
-                    @click="viewSummaryResults(node.data.job.id, node.data.summary)"
-                    v-tooltip.left="'View executed SQL'"
-                  />
-                </div>
-              </template>
-            </Column>
-          </TreeTable>
-        </transition>
+  <div class="app-page">
+    <div class="app-page-header">
+      <h1>Job queue</h1>
+      <span class="app-subtitle">{{ totalCount }} {{ totalCount === 1 ? "job" : "jobs" }}</span>
+      <div class="ml-auto flex items-center gap-2">
+        <label for="refresh-interval" class="app-subtitle">Auto-refresh</label>
+        <Select v-model="selectedInterval" input-id="refresh-interval" :options="intervalList" optionLabel="label" class="w-32" />
+        <Button severity="secondary" outlined icon="fa-solid fa-arrows-rotate" label="Refresh" @click="refresh" />
+        <Button
+          severity="secondary"
+          outlined
+          :icon="reportProgress ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-file-arrow-down'"
+          :label="reportProgress ? `Running report ${reportProgress.done}/${reportProgress.total}` : 'Query reports'"
+          :disabled="!!reportProgress"
+          aria-haspopup="true"
+          aria-controls="query-report-menu"
+          @click="reportMenu.toggle($event)"
+        />
+        <Menu ref="reportMenu" id="query-report-menu" :model="reportMenuItems" :popup="true" />
+        <Button
+          severity="danger"
+          text
+          icon="fa-solid fa-trash"
+          label="Clear all jobs"
+          :loading="clearing"
+          :disabled="!jobs.length"
+          @click="confirmClearAll"
+          data-testid="job-table-clear"
+        />
+        <Button icon="fa-solid fa-plus" label="New job" @click="runQuery" />
       </div>
+    </div>
+
+    <div class="app-card flex min-h-0 flex-1 flex-col overflow-hidden">
+      <TreeTable
+        v-model:expandedKeys="expandedKeys"
+        :value="nodes"
+        :paginator="true"
+        :first="(page - 1) * rows"
+        :rows="rows"
+        :scrollable="true"
+        scrollHeight="flex"
+        size="small"
+        @page="onPage($event)"
+        :lazy="true"
+        :totalRecords="totalCount"
+        :rows-per-page-options="[rowsOriginal, rowsOriginal * 2, rowsOriginal * 4, rowsOriginal * 8]"
+        :loading="searchLoading"
+        :paginatorTemplate="'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown'"
+        data-testid="job-table"
+      >
+        <template #empty>
+          <div class="app-hint py-8 text-center">No jobs yet. Use <strong>New job</strong> to run a query.</div>
+        </template>
+        <Column field="name" header="Job / query" :expander="true" style="width: 34%">
+          <template #body="{ node }: { node: QueueNode }">
+            <span v-if="node.data.kind === 'job'" class="font-medium">{{ node.data.job.jobName }}</span>
+            <span v-else :data-node-key="node.key" :class="{ 'rounded bg-(--p-highlight-background) px-1 transition-colors': highlightedKey === node.key }">{{
+              node.data.summary.queryName
+            }}</span>
+          </template>
+        </Column>
+        <Column field="status" header="Status" style="width: 12rem">
+          <template #body="{ node }: { node: QueueNode }">
+            <JobStatusTag v-if="node.data.kind === 'job'" :status="node.data.job.status" />
+            <span v-else class="inline-flex items-center gap-1">
+              <JobStatusTag :status="node.data.summary.status" />
+              <Tag
+                v-if="node.data.summary.fromDailyCache"
+                v-tooltip.bottom="getCachedTooltip(node.data.summary)"
+                severity="secondary"
+                value="Cached"
+                :class="{ 'cursor-pointer': !!node.data.summary.cachedFrom?.jobId }"
+                @click="showCacheSource(node.data.summary)"
+                data-testid="cached-tag"
+              />
+            </span>
+          </template>
+        </Column>
+        <Column field="count" header="Results" style="width: 7rem">
+          <template #body="{ node }: { node: QueueNode }">
+            <span v-if="node.data.kind === 'query'" class="tabular-nums">{{ node.data.summary.totalCount }}</span>
+          </template>
+        </Column>
+        <Column v-if="adminView" header="User">
+          <template #body="{ node }: { node: QueueNode }">
+            <span v-if="node.data.kind === 'job'">{{ node.data.job.userId }}</span>
+          </template>
+        </Column>
+        <Column field="queuedAt" header="Submitted / started" style="width: 12rem">
+          <template #body="{ node }: { node: QueueNode }">
+            <span v-if="node.data.kind === 'job'" class="tabular-nums">{{ node.data.job.queueDate ? getDisplayDateTime(node.data.job.queueDate) : "-" }}</span>
+            <span v-else class="tabular-nums">{{ node.data.summary.startTime ? getDisplayDateTime(node.data.summary.startTime) : "-" }}</span>
+          </template>
+        </Column>
+        <Column field="stoppedAt" header="Finished" style="width: 12rem">
+          <template #body="{ node }: { node: QueueNode }">
+            <span v-if="node.data.kind === 'job'" class="tabular-nums">{{
+              node.data.job.finishDate ? getDisplayDateTime(node.data.job.finishDate) : "-"
+            }}</span>
+            <span v-else class="tabular-nums">{{ node.data.summary.endTime ? getDisplayDateTime(node.data.summary.endTime) : "-" }}</span>
+          </template>
+        </Column>
+        <Column field="runTime" header="Duration" style="width: 7rem">
+          <template #body="{ node }: { node: QueueNode }">
+            <span v-if="node.data.kind === 'job'" class="tabular-nums">{{ node.data.job.finishDate ? getDisplayRunTime(node.data.job) : "-" }}</span>
+            <span v-else class="tabular-nums">{{ getDisplayRunSeconds(node.data.summary) }}</span>
+          </template>
+        </Column>
+        <Column header="Actions" style="width: 10rem" :pt="{ columnHeaderContent: { class: 'justify-end' } }">
+          <template #body="{ node }: { node: QueueNode }">
+            <ActionButtons
+              v-if="node.data.kind === 'job'"
+              :job="node.data.job"
+              @cancel-query="cancelJob"
+              @delete-query="deleteJob"
+              @requeue-query="requeueJob"
+            />
+            <div v-else class="flex items-center justify-end">
+              <Button
+                v-if="node.data.summary.queryType !== IMQType.INDICATOR && node.data.summary.status === JobStatus.COMPLETED"
+                icon="fa-solid fa-table-list"
+                text
+                rounded
+                size="small"
+                @click="viewSummaryResults(node.data.job.id, node.data.summary)"
+                v-tooltip.left="'View results'"
+                aria-label="View results"
+                data-testid="view-query-results-button"
+              />
+              <Button
+                v-if="node.data.summary.queryType !== IMQType.INDICATOR && node.data.summary.status === JobStatus.ERRORED"
+                icon="fa-solid fa-code"
+                text
+                rounded
+                size="small"
+                @click="viewSummaryResults(node.data.job.id, node.data.summary)"
+                v-tooltip.left="'View executed SQL'"
+                aria-label="View executed SQL"
+              />
+              <Button
+                v-if="node.data.summary.queryType !== IMQType.INDICATOR && node.data.summary.status === JobStatus.COMPLETED"
+                icon="fa-solid fa-code-compare"
+                severity="secondary"
+                text
+                rounded
+                size="small"
+                @click="openComparison(node.data.job.id, node.data.summary)"
+                v-tooltip.left="'Compare with CSV'"
+                aria-label="Compare with CSV"
+                data-testid="compare-query-button"
+              />
+              <Button
+                icon="fa-solid fa-arrow-up-right-from-square"
+                severity="secondary"
+                text
+                rounded
+                size="small"
+                @click="goToQuery(node.data.summary.queryIri)"
+                v-tooltip.left="'Open query in Directory'"
+                aria-label="Open query in Directory"
+              />
+            </div>
+          </template>
+        </Column>
+      </TreeTable>
     </div>
     <QueryComparisonDialog
       v-if="comparisonTarget"
@@ -167,7 +173,6 @@
       :queryIri="comparisonTarget.queryIri"
       :queryType="comparisonTarget.queryType"
     />
-    <ArgumentDisplayDialog :arguments="currentArguments" :show-footer-buttons="false" v-model:showDialog="showArgumentDisplay" />
     <QueryReportDialog :suite="reportSuite" v-model:showDialog="showReportDialog" @run="options => reportSuite && runReport(reportSuite, options)" />
   </div>
 </template>
@@ -176,7 +181,7 @@
 import { QUERY_REPORT_SUITES, subQueryLookup } from "#shared/queryReport";
 import type { QueryReportSuite } from "#shared/queryReport";
 import ActionButtons from "~/components/queryRunner/ActionButtons.vue";
-import ArgumentDisplayDialog from "~/components/queryRunner/ArgumentDisplayDialog.vue";
+import JobStatusTag from "~/components/queryRunner/JobStatusTag.vue";
 import QueryComparisonDialog from "~/components/queryRunner/QueryComparisonDialog.vue";
 import QueryReportDialog from "~/components/queryRunner/QueryReportDialog.vue";
 import { runQueryReport } from "~/utils/queryReport";
@@ -188,7 +193,6 @@ import type { Ref } from "vue";
 import { nextTick, onMounted, ref } from "vue";
 
 import { IMQType } from "@endeavour/vue-library/enums";
-import type { Argument } from "@endeavour/vue-library/models";
 import { useUserStore } from "@endeavour/vue-library/stores";
 
 import type { MenuItem } from "primevue/menuitem";
@@ -216,12 +220,8 @@ const totalCount = ref(0);
 const page = ref(1);
 const rows = ref(25);
 const rowsOriginal = ref(25);
-const selectedQuery: Ref<Job | undefined> = ref();
-const showQueryResults = ref(false);
 const websocketIsConnected = ref(false);
 const transport = ref("N/A");
-const showArgumentDisplay = ref(false);
-const currentArguments: Ref<Argument[]> = ref([]);
 const reportMenu = ref();
 const reportProgress: Ref<{ done: number; total: number } | undefined> = ref();
 const reportSuite: Ref<QueryReportSuite | undefined> = ref();
@@ -352,22 +352,24 @@ function getResultSummaries(jobId: number): QueryResultSummary[] | undefined {
 }
 
 interface IntervalOption {
+  /** Stored as the user's preference */
   name: string;
+  label: string;
   time: number;
 }
 
 const intervalList = ref<IntervalOption[]>([
-  { name: "manual", time: 0 },
-  { name: "auto", time: 0 },
-  { name: "every 5s", time: 5000 },
-  { name: "every 10s", time: 10000 },
-  { name: "every 15s", time: 15000 },
-  { name: "every 30s", time: 30000 }
+  { name: "manual", label: "Off", time: 0 },
+  { name: "auto", label: "Live", time: 0 },
+  { name: "every 5s", label: "Every 5 s", time: 5000 },
+  { name: "every 10s", label: "Every 10 s", time: 10000 },
+  { name: "every 15s", label: "Every 15 s", time: 15000 },
+  { name: "every 30s", label: "Every 30 s", time: 30000 }
 ]);
 const pollTimer = ref<ReturnType<typeof setTimeout> | undefined>();
 const polling = ref(false);
 
-const selectedInterval: Ref<IntervalOption> = ref({ name: "manual", time: 0 });
+const selectedInterval: Ref<IntervalOption> = ref(intervalList.value[0]!);
 const isAuto = computed(() => selectedInterval.value.name === "auto");
 const isManual = computed(() => selectedInterval.value.name === "manual");
 const isPolling = computed(() => !isAuto.value && !isManual.value);
@@ -590,51 +592,14 @@ async function refresh() {
   await initSearch();
 }
 
-function getStatusSeverity(status: JobStatus): "secondary" | "success" | "info" | "warn" | "danger" | "contrast" {
-  switch (status) {
-    case JobStatus.QUEUED:
-      return "warn";
-    case JobStatus.RUNNING:
-      return "info";
-    case JobStatus.COMPLETED:
-      return "success";
-    case JobStatus.ERRORED:
-      return "danger";
-    case JobStatus.CANCELLED:
-      return "contrast";
-    default:
-      return "info";
-  }
-}
-
 async function cancelJob(jobId: string) {
   await $fetch(`/api/queue/job/stop/${jobId}`);
   await refresh();
 }
 
-async function goToQuery(queryIri: string) {
-  confirm.require({
-    message: "Are you sure you want to navigate away from this page?",
-    header: "Navigate",
-    acceptProps: {
-      label: "Proceed"
-    },
-    rejectProps: {
-      label: "Cancel",
-      severity: "secondary",
-      outlined: true
-    },
-    accept: async () => {
-      const config = useRuntimeConfig();
-      const encoded = `${config.public.imDirectoryUrl!}#/directory/folder/${encodeURIComponent(queryIri)}`;
-      await navigateTo(encoded, { external: true });
-    }
-  });
-}
-
-async function viewQueryResults(queryItem: Job) {
-  selectedQuery.value = queryItem;
-  showQueryResults.value = true;
+function goToQuery(queryIri: string) {
+  const { imDirectoryUrl } = useRuntimeConfig().public;
+  window.open(`${imDirectoryUrl!}#/directory/folder/${encodeURIComponent(queryIri)}`, "_blank", "noopener");
 }
 
 async function viewSummaryResults(jobId: number, summary: QueryResultSummary) {
@@ -647,11 +612,6 @@ const comparisonTarget = ref<{ jobId: number; queryIri: string; queryType: strin
 function openComparison(jobId: number, summary: QueryResultSummary) {
   comparisonTarget.value = { jobId, queryIri: summary.queryIri, queryType: summary.queryType };
   showComparisonDialog.value = true;
-}
-
-async function viewArgumentDisplay(args: Argument[]) {
-  currentArguments.value = args;
-  showArgumentDisplay.value = true;
 }
 
 function runQuery() {
@@ -800,5 +760,3 @@ onBeforeUnmount(() => {
   disconnectWebSocket();
 });
 </script>
-
-<style scoped></style>

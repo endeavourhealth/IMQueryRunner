@@ -1,13 +1,8 @@
 <template>
   <div>
-    <NuxtLoadingIndicator />
+    <NuxtLoadingIndicator color="var(--p-primary-color)" />
     <NuxtRouteAnnouncer />
     <NuxtLayout>
-      <Transition v-if="routerLoading">
-        <div class="loading-overlay">
-          <ProgressSpinner />
-        </div>
-      </Transition>
       <NuxtPage />
     </NuxtLayout>
     <ConfirmDialog />
@@ -33,46 +28,26 @@ import StatusService from "./services/StatusService";
 
 const dialog = useDialog();
 const sharedStore = useSharedStore();
-const loadingStore = useLoadingStore();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const { changeFontSize } = useChangeFontSize();
-const { changeDarkMode, changePreset, changePrimaryColor, changeSurfaceColor } = useChangeThemeOptions();
+const { changeDarkMode, changePrimaryColor } = useChangeThemeOptions();
 
 const showReleaseNotes: ComputedRef<boolean> = computed(() => sharedStore.showReleaseNotes);
 const isDevMode = computed(() => sharedStore.isDevMode);
 const currentFontSize = computed(() => userStore.currentFontSize);
-const currentPreset = computed(() => userStore.currentPreset);
 const currentPrimaryColor = computed(() => userStore.currentPrimaryColor);
-const currentSurfaceColor = computed(() => userStore.currentSurfaceColor);
 const darkMode = computed(() => userStore.darkMode);
 const isLoggedIn = computed(() => userStore.isLoggedIn);
-const routerLoading = computed(() => loadingStore.routerLoading);
 
 const latestRelease: Ref<GithubRelease | undefined> = ref();
 const initialLoadComplete = ref(false);
 
-const nuxtApp = useNuxtApp();
-
-nuxtApp.hook("page:start", () => {
-  loadingStore.updateRouterLoading(true);
-});
-
-nuxtApp.hook("page:finish", () => {
-  loadingStore.updateRouterLoading(false);
-});
-
-watch(currentPreset, async (newValue, oldValue) => {
-  if (newValue && newValue !== oldValue) await changePreset(newValue);
-});
 watch(currentFontSize, async (newValue, oldValue) => {
   if (newValue && newValue !== oldValue) await changeFontSize(newValue);
 });
 watch(currentPrimaryColor, async (newValue, oldValue) => {
   if (newValue && newValue !== oldValue) await changePrimaryColor(newValue);
-});
-watch(currentSurfaceColor, async (newValue, oldValue) => {
-  if (newValue && newValue !== oldValue) await changeSurfaceColor(newValue);
 });
 watch(darkMode, async (newValue, oldValue) => {
   if (newValue !== oldValue) await changeDarkMode(newValue);
@@ -97,9 +72,7 @@ onMounted(async () => {
 });
 
 async function setThemeOptions() {
-  if (currentPreset.value) await changePreset(currentPreset.value);
   if (currentPrimaryColor.value) await changePrimaryColor(currentPrimaryColor.value);
-  if (currentSurfaceColor.value) await changeSurfaceColor(currentSurfaceColor.value);
   if (darkMode.value) await changeDarkMode(darkMode.value);
 }
 
@@ -132,27 +105,3 @@ async function setModes() {
   }
 }
 </script>
-
-<style lang="css" scoped>
-.loading-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.4);
-  color: white;
-  font-size: 24px;
-}
-
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.2s;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-</style>

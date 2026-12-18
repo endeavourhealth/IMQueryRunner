@@ -17,5 +17,6 @@ step("user is logged in", async () => {
   await pw.page.click('[data-testid="account-menu-logged-in"]');
   const menu = await pw.page.locator("#account-menu");
   const content = await menu.textContent();
-  assert(content.includes("My Account"));
+  assert(content.includes("My account"));
+  assert(content.includes("Sign out"));
 });

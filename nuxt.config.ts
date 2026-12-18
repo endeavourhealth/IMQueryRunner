@@ -14,14 +14,9 @@ export default defineNuxtConfig({
   modules: ["@primevue/nuxt-module", "@pinia/nuxt", "nuxt-auth-utils"],
   primevue: {
     options: {
-      theme: {
-        preset: Aura,
-        options: {
-          darkModeSelector: ".my-app-dark"
-        }
-      },
-      ripple: true
+      ripple: false
     },
+    importTheme: { from: "~/theme/preset" },
     autoImport: true
   },
   routeRules: {
@@ -90,6 +85,7 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
+      title: "IM Query Runner",
       htmlAttrs: {
         lang: "en"
       },

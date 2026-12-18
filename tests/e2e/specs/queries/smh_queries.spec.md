@@ -2604,12 +2604,11 @@ instead of its name, for every IRI in the table below.
 
 * Open IMQueryRunner
 * Login
-* Click "Create job" button
-* Click "Add to job" button
+* Click "New job" button
+* Click "Add query" button
 * Search for <iri> and select <label>
 * Click "Add" button
-* Click "Queue job" button
-* Click "Run" button
+* Click "Run job" button
 * Wait for job to complete
 * Click "Refresh" button
 * Wait for job table to finish loading

@@ -2,7 +2,7 @@
   <div class="relative min-w-0">
     <pre
       ref="pre"
-      class="max-w-full cursor-pointer overflow-auto rounded bg-gray-900 p-4 text-sm text-green-400"
+      class="m-0 max-h-[60vh] max-w-full cursor-pointer overflow-auto rounded bg-slate-900 p-3 font-mono text-[0.8125rem] leading-relaxed text-slate-100"
       title="Click to copy"
       @click="copyToClipboard"
     ><template v-for="(segment, index) in segments" :key="index"><mark

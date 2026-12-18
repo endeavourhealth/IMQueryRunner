@@ -1,52 +1,60 @@
 <template>
-  <DataTable :value="argumentList" :lazy="true" :loading="loading" data-testid="parameter-table">
-    <template #empty>None</template>
-    <Column field="parameter" header="Parameter">
-      <template #body="{ data }">{{ formatArgumentDisplayName(data) }} </template>
-    </Column>
-    <Column field="parameter" header="Raw Parameter"></Column>
-    <Column v-if="includeIri" field="referenceIri.iri" header="Reference Iri"></Column>
-    <Column field="valueData" header="Value">
+  <div v-if="editArguments" class="grid grid-cols-[9rem_minmax(0,1fr)] items-start gap-x-3 gap-y-3" data-testid="parameter-table">
+    <template v-for="data in argumentList" :key="data.parameter">
+      <span class="app-label pt-1.5" :title="data.parameter">{{ formatArgumentDisplayName(data) }}</span>
+      <div class="flex min-w-0 flex-col gap-1">
+        <OrganisationSelect v-if="data.parameter === '$organisationId'" v-model="data.valueDataList" />
+        <PatientFilter
+          v-else-if="data.parameter === '$patientId'"
+          :model-value="data.valueDataList ?? []"
+          @update:model-value="value => (data.valueDataList = value)"
+        />
+        <template v-else-if="data.parameter === '$debugPatientId'">
+          <InputText type="text" v-model="data.valueData" placeholder="Patient ID" data-testid="debug-patient-id-input" />
+          <small class="app-hint">Run against a single patient and get a step-by-step report.</small>
+        </template>
+        <template v-else-if="data.parameter === '$searchDate'">
+          <DatePicker
+            v-model="data.valueData"
+            dateFormat="yy-mm-dd"
+            showIcon
+            iconDisplay="input"
+            placeholder="Today"
+            updateModelType="string"
+            data-testid="search-date-input"
+          />
+          <small class="app-hint">Run the query as of this date.</small>
+        </template>
+        <InputText v-else-if="data.dataType?.iri === XSD.STRING" type="text" v-model="data.valueData" data-testid="property-value-input" />
+        <Select v-else-if="data.dataType?.iri === XSD.BOOLEAN" :options="booleanOptions" optionLabel="name" optionValue="value" v-model="data.valueData" />
+        <DatePicker
+          v-else-if="data.dataType && ([IM.DATE, IM.DATE_TIME, IM.TIME] as string[]).includes(data.dataType.iri)"
+          v-model="data.valueData"
+          :showTime="IM.DATE_TIME === data.dataType.iri"
+          :timeOnly="IM.TIME === data.dataType.iri"
+          dateFormat="yy/mm/dd"
+          showIcon
+          iconDisplay="input"
+          updateModelType="string"
+        />
+        <span v-else class="pt-1.5">{{ data.valueData ?? data.valueDataList }}</span>
+      </div>
+    </template>
+  </div>
+  <DataTable v-else :value="argumentList" size="small" :loading="loading" data-testid="parameter-table">
+    <template #empty>No parameters</template>
+    <Column header="Parameter">
       <template #body="{ data }">
-        <div class="argument-selector-content">
-          <div v-if="editArguments && data.parameter === '$organisationId'">
-            <OrganisationSelect v-model="data.valueDataList" />
-          </div>
-          <div v-else-if="editArguments && data.parameter === '$patientId'">
-            <PatientFilter v-if="isArray(data.valueDataList)" v-model="data.valueDataList" />
-          </div>
-          <div v-else-if="editArguments && data.parameter === '$debugPatientId'" class="flex flex-col gap-2">
-            <InputText type="text" v-model="data.valueData" placeholder="Enter patient id" data-testid="debug-patient-id-input" />
-            <small class="text-color-secondary"> Run query against a single patient id and get a step-by-step report. </small>
-          </div>
-          <div v-else-if="editArguments && data.parameter === '$searchDate'" class="flex flex-col gap-2">
-            <DatePicker v-model="data.valueData" dateFormat="yy-mm-dd" showIcon iconDisplay="input" updateModelType="string" data-testid="search-date-input" />
-            <small class="text-color-secondary"> Run query on a specific date. </small>
-          </div>
-          <div v-else-if="editArguments && data.dataType && [XSD.STRING].includes(data.dataType?.iri)">
-            <InputText type="text" v-model="data.valueData" data-testid="property-value-input" />
-          </div>
-          <div v-else-if="editArguments && data.dataType && [XSD.BOOLEAN].includes(data.dataType.iri)">
-            <Select :options="booleanOptions" optionLabel="name" optionValue="value" v-model="data.valueData" />
-          </div>
-          <div v-else-if="editArguments && data.dataType && [IM.DATE, IM.DATE_TIME, IM.TIME].includes(data.dataType.iri)">
-            <DatePicker
-              v-model="data.valueData"
-              :showTime="IM.DATE_TIME === data.dataType.iri"
-              :timeOnly="IM.TIME === data.dataType.iri"
-              dateFormat="yy/mm/dd"
-              showIcon
-              iconDisplay="input"
-              updateModelType="string"
-            />
-          </div>
-          <div v-else>{{ data.valueData ?? data.valueDataList }}</div>
-        </div>
+        <span :title="data.parameter">{{ formatArgumentDisplayName(data) }}</span>
       </template>
+    </Column>
+    <Column v-if="includeIri" field="referenceIri.iri" header="Reference IRI"></Column>
+    <Column header="Value">
+      <template #body="{ data }">{{ data.valueData ?? data.valueDataList }}</template>
     </Column>
   </DataTable>
   <div v-if="showFooterButtons" class="button-container">
-    <Button label="Back" @click="resetArguments()" severity="secondary" />
+    <Button label="Back" @click="resetArguments()" severity="secondary" outlined />
     <Button label="Confirm" @click="confirmArguments" :loading="submitting" :disabled="!allArgumentsValid" />
   </div>
 </template>
@@ -122,7 +130,15 @@ watch(
   }
 );
 
+const PARAMETER_LABELS: Record<string, string> = {
+  $organisationId: "Organisations",
+  $patientId: "Patients",
+  $debugPatientId: "Debug patient"
+};
+
 function formatArgumentDisplayName(arg: Argument) {
+  const label = PARAMETER_LABELS[arg.parameter!];
+  if (label) return label;
   const result = arg
     .parameter!.replace("$", "")
     .replace(/([A-Z])/g, " $1")

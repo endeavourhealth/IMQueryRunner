@@ -7,8 +7,8 @@ tags: reg-queries
 | "http://endhealth.info/qof#36e70531-462a-427a-8ee2-eeb584018cc9" |       | AST_REG - Patients on the asthma register                                  |
 | "http://endhealth.info/qof#da52a278-b035-4df3-986a-747403198172" | 1     | AFIB_REG - Patients on the AF register                                     |
 | "http://endhealth.info/qof#10cff25e-adb1-4b76-9129-bc819ba5aa70" | 32    | CD_REG - Patients on Cardiovascular disease register                       |
-| "http://endhealth.info/qof#b4ab3ade-3814-483c-8f70-153be3db1bc4" | 50    | CHD_REG - Patients on the CHD register                                     |
-| "http://endhealth.info/qof#22edf68c-978d-415d-bb29-c15e7d247ea0" | 6     | COPD_REG - Patients on the COPD register                                   |
+| "http://endhealth.info/qof#b4ab3ade-3814-483c-8f70-153be3db1bc4" | 49    | CHD_REG - Patients on the CHD register                                     |
+| "http://endhealth.info/qof#22edf68c-978d-415d-bb29-c15e7d247ea0" |       | COPD_REG - Patients on the COPD register                                   |
 | "http://endhealth.info/qof#fc97829e-7cff-4025-bf9a-139ce99753e9" |       | DEM_REG - Patients on the dementia register                                |
 | "http://endhealth.info/qof#3664cefb-aa73-4866-b8ac-930fd2fc0251" | 11    | DM_REG - Patients aged 17 or over on the diabetes register                 |
 | "http://endhealth.info/qof#12b62913-0b06-45b7-b20b-bc91049d3b65" |       | CAN_REG - Patients on the cancer register                                  |
@@ -26,19 +26,18 @@ tags: reg-queries
 | "http://endhealth.info/qof#3d88a9e9-9f41-48a0-bfa3-3d54d53499cb" | 5737  | SMOK2_REG: Patients aged 15 years and over for Smoking                     |
 | "http://endhealth.info/qof#a4d2d322-041d-4484-9fc2-eddd55a6eaf8" |       | OBES_REG - Patients age >=18 on obesity register                           |
 | "http://endhealth.info/qof#5d7112d7-8203-4878-b7e5-2de8bd3a5e93" |       | OBES2_REG - Patients age >=18 on obesity register with 4+ diagnoses        |
-| "http://endhealth.info/qof#f34d2ecd-3c8b-4367-9936-ec564a1cb9b7" | 42    | SMOK1_REG: Patients with Chronic Diseases                                  |
+| "http://endhealth.info/qof#f34d2ecd-3c8b-4367-9936-ec564a1cb9b7" | 41    | SMOK1_REG: Patients with Chronic Diseases                                  |
 | "http://endhealth.info/qof#b29cc44c-0800-4aa6-b74d-d3128118e19b" |       | OSTEO1_REG and OSTEO2_REG combined - Patients on the osteoporosis register |
 
 ## Run query for <label>
 
 * Open IMQueryRunner
 * Login
-* Click "Create job" button
-* Click "Add to job" button
+* Click "New job" button
+* Click "Add query" button
 * Search for <iri> and select <label>
 * Click "Add" button
-* Click "Queue job" button
-* Click "Run" button
+* Click "Run job" button
 * Wait for job to complete
 * Click "Refresh" button
 * Wait for job table to finish loading
