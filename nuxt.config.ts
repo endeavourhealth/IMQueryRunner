@@ -50,8 +50,10 @@ export default defineNuxtConfig({
     }
   },
   runtimeConfig: {
-    // NUXT_MIGRATIONS_DIR (default path server/plugins/00.migrate.ts)
-    migrationsDir: "",
+    migrationsDir: "", // NUXT_MIGRATIONS_DIR (default path server/plugins/00.migrate.ts)
+    compassUrl: "", // NUXT_COMPASS_URL
+    rabbitmqUrl: "", // NUXT_RABBITMQ_URL
+    queryKillTimeout: 0, // NUXT_QUERY_KILL_TIMEOUT
     casdoor: {
       url: "", // NUXT_CASDOOR_URL
       organisation: "", // NUXT_CASDOOR_ORGANISATION

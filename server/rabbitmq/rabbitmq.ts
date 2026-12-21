@@ -7,7 +7,7 @@ import { handleJobMessage } from "./jobConsumer";
 
 const LOG = Logger("server/rabbitmq");
 
-const rabbit = new Connection(process.env.RABBITMQ_URL);
+const rabbit = new Connection(useRuntimeConfig().rabbitmqUrl);
 // The client reconnects on its own; log so an outage is visible rather than silent
 rabbit.on("error", (err: Error) => LOG.error({ err }, "Connection error"));
 rabbit.on("connection", () => LOG.info("Connected"));

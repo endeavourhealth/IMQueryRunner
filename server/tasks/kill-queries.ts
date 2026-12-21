@@ -15,16 +15,19 @@ type ProcessRow = {
   Info: string | null;
 };
 
-const db = mysql.createPool(process.env.COMPASS_URL as string);
+const { compassUrl, queryKillTimeout } = useRuntimeConfig();
+const killTimeout = Number(queryKillTimeout) || 0;
+
+const db = mysql.createPool(compassUrl);
 
 export default defineTask({
   meta: {
     name: "timeout-query-connections",
-    description: `Kills running for more than ${process.env.QUERY_KILL_TIMEOUT} seconds`
+    description: `Kills running for more than ${killTimeout} seconds`
   },
   run() {
-    if (process.env.QUERY_KILL_TIMEOUT) {
-      let user = process.env.COMPASS_URL!.split("mysql://").pop();
+    if (killTimeout) {
+      let user = compassUrl.split("mysql://").pop();
       user = user!.split(":")[0];
 
       const showSql = `SHOW PROCESSLIST`;
@@ -38,7 +41,7 @@ export default defineTask({
         const processes = results as ProcessRow[];
 
         processes.forEach(p => {
-          if (p.Time > parseInt(process.env.QUERY_KILL_TIMEOUT!) && p.Command === "Query" && p.State !== "Sleep" && p.User === user) {
+          if (p.Time > killTimeout && p.Command === "Query" && p.State !== "Sleep" && p.User === user) {
             const killSql = `KILL QUERY ${p.Id}`;
             db.query(killSql, err => {
               if (err) {
