@@ -26,7 +26,7 @@ export function useAuth() {
   }
 
   async function profile(): Promise<void> {
-    await navigateTo(`${useRuntimeConfig().public.casdoorUrl}/account`, { external: true });
+    await navigateTo("/auth/profile", { external: true });
   }
 
   return { load, login, logout, profile };

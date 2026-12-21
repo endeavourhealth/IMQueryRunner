@@ -53,20 +53,17 @@ export default defineNuxtConfig({
     // NUXT_MIGRATIONS_DIR (default path server/plugins/00.migrate.ts)
     migrationsDir: "",
     casdoor: {
-      url: process.env.CASDOOR_URL,
-      organisation: process.env.CASDOOR_ORGANISATION_NAME,
-      clientId: process.env.CASDOOR_CLIENT_ID,
-      clientSecret: process.env.CASDOOR_CLIENT_SECRET,
+      url: "", // NUXT_CASDOOR_URL
+      organisation: "", // NUXT_CASDOOR_ORGANISATION
+      clientId: "", // NUXT_CASDOOR_CLIENT_ID
+      clientSecret: "", // NUXT_CASDOOR_CLIENT_SECRET
       // Casdoor casbin enforcer (owner/name) consulted for authorisation, e.g. Endeavour/TestEnforcer
-      enforcerId: process.env.CASDOOR_ENFORCER_ID
+      enforcerId: "" // NUXT_CASDOOR_ENFORCER_ID
     },
     oauth: {
       oidc: {
-        clientId: process.env.CASDOOR_CLIENT_ID,
-        clientSecret: process.env.CASDOOR_CLIENT_SECRET,
-        openidConfig: `${process.env.CASDOOR_URL}/.well-known/openid-configuration`,
         scope: ["openid", "profile", "email"],
-        redirectURL: process.env.CASDOOR_REDIRECT_URL
+        redirectURL: "" // NUXT_OAUTH_OIDC_REDIRECT_URL (optional, defaults to <origin>/auth/oidc)
       }
     },
     session: {
@@ -75,9 +72,8 @@ export default defineNuxtConfig({
       cookie: { secure: true }
     },
     public: {
-      casdoorUrl: process.env.CASDOOR_URL,
-      imapiUrl: process.env.IMAPI_URL,
-      imDirectoryUrl: process.env.IM_DIRECTORY_URL
+      imapiUrl: "", // NUXT_PUBLIC_IMAPI_URL
+      imDirectoryUrl: "" // NUXT_PUBLIC_IM_DIRECTORY_URL
     }
   },
   typescript: {

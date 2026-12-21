@@ -6,7 +6,10 @@
 export default eventHandler(event => {
   allowInsecureCookiesIfConfigured(event);
 
+  const { url, clientId, clientSecret } = useRuntimeConfig(event).casdoor;
+
   return defineOAuthOidcEventHandler({
+    config: { clientId, clientSecret, openidConfig: `${url}/.well-known/openid-configuration` },
     async onSuccess(event, { user: claims, tokens }) {
       const { organisation } = useRuntimeConfig(event).casdoor;
       const name = claims.preferred_username;
