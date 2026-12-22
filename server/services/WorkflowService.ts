@@ -1,6 +1,6 @@
 import { type BugReport, type RoleRequest } from "@endeavour/vue-library";
 
-const API_URL = `${useRuntimeConfig().public.imapiUrl}workflow/private`;
+const API_URL = `${useRuntimeConfig().imapiUrl}workflow/private`;
 
 const WorkflowService = {
   async createBugReport(accessToken: string, bugReport: BugReport): Promise<void> {

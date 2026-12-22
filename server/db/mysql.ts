@@ -4,12 +4,13 @@ import mysql from "mysql2/promise";
 
 import * as schema from "./mysql/schema";
 
-if (!process.env.COMPASS_URL) {
-  throw new Error("Missing COMPASS_URL environment variable");
+const { compassUrl } = useRuntimeConfig();
+if (!compassUrl) {
+  throw new Error("Missing NUXT_COMPASS_URL environment variable");
 }
 
 export const pool = mysql.createPool({
-  uri: process.env.COMPASS_URL,
+  uri: compassUrl,
   waitForConnections: true,
   connectionLimit: 10,
   maxIdle: 10,

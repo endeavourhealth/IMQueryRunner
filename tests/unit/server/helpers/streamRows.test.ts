@@ -3,11 +3,14 @@ import { streamRows } from "~~/server/db/mysql";
 import { Readable } from "node:stream";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const conn = vi.hoisted(() => ({
-  release: vi.fn(),
-  destroy: vi.fn(),
-  connection: { query: vi.fn() }
-}));
+const conn = vi.hoisted(() => {
+  vi.stubGlobal("useRuntimeConfig", () => ({ compassUrl: "mysql://test:test@localhost:3306/test" }));
+  return {
+    release: vi.fn(),
+    destroy: vi.fn(),
+    connection: { query: vi.fn() }
+  };
+});
 
 vi.mock("mysql2/promise", () => ({
   default: {

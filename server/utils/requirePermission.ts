@@ -14,7 +14,7 @@ export type EnforceAction = "EXECUTE";
 /** Requires a session and that the Casdoor enforcer permits the user to perform `action` on `resource`. Returns the user. */
 export async function requirePermission(event: H3Event, resource: EnforceResource, action: EnforceAction): Promise<User> {
   const { enforcerId } = useRuntimeConfig(event).casdoor;
-  if (!enforcerId) throw createError({ statusCode: 500, statusMessage: "Misconfigured", message: "CASDOOR_ENFORCER_ID is not set" });
+  if (!enforcerId) throw createError({ statusCode: 500, statusMessage: "Misconfigured", message: "NUXT_CASDOOR_ENFORCER_ID is not set" });
 
   const principal = await requireAuth(event);
   const user = principal.machine ? toMachineUser(principal.user) : await getCurrentUser(event);

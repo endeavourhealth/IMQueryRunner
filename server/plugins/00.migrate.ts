@@ -14,10 +14,11 @@ function migrationsFolder(configured: string): string {
 }
 
 export default defineNitroPlugin(() => {
-  const folder = migrationsFolder(useRuntimeConfig().migrationsDir);
+  const { migrationsDir, compassUrl } = useRuntimeConfig();
+  const folder = migrationsFolder(migrationsDir);
   globalThis.migrationsReady = (async () => {
     if (!existsSync(folder)) throw new Error(`Migrations folder not found: ${folder}. Set NUXT_MIGRATIONS_DIR to where they are.`);
-    await runMigrations({ uri: process.env.COMPASS_URL!, migrationsFolder: folder, log: LOG });
+    await runMigrations({ uri: compassUrl, migrationsFolder: folder, log: LOG });
   })();
 
   globalThis.migrationsReady.catch(error => {

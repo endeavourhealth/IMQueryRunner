@@ -1,4 +1,4 @@
-const API_URL = `${useRuntimeConfig().public.imapiUrl}status/public`;
+const API_URL = `${useRuntimeConfig().imapiUrl}status/public`;
 
 const StatusService = {
   async isDevMode(): Promise<boolean> {

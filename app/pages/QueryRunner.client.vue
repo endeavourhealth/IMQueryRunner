@@ -598,8 +598,7 @@ async function cancelJob(jobId: string) {
 }
 
 function goToQuery(queryIri: string) {
-  const { imDirectoryUrl } = useRuntimeConfig().public;
-  window.open(`${imDirectoryUrl!}#/directory/folder/${encodeURIComponent(queryIri)}`, "_blank", "noopener");
+  window.open(`/directory?iri=${encodeURIComponent(queryIri)}`, "_blank", "noopener");
 }
 
 async function viewSummaryResults(jobId: number, summary: QueryResultSummary) {

@@ -19,7 +19,7 @@
         v-tooltip.bottom="'Development site: it may behave unexpectedly. Click to go to the live site.'"
         >DEVELOPMENT</a
       >
-      <a class="bar-button" :href="directoryUrl" target="_blank" rel="noopener" data-testid="apps-button">
+      <a class="bar-button" href="/directory" target="_blank" rel="noopener" data-testid="apps-button">
         <i class="fa-solid fa-folder-open" /> <span>Directory</span>
       </a>
       <button
@@ -124,7 +124,6 @@ const sharedStore = useSharedStore();
 const { login, logout, profile } = useAuth();
 const { changeFontSize } = useChangeFontSize();
 const { changeDarkMode, changePrimaryColor } = useChangeThemeOptions();
-const directoryUrl = useRuntimeConfig().public.imDirectoryUrl || "https://im.endhealth.co.uk/#/";
 
 const currentUser = computed(() => userStore.currentUser);
 const isLoggedIn = computed(() => userStore.isLoggedIn);

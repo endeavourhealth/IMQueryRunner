@@ -12,9 +12,9 @@ try {
   if (err.code !== "ENOENT") throw err;
 }
 
-const url = process.env.COMPASS_URL;
+const url = process.env.NUXT_COMPASS_URL;
 if (!url) {
-  console.error("COMPASS_URL is not set (expected mysql://<user>:<password>@<server>/<database>)");
+  console.error("NUXT_COMPASS_URL is not set (expected mysql://<user>:<password>@<server>/<database>)");
   process.exit(1);
 }
 

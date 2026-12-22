@@ -4,7 +4,7 @@ import { type GithubRelease, GithubReleaseSchema } from "@endeavour/vue-library/
 
 import z from "zod";
 
-const API_URL = `${useRuntimeConfig().public.imapiUrl}github`;
+const API_URL = `${useRuntimeConfig().imapiUrl}github`;
 
 const GithubService = {
   async getLatestRelease(repositoryName: REPO): Promise<GithubRelease> {

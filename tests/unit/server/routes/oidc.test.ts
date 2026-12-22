@@ -43,7 +43,10 @@ describe("auth/oidc route", () => {
     // Nitro auto-imports these in the real app
     vi.stubGlobal("eventHandler", (handler: unknown) => handler);
     vi.stubGlobal("defineOAuthOidcEventHandler", defineOAuthOidcEventHandler);
-    vi.stubGlobal("useRuntimeConfig", () => ({ session: { cookie: { secure: secureCookie } } }));
+    vi.stubGlobal("useRuntimeConfig", () => ({
+      session: { cookie: { secure: secureCookie } },
+      casdoor: { url: "https://casdoor.test", clientId: "client-id", clientSecret: "client-secret" }
+    }));
   });
 
   afterEach(() => {
@@ -92,6 +95,16 @@ describe("auth/oidc route", () => {
       "nuxt-auth-pkce=def; Max-Age=600; Path=/; HttpOnly; Secure; SameSite=Lax",
       "other=1; Path=/; HttpOnly"
     ]);
+  });
+
+  it("signs in with the client credentials and discovery URL from runtimeConfig.casdoor", async () => {
+    const route = await loadRoute();
+    route(makeEvent());
+    expect(defineOAuthOidcEventHandler).toHaveBeenCalledWith(
+      expect.objectContaining({
+        config: { clientId: "client-id", clientSecret: "client-secret", openidConfig: "https://casdoor.test/.well-known/openid-configuration" }
+      })
+    );
   });
 
   it("does not create any handler at import time", async () => {

@@ -13,7 +13,7 @@ import z from "zod";
 const EntityService = {
   // PROTECTED
   async getEntityChildren(accessToken: string, iri: string, schemeIris?: string[], controller?: AbortController): Promise<ExtendedEntityReferenceNode[]> {
-    const result = await $fetch(`${useRuntimeConfig().public.imapiUrl}entity/protected/children`, {
+    const result = await $fetch(`${useRuntimeConfig().imapiUrl}entity/protected/children`, {
       headers: { Authorization: `Bearer ${accessToken}` },
       params: {
         iri: iri,
@@ -26,7 +26,7 @@ const EntityService = {
   },
 
   async getEntitySummary(accessToken: string, iri: string): Promise<SearchResultSummary> {
-    const result = await $fetch(`${useRuntimeConfig().public.imapiUrl}entity/protected/summary`, {
+    const result = await $fetch(`${useRuntimeConfig().imapiUrl}entity/protected/summary`, {
       headers: { Authorization: `Bearer ${accessToken}` },
       params: {
         iri: iri
@@ -37,7 +37,7 @@ const EntityService = {
   },
 
   async getPagedChildren(accessToken: string, iri: string, page: number, size: number): Promise<PageableEntityReferenceNode> {
-    const result = await $fetch(`${useRuntimeConfig().public.imapiUrl}entity/protected/childrenPaged`, {
+    const result = await $fetch(`${useRuntimeConfig().imapiUrl}entity/protected/childrenPaged`, {
       headers: { Authorization: `Bearer ${accessToken}` },
       params: { iri, page, size },
       method: "GET"
