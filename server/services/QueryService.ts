@@ -12,7 +12,7 @@ import {
 
 import z from "zod";
 
-const API_URL = `${useRuntimeConfig().public.imapiUrl}query/protected`;
+const API_URL = `${useRuntimeConfig().imapiUrl}query/protected`;
 
 const QueryService = {
   async getQuerySql(accessToken: string, queryRequest: QueryRequest): Promise<string> {
@@ -50,7 +50,7 @@ const QueryService = {
   },
 
   async getSubqueryIris(accessToken: string, queryIri: string, isIndicator: boolean = false): Promise<SubQueryDependency[]> {
-    const result = await $fetch(`${useRuntimeConfig().public.imapiUrl}query/protected/subQueries`, {
+    const result = await $fetch(`${useRuntimeConfig().imapiUrl}query/protected/subQueries`, {
       headers: { Authorization: `Bearer ${accessToken}` },
       params: {
         queryIri: queryIri,
@@ -62,7 +62,7 @@ const QueryService = {
   },
 
   async getQueryRequestForSQL(accessToken: string, queryRequest: QueryRequest): Promise<QueryRequest> {
-    const result = await $fetch(`${useRuntimeConfig().public.imapiUrl}query/protected/queryRequestForSQL`, {
+    const result = await $fetch(`${useRuntimeConfig().imapiUrl}query/protected/queryRequestForSQL`, {
       headers: { Authorization: `Bearer ${accessToken}` },
       body: queryRequest,
       method: "post"

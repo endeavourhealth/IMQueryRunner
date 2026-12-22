@@ -41,7 +41,7 @@ export default defineNuxtConfig({
     },
     scheduledTasks: {
       //[process.env.QUERY_KILL_INTERVAL_CRON as string]: ['kill-queries']
-      //[process.env.QUERY_RUNTIME_DAILY_CRON as string]: ['run-query-daily']
+      //[process.env.QUERY_DAILY_RUNTIME_CRON as string]: ['run-daily-queries']
     },
     experimental: {
       websocket: true,
@@ -54,6 +54,8 @@ export default defineNuxtConfig({
     compassUrl: "", // NUXT_COMPASS_URL
     rabbitmqUrl: "", // NUXT_RABBITMQ_URL
     queryKillTimeout: 0, // NUXT_QUERY_KILL_TIMEOUT
+    imapiUrl: "", // NUXT_IMAPI_URL (including the api/ segment and a trailing slash)
+    imDirectoryUrl: "", // NUXT_IM_DIRECTORY_URL (optional, default in server/routes/directory.get.ts)
     casdoor: {
       url: "", // NUXT_CASDOOR_URL
       organisation: "", // NUXT_CASDOOR_ORGANISATION
@@ -72,10 +74,6 @@ export default defineNuxtConfig({
       maxAge: 60 * 60 * 24 * 30,
       // Set NUXT_SESSION_COOKIE_SECURE=false only when serving over plain http (browsers drop Secure cookies there, breaking login with "state mismatch")
       cookie: { secure: true }
-    },
-    public: {
-      imapiUrl: "", // NUXT_PUBLIC_IMAPI_URL
-      imDirectoryUrl: "" // NUXT_PUBLIC_IM_DIRECTORY_URL
     }
   },
   typescript: {

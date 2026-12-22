@@ -2,7 +2,7 @@
 
 IMQueryRunner is a Nuxt 4 app with a Nitro server. All configuration is read when the server **starts**, so nothing is baked into the build and one build can be deployed to every environment. It is read in two ways:
 
-- **Nuxt runtime config:** `nuxt.config.ts` declares the keys under `runtimeConfig` with empty defaults. Nuxt fills each one from the `NUXT_…` variable whose name matches the key path (e.g. `runtimeConfig.casdoor.clientId` ← `NUXT_CASDOOR_CLIENT_ID`, `runtimeConfig.public.imapiUrl` ← `NUXT_PUBLIC_IMAPI_URL`). Only these exact names are read: plain names such as `CASDOOR_URL` are ignored.
+- **Nuxt runtime config:** `nuxt.config.ts` declares the keys under `runtimeConfig` with empty defaults. Nuxt fills each one from the `NUXT_…` variable whose name matches the key path (e.g. `runtimeConfig.casdoor.clientId` ← `NUXT_CASDOOR_CLIENT_ID`, `runtimeConfig.imapiUrl` ← `NUXT_IMAPI_URL`). Only these exact names are read: plain names such as `CASDOOR_URL` are ignored.
 - **`process.env`:** some server code reads plain variables directly.
 
 `nuxt dev` and `nuxt preview` load `.env` automatically. A production server started with `node .output/server/index.mjs` does **not** read `.env`: set the variables in the deployment environment.
@@ -19,8 +19,8 @@ IMQueryRunner is a Nuxt 4 app with a Nitro server. All configuration is read whe
 | `NUXT_CASDOOR_CLIENT_SECRET`    | yes (secret) | Client secret of that application.                                                                                                          |
 | `NUXT_CASDOOR_ENFORCER_ID`      | yes          | Casdoor casbin enforcer (`owner/name`) used for authorisation checks, e.g. `Endeavour/TestEnforcer`.                                                                          |
 | `NUXT_OAUTH_OIDC_REDIRECT_URL`  | no           | Full sign-in callback URL, only needed if a proxy hides the app's public address. Defaults to `<origin>/auth/oidc`.                                                            |
-| `NUXT_PUBLIC_IMAPI_URL`         | yes          | Base URL of the IMAPI API, **including the `api/` segment and a trailing slash**, e.g. `https://host/api/`. Paths such as `entity/protected/summary` are appended directly.    |
-| `NUXT_PUBLIC_IM_DIRECTORY_URL`  | no           | Base URL of IMDirectory, with a trailing slash (e.g. `https://host/`). Used to build "open in Directory" links of the form `<url>#/directory/folder/<iri>`.                    |
+| `NUXT_IMAPI_URL`                | yes          | Base URL of the IMAPI API, **including the `api/` segment and a trailing slash**, e.g. `https://host/api/`. Paths such as `entity/protected/summary` are appended directly.    |
+| `NUXT_IM_DIRECTORY_URL`         | no           | Base URL of IMDirectory, e.g. `https://host/`. The "Directory" links go through the `/directory` redirect, which sends the user to `<url>/#/` or `<url>/#/directory/folder/<iri>`. Defaults to `https://im.endhealth.co.uk`.                    |
 | `NUXT_SESSION_PASSWORD`         | yes (secret) | Key used to encrypt the session cookie. At least 32 characters. If it changes, everyone is signed out.                                                                         |
 | `NUXT_SESSION_COOKIE_SECURE`    | no           | Defaults to `true`. Set to `false` **only** when the app is served over plain `http://` (e.g. `http://10.1.0.241`): browsers discard `Secure` cookies on such origins, so sign-in fails with `Oidc login failed: state mismatch`. Prefer serving over HTTPS. |
 | `NUXT_MIGRATIONS_DIR`           | no           | Folder holding the database migrations. Defaults to the one shipped with the build (see `server/plugins/00.migrate.ts`).                                                     |
