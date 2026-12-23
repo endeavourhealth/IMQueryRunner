@@ -16,7 +16,7 @@ instead of its name, for every IRI in the table below.
 | "http://endhealth.info/qof#10cff25e-adb1-4b76-9129-bc819ba5aa70" | 32    | CD_REG - Patients on Cardiovascular disease register                                                 |
 | "http://endhealth.info/qof#d453fa6c-8b7b-418f-80d0-789e303f13e8" |       | CD001 - CHD / stroke / TIA age <=79 and BP <=140/90                                                  |
 | "http://endhealth.info/qof#ae2af3e5-d9ba-470f-b274-c4b275037d79" |       | CD002 - CHD / stroke / TIA age >=80 and BP <=150/90                                                  |
-| "http://endhealth.info/qof#b4ab3ade-3814-483c-8f70-153be3db1bc4" | 50    | CHD_REG - Patients on the CHD register                                                               |
+| "http://endhealth.info/qof#b4ab3ade-3814-483c-8f70-153be3db1bc4" | 32    | CHD_REG - Patients on the CHD register                                                               |
 | "http://endhealth.info/qof#44293066-0064-4eb2-9d94-cbc3a42df8a5" | 33    | CHOLREG - Patients with CHD / PAD / TIA or >=18 with CKD G3a to G5                                   |
 | "http://endhealth.info/qof#6fad2b05-d9ba-4a71-9f47-7f978999afad" |       | CHOL004 - Patients with LDL cholesterol <=2.0 or non-HDL <=2.6                                       |
 | "http://endhealth.info/qof#2185db11-16a8-4ceb-be77-945063438372" |       | CHOL003 - Patients with CHD / PAD / TIA / CKD on statin/lipid-lowering therapy                       |
@@ -40,7 +40,7 @@ instead of its name, for every IRI in the table below.
 | "http://endhealth.info/qof#1adc36e3-980a-44ef-9e0c-9ea33368b7a3" |       | OSTEO2_REG - Age >=75 on the osteoporosis register                                                   |
 | "http://endhealth.info/qof#a9111729-52ef-4f56-bc64-8cbe019102ef" |       | PAD_REG - Patients on the peripheral arterial disease register                                       |
 | "http://endhealth.info/qof#4c6c72be-4171-4a25-b361-a2121ce42be5" |       | PALCARE_REG - Patients on the palliative care register                                               |
-| "http://endhealth.info/qof#10033d27-52d5-4a00-a369-da2d5f4369b7" | 6     | RA_REG - Patients on the rheumatoid arthritis register                                               |
+| "http://endhealth.info/qof#10033d27-52d5-4a00-a369-da2d5f4369b7" | 1     | RA_REG - Patients on the rheumatoid arthritis register                                               |
 | "http://endhealth.info/qof#35678b18-dcc1-45ff-bdc8-3b66400ba491" |       | HF1 Register - Patients with an unresolved diagnosis of heart failure                                |
 | "http://endhealth.info/qof#acafa8c6-3fae-494e-8a6c-a0a02ca61af0" |       | HF3 Register - Unresolved heart failure due to reduced EF                                            |
 | "http://endhealth.info/qof#58b232f3-ad50-4ccc-b423-7888f770beb4" |       | HF007 - Heart failure with review of functional capacity, medication                                 |
@@ -66,7 +66,7 @@ instead of its name, for every IRI in the table below.
 | "http://endhealth.info/qof#7ADE6421-147B-4F6C-9139-EF569EF9E1AC" | 43    | LTC Manager - A list of LTC patients due annual review in QOF 26-27                                  |
 | "http://endhealth.info/qof#2f4467fb-46ae-4866-9380-904ddf158fec" | 43    | LTC Patients without Invitation codes within last 6 weeks                                            |
 | "http://endhealth.info/qof#c8d3ca80-ba23-418b-8cef-e5afac42764e" |       | Stroke register                                                                                      |
-| "http://endhealth.info/qof#4ffbd9f1-ed87-46a6-a277-817a9a115ea1" | 10    | BP002 - Patients aged 45 or over and blood pressure recorded                                         |
+| "http://endhealth.info/qof#4ffbd9f1-ed87-46a6-a277-817a9a115ea1" | 7    | BP002 - Patients aged 45 or over and blood pressure recorded                                         |
 | "http://endhealth.info/qof#9de17b0d-16d6-4cc0-8e71-d99216c54de4" | 3   | CS005 - Aged 25-49 adequate smear last 3 years and 6 months                                          |
 | "http://endhealth.info/qof#8007a4bf-9603-4214-a5aa-a0cee37e7854" |       | CS006 - Aged 50-64 adequate smear last 5 years and 6 months                                          |
 | "http://endhealth.info/qof#a4d2d322-041d-4484-9fc2-eddd55a6eaf8" |       | OBES_REG - Patients age >=18 on obesity register                                                     |
@@ -285,7 +285,7 @@ instead of its name, for every IRI in the table below.
 | "http://endhealth.info/qof#8492a8ce-f015-4cf7-9c61-f084542d94e0" | 5733  | [SMOK004] - Current smokers eligible for an offer of support                                         |
 | "http://endhealth.info/qof#1cb1523b-633c-4c2b-ba42-cef2b9b9d40a" | 42    | [SMOK002] - Chronic disease eligible for smoking status recorded                                     |
 | "http://endhealth.info/qof#1cdc9251-4337-45bc-9e2d-0e9f5fb562ad" |       | Patients with 'never smoked' status recorded on or after diagnosis date                              |
-| "http://endhealth.info/qof#016cafc7-40f9-4c32-9033-9045eca2b146" | 3     | Ex-smoker for 3 consecutive years with no later current smoking record                               |
+| "http://endhealth.info/qof#016cafc7-40f9-4c32-9033-9045eca2b146" |      | Ex-smoker for 3 consecutive years with no later current smoking record                               |
 | "http://endhealth.info/qof#a8431d57-b198-4326-889d-de36b3064a0b" |       | Recent onset CVS risk factors, DM, asthma, COPD, psychosis, schizophrenia or BPAD                    |
 | "http://endhealth.info/qof#4fb5ad12-4122-45fb-8244-f18b536270a3" | 1     | Patients who have ever had CKD Stage 3 to 5                                                          |
 | "http://endhealth.info/qof#ca57662f-ecc7-41d6-b561-4af63b182b01" | 1     | LTC Manager Search - AF annual review absent in QOF year 26-27                                       |
