@@ -7,7 +7,7 @@ tags: reg-queries
 | "http://endhealth.info/qof#36e70531-462a-427a-8ee2-eeb584018cc9" |       | AST_REG - Patients on the asthma register                                  |
 | "http://endhealth.info/qof#da52a278-b035-4df3-986a-747403198172" | 1     | AFIB_REG - Patients on the AF register                                     |
 | "http://endhealth.info/qof#10cff25e-adb1-4b76-9129-bc819ba5aa70" | 32    | CD_REG - Patients on Cardiovascular disease register                       |
-| "http://endhealth.info/qof#b4ab3ade-3814-483c-8f70-153be3db1bc4" | 50    | CHD_REG - Patients on the CHD register                                     |
+| "http://endhealth.info/qof#b4ab3ade-3814-483c-8f70-153be3db1bc4" | 32    | CHD_REG - Patients on the CHD register                                     |
 | "http://endhealth.info/qof#22edf68c-978d-415d-bb29-c15e7d247ea0" |       | COPD_REG - Patients on the COPD register                                   |
 | "http://endhealth.info/qof#fc97829e-7cff-4025-bf9a-139ce99753e9" |       | DEM_REG - Patients on the dementia register                                |
 | "http://endhealth.info/qof#3664cefb-aa73-4866-b8ac-930fd2fc0251" | 11    | DM_REG - Patients aged 17 or over on the diabetes register                 |
@@ -19,7 +19,7 @@ tags: reg-queries
 | "http://endhealth.info/qof#1adc36e3-980a-44ef-9e0c-9ea33368b7a3" |       | OSTEO2_REG - Age >=75 on the osteoporosis register                         |
 | "http://endhealth.info/qof#a9111729-52ef-4f56-bc64-8cbe019102ef" |       | PAD_REG - Patients on the peripheral arterial disease register             |
 | "http://endhealth.info/qof#4c6c72be-4171-4a25-b361-a2121ce42be5" |       | PALCARE_REG - Patients on the palliative care register                     |
-| "http://endhealth.info/qof#10033d27-52d5-4a00-a369-da2d5f4369b7" | 6     | RA_REG - Patients on the rheumatoid arthritis register                     |
+| "http://endhealth.info/qof#10033d27-52d5-4a00-a369-da2d5f4369b7" | 1     | RA_REG - Patients on the rheumatoid arthritis register                     |
 | "http://endhealth.info/qof#e6e5d441-77d5-4520-af34-ec209d62bccb" |       | HYP_REG - Patients on the hypertension register                            |
 | "http://endhealth.info/qof#7d57f834-3595-4834-ac29-4a2a33092339" |       | MH1_REG - Psychosis, schizophrenia or bipolar diagnosis                    |
 | "http://endhealth.info/qof#7f4e269a-7ac6-4eeb-b39c-0d5a59f6c576" |       | STIA_REG - Patients on the stroke or TIA register                          |
